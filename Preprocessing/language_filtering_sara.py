@@ -1,301 +1,260 @@
+"""English language filtering and data inspection for the ticket dataset.
+
+Outputs ONLY:
+  Data/Processed/sara/english_candidates.csv
+  Reports/sara/language_filtering_report.md
+
+Requires: pip install pandas lingua-language-detector
+Run from any working directory: python Preprocessing/language_filtering_sara_final.py
+"""
 from pathlib import Path
-from multiprocessing import Pool, cpu_count, freeze_support
 from collections import Counter
 import hashlib
 import re
 import time
-import pandas as pd
-# pyrefly: ignore[missing-import]
-from lingua import LanguageDetectorBuilder
 
-DATASET_NAME = "rowdata.csv"
+import pandas as pd
+from lingua import Language, LanguageDetectorBuilder
+
 RAW_DATASET_NAMES = (
-    "rowdata.csv",
-    "rawdata.csv",
+    "rowdata.csv", "rawdata.csv",
     "aa_dataset-tickets-multi-lang-5-2-50-version.csv",
 )
-CONFIDENCE_THRESHOLD = 0.70
-MARGIN_THRESHOLD = 0.25
-MIN_CHAR_LENGTH = 25
-MIN_WORD_COUNT = 4
-SUBJECT_MIN_WORDS = 3
-SUBJECT_CONFIDENCE_THRESHOLD = 0.70
-SENTENCE_CONFIDENCE_THRESHOLD = 0.75
-_detector = None
+# These are pragmatic starting values, NOT validated on your dataset.
+STRONG_ENGLISH_SCORE = 0.70
+ENGLISH_MARGIN = 0.15
+SHORT_ENGLISH_SCORE = 0.85
+SHORT_ENGLISH_MARGIN = 0.25
+MIN_SHORT_WORDS = 2
+MIN_SHORT_LETTERS = 8
+MIN_NONLATIN_LETTERS = 3
+DETECTOR = LanguageDetectorBuilder.from_all_spoken_languages().build()
+WORD_RE = re.compile(r"\b\w+\b", re.UNICODE)
 
 
-def get_root():
+def project_root():
     script = Path(__file__).resolve()
-    root = script.parent.parent
     if script.parent.name != "Preprocessing":
-        raise RuntimeError("Place this script inside the Preprocessing folder at the repository root.")
+        raise RuntimeError("Put this Python file inside the repository's Preprocessing folder.")
+    root = script.parent.parent
     if not (root / "Data").is_dir():
-        raise FileNotFoundError(f"Expected Data folder at: {root / 'Data'}")
+        raise FileNotFoundError(f"Missing Data folder: {root / 'Data'}")
     return root
 
 
 def find_dataset(root):
-    seen = set()
-    matches = []
-    search_dirs = [
-        root / "Data",
-        root / "Data" / "raw",
-        root / "Data" / "Raw",
-        root,
-    ]
-    for directory in search_dirs:
+    for folder in (root / "Data", root / "Data" / "raw", root / "Data" / "Raw", root):
         for name in RAW_DATASET_NAMES:
-            p = directory / name
-            if p.is_file():
-                resolved = p.resolve()
-                if resolved not in seen:
-                    seen.add(resolved)
-                    matches.append(p)
-    if not matches:
-        names_str = ", ".join(RAW_DATASET_NAMES)
-        raise FileNotFoundError(f"Dataset not found. Looked for ({names_str}) inside Data/ or Data/raw/.")
-    return matches[0]
+            path = folder / name
+            if path.is_file():
+                return path
+    raise FileNotFoundError(f"Dataset not found; checked: {', '.join(RAW_DATASET_NAMES)}")
 
 
-def checksum(path):
+def sha256(path):
     digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
     return digest.hexdigest()
 
 
-def init_detector():
-    global _detector
-    _detector = LanguageDetectorBuilder.from_all_spoken_languages().build()
+def normalize_for_detection(value):
+    """Clean whitespace for detection ONLY; original CSV values are untouched."""
+    if pd.isna(value):
+        return ""
+    return re.sub(r"\s+", " ", str(value)).strip()
 
 
-def detect(text):
-    if not text or not text.strip():
-        return "unknown", 0.0, 0.0
-    values = _detector.compute_language_confidence_values(text.strip())
-    if not values:
-        return "unknown", 0.0, 0.0
-    first = values[0]
-    second = float(values[1].value) if len(values) > 1 else 0.0
-    return first.language.iso_code_639_1.name.lower(), float(first.value), second
+def scores(text):
+    if not text:
+        return "unknown", 0.0, 0.0, 0.0
+    ranked = DETECTOR.compute_language_confidence_values(text)
+    if not ranked:
+        return "unknown", 0.0, 0.0, 0.0
+    top = ranked[0]
+    second = float(ranked[1].value) if len(ranked) > 1 else 0.0
+    english = next((float(x.value) for x in ranked if x.language == Language.ENGLISH), 0.0)
+    return top.language.iso_code_639_1.name.lower(), float(top.value), second, english
 
 
-def code_switching(text):
-    sentences = [part.strip() for part in re.split(r"[.!?\n]+", text) if len(part.split()) >= 4]
-    if len(sentences) < 2:
-        return False
-    languages = set()
-    for sentence in sentences:
-        language, confidence, _ = detect(sentence)
-        if confidence >= SENTENCE_CONFIDENCE_THRESHOLD:
-            languages.add(language)
-    return len(languages) > 1
+def significant_nonlatin(text):
+    """Reject clearly non-Latin writing; accents in Latin scripts are allowed."""
+    return sum(1 for c in text if c.isalpha() and not (
+        'A' <= c <= 'Z' or 'a' <= c <= 'z' or
+        '\u00c0' <= c <= '\u024f'  # Latin extended
+    )) >= MIN_NONLATIN_LETTERS
 
 
-def classify_one(item):
-    row_id, subject, body = item
-    subject = "" if pd.isna(subject) else str(subject).strip()
-    body = "" if pd.isna(body) else str(body).strip()
+def classify(row):
+    row_id, subject_value, body_value = row
+    body = normalize_for_detection(body_value)
+    subject = normalize_for_detection(subject_value)
     if not body:
-        return row_id, "unknown", 0.0, "MANUAL_REVIEW", "missing_customer_body", "", 0.0, False, False
-    language, confidence, runner_up = detect(body)
-    if len(body) < MIN_CHAR_LENGTH or len(body.split()) < MIN_WORD_COUNT:
-        return row_id, language, confidence, "MANUAL_REVIEW", "short_customer_text", "", 0.0, False, False
-    subject_language, subject_confidence, _ = detect(subject)
-    disagreement = bool(subject and len(subject.split()) >= SUBJECT_MIN_WORDS and subject_confidence >= SUBJECT_CONFIDENCE_THRESHOLD and confidence >= CONFIDENCE_THRESHOLD and subject_language != language)
-    mixed = code_switching(body)
-    ambiguous = confidence < CONFIDENCE_THRESHOLD or confidence - runner_up < MARGIN_THRESHOLD
-    if ambiguous:
-        category, reason = "MANUAL_REVIEW", "low_confidence_or_ambiguous"
-    elif disagreement:
-        category, reason = "MANUAL_REVIEW", "subject_body_disagreement"
-    elif mixed:
-        category, reason = "MANUAL_REVIEW", "substantial_code_switching"
-    elif language == "en":
-        category, reason = "ENGLISH_CANDIDATE", ""
-    else:
-        category, reason = "NON_ENGLISH_CANDIDATE", ""
-    return row_id, language, confidence, category, reason, subject_language, subject_confidence, disagreement, mixed
+        return row_id, "unknown", 0.0, 0.0, "EXCLUDED_UNCERTAIN", "empty_body", "body"
+
+    # Body remains primary evidence. Subject helps with short or borderline bodies.
+    body_lang, body_top, body_second, body_en = scores(body)
+    body_margin = body_top - body_second
+    words = len(WORD_RE.findall(body))
+    letters = sum(c.isalpha() for c in body)
+    short = words < 4 or letters < 25
+    subject_lang, subject_top, _, subject_en = scores(subject)
+    subject_supports_en = subject_lang == "en" and subject_top >= 0.70
+
+    # If customer text uses a substantial non-Latin script, do not promote it
+    # to English merely because the subject is English.
+    if significant_nonlatin(body):
+        return row_id, body_lang, body_top, body_en, "EXCLUDED_NON_ENGLISH", "non_latin_body", "body"
+
+    if body_lang == "en":
+        if not short and body_top >= STRONG_ENGLISH_SCORE and body_margin >= ENGLISH_MARGIN:
+            return row_id, body_lang, body_top, body_en, "ENGLISH_CANDIDATE", "confident_body", "body"
+        if short and words >= MIN_SHORT_WORDS and letters >= MIN_SHORT_LETTERS and body_top >= SHORT_ENGLISH_SCORE and body_margin >= SHORT_ENGLISH_MARGIN:
+            return row_id, body_lang, body_top, body_en, "ENGLISH_CANDIDATE", "confident_short_body", "body"
+        if subject_supports_en and body_top >= 0.55 and body_margin >= 0.05:
+            return row_id, body_lang, body_top, body_en, "ENGLISH_CANDIDATE", "subject_supports_body", "body+subject"
+        return row_id, body_lang, body_top, body_en, "EXCLUDED_UNCERTAIN", "weak_english_evidence", "body"
+
+    # When the body is ambiguous, independently evaluate the subject + body.
+    # Do not override a confident non-English body with an English subject.
+    if body_top >= 0.70 and body_margin >= 0.15:
+        return row_id, body_lang, body_top, body_en, "EXCLUDED_NON_ENGLISH", "confident_other_language", "body"
+    if subject_supports_en and words >= MIN_SHORT_WORDS and letters >= MIN_SHORT_LETTERS:
+        combined_lang, combined_top, combined_second, _ = scores(subject + ". " + body)
+        if combined_lang == "en" and combined_top >= 0.75 and combined_top - combined_second >= 0.20 and body_en >= 0.25:
+            return row_id, body_lang, body_top, body_en, "ENGLISH_CANDIDATE", "supported_by_combined_text", "body+subject"
+    return row_id, body_lang, body_top, body_en, "EXCLUDED_UNCERTAIN", "ambiguous_language", "body"
 
 
 def markdown_table(rows, headings):
-    lines = ["| " + " | ".join(headings) + " |", "| " + " | ".join(["---"] * len(headings)) + " |"]
-    lines.extend("| " + " | ".join(str(value).replace("|", "\\|").replace("\n", " ") for value in row) + " |" for row in rows)
+    def cell(x):
+        return str(x).replace("|", "\\|").replace("\n", " ")
+    lines = ["| " + " | ".join(map(cell, headings)) + " |",
+             "| " + " | ".join(["---"] * len(headings)) + " |"]
+    lines += ["| " + " | ".join(map(cell, row)) + " |" for row in rows]
     return "\n".join(lines)
 
 
 def main():
     start = time.time()
-    root = get_root()
-    raw_path = find_dataset(root)
-    processed = root / "Data" / "Processed" / "sara"
-    reports = root / "Reports" / "sara"
-    processed.mkdir(parents=True, exist_ok=True)
-    reports.mkdir(parents=True, exist_ok=True)
-    original_hash = checksum(raw_path)
-    raw = pd.read_csv(raw_path)
-    required = ["body", "queue", "priority"]
-    missing_columns = [column for column in required if column not in raw.columns]
-    if missing_columns:
-        raise ValueError(f"Required columns missing: {missing_columns}")
+    root = project_root()
+    source = find_dataset(root)
+    original_hash = sha256(source)
+    raw = pd.read_csv(source)
+    required = {"body", "queue", "priority"}
     if raw.empty:
-        raise ValueError("The input dataset is empty.")
+        raise ValueError("The dataset is empty.")
+    if not required.issubset(raw.columns):
+        raise ValueError(f"Missing columns: {sorted(required - set(raw.columns))}")
     if "source_row_id" in raw.columns:
-        raise ValueError("The raw dataset already contains 'source_row_id'; please resolve this column before running.")
-    records = [(index, raw["subject"].iloc[index] if "subject" in raw.columns else None, raw["body"].iloc[index]) for index in range(len(raw))]
-    workers = min(4, cpu_count() or 1)
-    print(f"Loaded dataset: {raw_path.relative_to(root).as_posix()} ({len(raw):,} rows)", flush=True)
-    print(f"Starting language detection across {workers} parallel workers...", flush=True)
+        raise ValueError("Raw data already contains source_row_id.")
+    print(f"Reading {len(raw):,} records from {source.name}...", flush=True)
+
+    records = ((i, raw["subject"].iloc[i] if "subject" in raw else None,
+                raw["body"].iloc[i]) for i in range(len(raw)))
     results = []
-    if workers > 1 and len(records) > 100:
-        with Pool(workers, initializer=init_detector) as pool:
-            for idx, res in enumerate(pool.imap(classify_one, records, chunksize=100), start=1):
-                results.append(res)
-                if idx % 5000 == 0 or idx == len(records):
-                    print(f"  Processed {idx:,} / {len(records):,} tickets ({100 * idx / len(records):.1f}%)...", flush=True)
-    else:
-        init_detector()
-        for idx, record in enumerate(records, start=1):
-            results.append(classify_one(record))
-            if idx % 5000 == 0 or idx == len(records):
-                print(f"  Processed {idx:,} / {len(records):,} tickets ({100 * idx / len(records):.1f}%)...", flush=True)
-    columns = ["source_row_id", "predicted_language", "detection_confidence", "language_filter_category", "review_reason", "subject_language", "subject_confidence", "subject_body_disagreement", "is_code_switched"]
-    metadata = pd.DataFrame(results, columns=columns)
-    combined = pd.concat([pd.Series(range(len(raw)), name="source_row_id"), raw.reset_index(drop=True), metadata.drop(columns="source_row_id")], axis=1)
-    english = combined.loc[combined["language_filter_category"] == "ENGLISH_CANDIDATE"].copy()
-    review = combined.loc[combined["language_filter_category"] == "MANUAL_REVIEW"].copy()
-    non_english_count = int((combined["language_filter_category"] == "NON_ENGLISH_CANDIDATE").sum())
-    english_path = processed / "english_candidates.csv"
-    review_path = processed / "manual_review.csv"
-    english.to_csv(english_path, index=False, encoding="utf-8-sig")
-    review.to_csv(review_path, index=False, encoding="utf-8-sig")
-    categories = combined["language_filter_category"].value_counts()
-    reasons = review["review_reason"].value_counts()
-    languages = combined["predicted_language"].value_counts()
-    total = len(raw)
+    for i, record in enumerate(records, 1):
+        results.append(classify(record))
+        if i % 5000 == 0 or i == len(raw):
+            print(f"Language checked: {i:,}/{len(raw):,}", flush=True)
+
+    metadata_columns = ["source_row_id", "predicted_language", "detection_confidence",
+                        "english_confidence", "language_filter_category", "filter_reason", "detection_evidence"]
+    meta = pd.DataFrame(results, columns=metadata_columns)
+    combined = pd.concat([raw.reset_index(drop=True), meta], axis=1)
+    english = combined.loc[combined["language_filter_category"].eq("ENGLISH_CANDIDATE")].copy()
+    counts = combined["language_filter_category"].value_counts()
+    reasons = combined["filter_reason"].value_counts()
+
     tests = {
-        "Every original row classified exactly once": len(combined) == total and combined["source_row_id"].is_unique,
-        "All categories are valid": combined["language_filter_category"].isin(["ENGLISH_CANDIDATE", "NON_ENGLISH_CANDIDATE", "MANUAL_REVIEW"]).all(),
-        "Category counts add up to original row count": len(english) + len(review) + non_english_count == total,
-        "English output contains English candidates only": english["language_filter_category"].eq("ENGLISH_CANDIDATE").all(),
-        "Manual review output contains review records only": review["language_filter_category"].eq("MANUAL_REVIEW").all(),
-        "Confidence scores are within 0 and 1": combined["detection_confidence"].between(0, 1).all(),
-        "Original column values are preserved": all(combined[column].equals(raw[column].reset_index(drop=True)) for column in raw.columns),
-        "Original raw file is unchanged": checksum(raw_path) == original_hash,
-        "English queue and priority unchanged": all(english[col].equals(raw.loc[english.index, col]) for col in ["queue", "priority"]),
-        "Review queue and priority unchanged": all(review[col].equals(raw.loc[review.index, col]) for col in ["queue", "priority"]),
+        "Every input row classified once": len(combined) == len(raw) and meta["source_row_id"].is_unique,
+        "Category totals match input": int(counts.sum()) == len(raw),
+        "English export contains English candidates only": english["language_filter_category"].eq("ENGLISH_CANDIDATE").all(),
+        "All original values preserved": all(combined[c].equals(raw[c].reset_index(drop=True)) for c in raw.columns),
+        "Confidence scores within [0, 1]": combined["detection_confidence"].between(0, 1).all(),
+        "Original raw file unchanged": sha256(source) == original_hash,
     }
+    if not all(tests.values()):
+        raise RuntimeError(f"Validation failed: {[k for k, ok in tests.items() if not ok]}")
+
+    output_dir = root / "Data" / "Processed" / "sara"
+    report_dir = root / "Reports" / "sara"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "english_candidates.csv"
+    english.to_csv(output_path, index=False, encoding="utf-8-sig")
+
     missing = raw.isna().sum()
-    duplicates_full = int(raw.duplicated().sum())
-    duplicates_body = int(raw["body"].dropna().duplicated().sum())
-    duplicates_subject_body = int(raw[[c for c in ["subject", "body"] if c in raw.columns]].drop_duplicates().shape[0])
+    body_blank = int(raw["body"].map(lambda x: not normalize_for_detection(x)).sum())
+    word_counts = raw["body"].map(lambda x: len(WORD_RE.findall(normalize_for_detection(x))))
+    subject_body_cols = [c for c in ("subject", "body") if c in raw.columns]
     report = [
-        "# Language Filtering and Data Inspection — Handoff Report",
-        "",
-        "## 1. Purpose and next step",
-        "",
-        "This stage inspects the original support-ticket dataset, detects the language of the customer-written body, and selects high-confidence English records for the next preprocessing stage. The raw file is not edited. The existing language label, agent answer, and classification labels are not used as language-detection evidence.",
-        "", 
-        "","Next input: Data/Processed/sara/english_candidates.csv. The 460 uncertain-language records are excluded from the current English-only preprocessing pipeline and preserved separately in manual_review.csv. No manual review is performed in this project.",
-        "## 2. Source data and integrity",
-        "",
-        f"- Source file: `{raw_path.relative_to(root).as_posix()}`",
-        f"- Source records: {total:,}",
-        f"- Source columns: {len(raw.columns)}",
-        f"- File size: {raw_path.stat().st_size:,} bytes",
+        "# Language Filtering and Data Inspection — Handoff Report", "",
+        "## Purpose", "",
+        "Detect likely English customer-written ticket bodies and preserve original columns. "
+        "Only English candidates proceed to the next preprocessing step. "
+        "Excluded rows are counted but not exported to extra CSV files.", "",
+        "## Source integrity", "",
+        f"- Source: `{source.relative_to(root).as_posix()}`",
+        f"- Total rows: {len(raw):,}",
+        f"- Original columns: {', '.join(map(str, raw.columns))}",
         f"- SHA-256: `{original_hash}`",
-        f"- Original file unchanged: {'YES' if tests['Original raw file is unchanged'] else 'NO'}",
-        f"- Original columns: {', '.join('`' + str(c) + '`' for c in raw.columns)}",
-        "",
-        "## 3. Prediction targets and class distributions",
-        "",
-        "The project will later predict `queue` (department) and `priority` (urgency). Both target columns remain unchanged. The candidate text inputs are `subject` and `body`. This script only filters languages; it does not train a prediction model. Never use `queue`, `priority`, or the agent-written `answer` as complaint text features.",
-        "",
-        "### Queue distribution",
-        "",
-        markdown_table([(str(v), int(raw["queue"].value_counts(dropna=False).get(v, 0)), int(english["queue"].value_counts(dropna=False).get(v, 0)), int(review["queue"].value_counts(dropna=False).get(v, 0))) for v in raw["queue"].value_counts(dropna=False).index], ["Queue", "Raw", "English", "Manual review"]),
-        "",
-        "### Priority distribution",
-        "",
-        markdown_table([(str(v), int(raw["priority"].value_counts(dropna=False).get(v, 0)), int(english["priority"].value_counts(dropna=False).get(v, 0)), int(review["priority"].value_counts(dropna=False).get(v, 0))) for v in raw["priority"].value_counts(dropna=False).index], ["Priority", "Raw", "English", "Manual review"]),
-        "",
-        f"- English records missing queue: {int(english['queue'].isna().sum()):,}",
-        f"- English records missing priority: {int(english['priority'].isna().sum()):,}",
-        "",
-        "## 4. Missing values by column",
-        "",
-        markdown_table([(col, int(missing[col]), f"{100 * missing[col] / total:.2f}%") for col in raw.columns], ["Column", "Missing", "Percentage"]),
-        "",
-        "Missing values are reported only; this stage does not fill or remove them.",
-        "",
-        "## 5. Duplicate inspection",
-        "",
-        f"- Duplicate complete rows beyond the first occurrence: {duplicates_full:,}",
-        f"- Duplicate non-null body values beyond the first occurrence: {duplicates_body:,}",
-        f"- Unique subject/body combinations: {duplicates_subject_body:,}",
-        "- Duplicates are not removed in this stage.",
-        "",
-        "## 6. Language detection rules",
-        "",
-        "- Detector: Lingua, all supported spoken languages.",
-        "- Primary evidence: `body`; `subject` is checked independently for disagreements.",
-        f"- Minimum body length: {MIN_CHAR_LENGTH} characters and {MIN_WORD_COUNT} whitespace-separated words.",
-        f"- Minimum detector relative confidence: {CONFIDENCE_THRESHOLD:.2f}.",
-        f"- Minimum difference between the first and second language scores: {MARGIN_THRESHOLD:.2f}.",
-        f"- Subject/body disagreement is flagged when the subject has at least {SUBJECT_MIN_WORDS} words and both relevant confidence scores reach their thresholds.",
-        "- Substantial sentence-level language mixing is flagged for review.",
-        "- Confidence scores are relative detector scores, not verified probabilities of correctness.",
-        "- English candidates pass the rules and have predicted language `en`; non-English candidates are excluded from the next English-only stage; uncertain records go to manual review.",
-        "",
-        "## 7. Classification results",
-        "",
-        markdown_table([(category, int(categories.get(category, 0)), f"{100 * categories.get(category, 0) / total:.2f}%") for category in ["ENGLISH_CANDIDATE", "NON_ENGLISH_CANDIDATE", "MANUAL_REVIEW"]], ["Category", "Rows", "Share"]),
-        "",
-        "## 8. Detected languages",
-        "",
-        markdown_table([(language, int(count), f"{100 * count / total:.2f}%") for language, count in languages.items()], ["Language code", "Rows", "Share"]),
-        "",
-        "## 9. Manual review breakdown",
-        "",
-        markdown_table([(reason, int(count)) for reason, count in reasons.items()] or [("None", 0)], ["Reason", "Rows"]),
-        "",
-        "The team decided to exclude all manual-review records from the current English-only dataset. These records are preserved separately for documentation and are not included in subsequent preprocessing or model training.",
-        "## 10. Files produced",
-        "",
-        f"- `Data/Processed/sara/english_candidates.csv`: {len(english):,} records; the next preprocessing input.",
-        f"- `Data/Processed/sara/manual_review.csv`: {len(review):,} records; separate manual verification queue.",
-        "- `Reports/sara/language_filtering_report.md`: this complete report.",
-        "- Non-English records are counted in this report but are not exported separately.",
-        "- Both CSV files retain all original columns and add `source_row_id` and language-detection metadata.",
-        "",
-        "## 11. Validation checks",
-        "",
-        markdown_table([(name, "PASS" if passed else "FAIL") for name, passed in tests.items()], ["Test", "Result"]),
-        "",
-        f"**Overall validation: {'PASS' if all(tests.values()) else 'FAIL'}**",
-        "",
-        "## 12. Handoff instructions for the next team member",
-        "",
-        "1. Read `Data/Processed/sara/english_candidates.csv`, not the raw multilingual dataset.",
-        "2. Keep `source_row_id` so records can be traced back to the original dataset.",
-        "3. Inspect missing values and duplicates before choosing how to handle them; they were not fixed in this stage.",
-        "4. Perform the agreed next preprocessing operations and save the new result in a different student-specific folder under `Data/Processed/`.",
-        "5. Keep `queue` and `priority` as separate target labels for future prediction; do not use them or `answer` as input complaint text.",
-        "6. Exclude all records in manual_review.csv from subsequent preprocessing and model training. Use only english_candidates.csv.",
+        "- Raw file unchanged: YES", "",
+        "## Data inspection", "",
+        f"- Blank/whitespace-only body values: {body_blank:,}",
+        f"- Fully duplicate rows beyond first: {int(raw.duplicated().sum()):,}",
+        f"- Duplicate body values (excluding missing) beyond first: {int(raw['body'].dropna().duplicated().sum()):,}",
+        f"- Duplicate subject/body pairs beyond first: {int(raw[subject_body_cols].duplicated().sum()):,}",
+        f"- Median body word count: {word_counts.median():.1f}",
+        f"- Body word count range: {int(word_counts.min())}–{int(word_counts.max())}", "",
+        "### Missing values", "",
+        markdown_table([(c, int(missing[c]), f"{100 * missing[c] / len(raw):.2f}%") for c in raw.columns],
+                       ["Column", "Missing", "Percent"]), "",
+        "### Queue distribution (original vs English candidates)", "",
+        markdown_table([(str(k), int(v), int(english['queue'].value_counts(dropna=False).get(k, 0)))
+                        for k, v in raw['queue'].value_counts(dropna=False).items()],
+                       ["Queue", "Raw", "English"]), "",
+        "### Priority distribution (original vs English candidates)", "",
+        markdown_table([(str(k), int(v), int(english['priority'].value_counts(dropna=False).get(k, 0)))
+                        for k, v in raw['priority'].value_counts(dropna=False).items()],
+                       ["Priority", "Raw", "English"]), "",
+        "## Language filtering results", "",
+        markdown_table([(name, int(counts.get(name, 0)), f"{100 * counts.get(name, 0) / len(raw):.2f}%")
+                        for name in ("ENGLISH_CANDIDATE", "EXCLUDED_NON_ENGLISH", "EXCLUDED_UNCERTAIN")],
+                       ["Category", "Rows", "Percent"]), "",
+        "### Decision reasons", "",
+        markdown_table([(reason, int(count)) for reason, count in reasons.items()], ["Reason", "Rows"]), "",
+        "### Detected languages (all source rows)", "",
+        markdown_table([(lang, int(count)) for lang, count in combined['predicted_language'].value_counts().items()],
+                       ["Language", "Rows"]), "",
+        "## Method and limitations", "",
+        "- Primary evidence is the customer-written `body`; `subject` is used only to support borderline cases.",
+        "- Short English bodies are not automatically excluded: sufficiently strong evidence can retain them.",
+        "- Confident non-English bodies and substantial non-Latin text are excluded.",
+        "- Ambiguous records are excluded from the English-only pipeline; no manual review is performed.",
+        "- Lingua scores are relative confidence values, not calibrated probabilities.",
+        "- Thresholds are heuristics, not validated accuracy metrics. Sample-based language accuracy evaluation is recommended before model training.",
+        "- No missing values or duplicates are removed, and no original column is modified.",
+        "- `queue` and `priority` are future target labels, not language-detection features. Do not use `answer` as customer complaint text.", "",
+        "## Files and handoff", "",
+        f"- Next input: `Data/Processed/sara/english_candidates.csv` ({len(english):,} rows).",
+        "- Only this CSV and the present Markdown report are generated.",
+        "- Keep `source_row_id` to trace records back to the original dataset.",
+        "- Next team member should inspect and handle missing values/duplicates in their own preprocessing stage.", "",
+        "## Validation", "",
+        markdown_table([(name, "PASS" if passed else "FAIL") for name, passed in tests.items()],
+                       ["Check", "Result"]), "",
+        f"**Overall validation: {'PASS' if all(tests.values()) else 'FAIL'}**", "",
         f"Execution time: {time.time() - start:.1f} seconds.",
     ]
-    report_path = reports / "language_filtering_report.md"
+    report_path = report_dir / "language_filtering_report.md"
     report_path.write_text("\n".join(report) + "\n", encoding="utf-8")
-    print(f"English candidates: {len(english):,} -> {english_path}")
-    print(f"Manual review: {len(review):,} -> {review_path}")
-    print(f"Non-English excluded: {non_english_count:,}")
-    print(f"Report: {report_path}")
-    print(f"Validation: {'PASS' if all(tests.values()) else 'FAIL'}")
-    if not all(tests.values()):
-        raise RuntimeError("Validation failed. See the report for details.")
+    print(f"English candidates: {len(english):,} -> {output_path}")
+    print(f"Excluded non-English: {int(counts.get('EXCLUDED_NON_ENGLISH', 0)):,}")
+    print(f"Excluded uncertain: {int(counts.get('EXCLUDED_UNCERTAIN', 0)):,}")
+    print(f"Report: {report_path}\nValidation: PASS")
 
 
 if __name__ == "__main__":
-    freeze_support()
     main()

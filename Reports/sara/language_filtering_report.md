@@ -1,54 +1,29 @@
 # Language Filtering and Data Inspection — Handoff Report
 
-## 1. Purpose and next step
+## Purpose
 
-This stage inspects the original support-ticket dataset, detects the language of the customer-written body, and selects high-confidence English records for the next preprocessing stage. The raw file is not edited. The existing language label, agent answer, and classification labels are not used as language-detection evidence.
+Detect likely English customer-written ticket bodies and preserve original columns. Only English candidates proceed to the next preprocessing step. Excluded rows are counted but not exported to extra CSV files.
 
+## Source integrity
 
-Next input: Data/Processed/sara/english_candidates.csv. The 460 uncertain-language records are excluded from the current English-only preprocessing pipeline and preserved separately in manual_review.csv. No manual review is performed in this project.
-## 2. Source data and integrity
-
-- Source file: `Data/rowdata.csv`
-- Source records: 28,587
-- Source columns: 16
-- File size: 25,967,766 bytes
+- Source: `Data/rowdata.csv`
+- Total rows: 28,587
+- Original columns: subject, body, answer, type, queue, priority, language, version, tag_1, tag_2, tag_3, tag_4, tag_5, tag_6, tag_7, tag_8
 - SHA-256: `bc5061217353110d36be423f25cdc515d16996b54aa845243553c6ff330893c2`
-- Original file unchanged: YES
-- Original columns: `subject`, `body`, `answer`, `type`, `queue`, `priority`, `language`, `version`, `tag_1`, `tag_2`, `tag_3`, `tag_4`, `tag_5`, `tag_6`, `tag_7`, `tag_8`
+- Raw file unchanged: YES
 
-## 3. Prediction targets and class distributions
+## Data inspection
 
-The project will later predict `queue` (department) and `priority` (urgency). Both target columns remain unchanged. The candidate text inputs are `subject` and `body`. This script only filters languages; it does not train a prediction model. Never use `queue`, `priority`, or the agent-written `answer` as complaint text features.
+- Blank/whitespace-only body values: 0
+- Fully duplicate rows beyond first: 0
+- Duplicate body values (excluding missing) beyond first: 0
+- Duplicate subject/body pairs beyond first: 0
+- Median body word count: 55.0
+- Body word count range: 1–186
 
-### Queue distribution
+### Missing values
 
-| Queue | Raw | English | Manual review |
-| --- | --- | --- | --- |
-| Technical Support | 8362 | 5691 | 118 |
-| Product Support | 5252 | 3571 | 88 |
-| Customer Service | 4268 | 2834 | 64 |
-| IT Support | 3433 | 2318 | 74 |
-| Billing and Payments | 2788 | 1889 | 36 |
-| Returns and Exchanges | 1437 | 994 | 20 |
-| Service Outages and Maintenance | 1148 | 782 | 20 |
-| Sales and Pre-Sales | 918 | 575 | 27 |
-| Human Resources | 576 | 398 | 5 |
-| General Inquiry | 405 | 267 | 8 |
-
-### Priority distribution
-
-| Priority | Raw | English | Manual review |
-| --- | --- | --- | --- |
-| medium | 11515 | 7824 | 194 |
-| high | 11178 | 7508 | 183 |
-| low | 5894 | 3987 | 83 |
-
-- English records missing queue: 0
-- English records missing priority: 0
-
-## 4. Missing values by column
-
-| Column | Missing | Percentage |
+| Column | Missing | Percent |
 | --- | --- | --- |
 | subject | 3838 | 13.43% |
 | body | 0 | 0.00% |
@@ -67,87 +42,89 @@ The project will later predict `queue` (department) and `priority` (urgency). Bo
 | tag_7 | 26547 | 92.86% |
 | tag_8 | 28022 | 98.02% |
 
-Missing values are reported only; this stage does not fill or remove them.
+### Queue distribution (original vs English candidates)
 
-## 5. Duplicate inspection
-
-- Duplicate complete rows beyond the first occurrence: 0
-- Duplicate non-null body values beyond the first occurrence: 0
-- Unique subject/body combinations: 28,587
-- Duplicates are not removed in this stage.
-
-## 6. Language detection rules
-
-- Detector: Lingua, all supported spoken languages.
-- Primary evidence: `body`; `subject` is checked independently for disagreements.
-- Minimum body length: 25 characters and 4 whitespace-separated words.
-- Minimum detector relative confidence: 0.70.
-- Minimum difference between the first and second language scores: 0.25.
-- Subject/body disagreement is flagged when the subject has at least 3 words and both relevant confidence scores reach their thresholds.
-- Substantial sentence-level language mixing is flagged for review.
-- Confidence scores are relative detector scores, not verified probabilities of correctness.
-- English candidates pass the rules and have predicted language `en`; non-English candidates are excluded from the next English-only stage; uncertain records go to manual review.
-
-## 7. Classification results
-
-| Category | Rows | Share |
+| Queue | Raw | English |
 | --- | --- | --- |
-| ENGLISH_CANDIDATE | 19319 | 67.58% |
-| NON_ENGLISH_CANDIDATE | 8808 | 30.81% |
-| MANUAL_REVIEW | 460 | 1.61% |
+| Technical Support | 8362 | 5701 |
+| Product Support | 5252 | 3583 |
+| Customer Service | 4268 | 2841 |
+| IT Support | 3433 | 2323 |
+| Billing and Payments | 2788 | 1899 |
+| Returns and Exchanges | 1437 | 994 |
+| Service Outages and Maintenance | 1148 | 784 |
+| Sales and Pre-Sales | 918 | 577 |
+| Human Resources | 576 | 401 |
+| General Inquiry | 405 | 268 |
 
-## 8. Detected languages
+### Priority distribution (original vs English candidates)
 
-| Language code | Rows | Share |
+| Priority | Raw | English |
 | --- | --- | --- |
-| en | 19670 | 68.81% |
-| de | 8904 | 31.15% |
-| es | 5 | 0.02% |
-| pt | 4 | 0.01% |
-| fr | 3 | 0.01% |
-| pl | 1 | 0.00% |
+| medium | 11515 | 7849 |
+| high | 11178 | 7525 |
+| low | 5894 | 3997 |
 
-## 9. Manual review breakdown
+## Language filtering results
+
+| Category | Rows | Percent |
+| --- | --- | --- |
+| ENGLISH_CANDIDATE | 19371 | 67.76% |
+| EXCLUDED_NON_ENGLISH | 8883 | 31.07% |
+| EXCLUDED_UNCERTAIN | 333 | 1.16% |
+
+### Decision reasons
 
 | Reason | Rows |
 | --- | --- |
-| low_confidence_or_ambiguous | 275 |
-| short_customer_text | 138 |
-| subject_body_disagreement | 44 |
-| substantial_code_switching | 3 |
+| confident_body | 19327 |
+| confident_other_language | 8883 |
+| weak_english_evidence | 300 |
+| subject_supports_body | 41 |
+| ambiguous_language | 33 |
+| confident_short_body | 2 |
+| supported_by_combined_text | 1 |
 
-The team decided to exclude all manual-review records from the current English-only dataset. These records are preserved separately for documentation and are not included in subsequent preprocessing or model training.
-## 10. Files produced
+### Detected languages (all source rows)
 
-- `Data/Processed/sara/english_candidates.csv`: 19,319 records; the next preprocessing input.
-- `Data/Processed/sara/manual_review.csv`: 460 records; separate manual verification queue.
-- `Reports/sara/language_filtering_report.md`: this complete report.
-- Non-English records are counted in this report but are not exported separately.
-- Both CSV files retain all original columns and add `source_row_id` and language-detection metadata.
-
-## 11. Validation checks
-
-| Test | Result |
+| Language | Rows |
 | --- | --- |
-| Every original row classified exactly once | PASS |
-| All categories are valid | PASS |
-| Category counts add up to original row count | PASS |
-| English output contains English candidates only | PASS |
-| Manual review output contains review records only | PASS |
-| Confidence scores are within 0 and 1 | PASS |
-| Original column values are preserved | PASS |
-| Original raw file is unchanged | PASS |
-| English queue and priority unchanged | PASS |
-| Review queue and priority unchanged | PASS |
+| en | 19670 |
+| de | 8904 |
+| es | 5 |
+| pt | 4 |
+| fr | 3 |
+| pl | 1 |
+
+## Method and limitations
+
+- Primary evidence is the customer-written `body`; `subject` is used only to support borderline cases.
+- Short English bodies are not automatically excluded: sufficiently strong evidence can retain them.
+- Confident non-English bodies and substantial non-Latin text are excluded.
+- Ambiguous records are excluded from the English-only pipeline; no manual review is performed.
+- Lingua scores are relative confidence values, not calibrated probabilities.
+- Thresholds are heuristics, not validated accuracy metrics. Sample-based language accuracy evaluation is recommended before model training.
+- No missing values or duplicates are removed, and no original column is modified.
+- `queue` and `priority` are future target labels, not language-detection features. Do not use `answer` as customer complaint text.
+
+## Files and handoff
+
+- Next input: `Data/Processed/sara/english_candidates.csv` (19,371 rows).
+- Only this CSV and the present Markdown report are generated.
+- Keep `source_row_id` to trace records back to the original dataset.
+- Next team member should inspect and handle missing values/duplicates in their own preprocessing stage.
+
+## Validation
+
+| Check | Result |
+| --- | --- |
+| Every input row classified once | PASS |
+| Category totals match input | PASS |
+| English export contains English candidates only | PASS |
+| All original values preserved | PASS |
+| Confidence scores within [0, 1] | PASS |
+| Original raw file unchanged | PASS |
 
 **Overall validation: PASS**
 
-## 12. Handoff instructions for the next team member
-
-1. Read `Data/Processed/sara/english_candidates.csv`, not the raw multilingual dataset.
-2. Keep `source_row_id` so records can be traced back to the original dataset.
-3. Inspect missing values and duplicates before choosing how to handle them; they were not fixed in this stage.
-4. Perform the agreed next preprocessing operations and save the new result in a different student-specific folder under `Data/Processed/`.
-5. Keep `queue` and `priority` as separate target labels for future prediction; do not use them or `answer` as input complaint text.
-6. Exclude all records in manual_review.csv from subsequent preprocessing and model training. Use only english_candidates.csv.
-Execution time: 279.2 seconds.
+Execution time: 218.6 seconds.
