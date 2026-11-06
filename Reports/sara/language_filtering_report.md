@@ -4,8 +4,8 @@
 
 This stage inspects the original support-ticket dataset, detects the language of the customer-written body, and selects high-confidence English records for the next preprocessing stage. The raw file is not edited. The existing language label, agent answer, and classification labels are not used as language-detection evidence.
 
-**Next input:** `Data/Processed/sara/english_candidates.csv`. Review `Data/Processed/sara/manual_review.csv` separately before deciding whether to include any of its rows. Do not automatically append manual-review records.
 
+Next input: Data/Processed/sara/english_candidates.csv. The 460 uncertain-language records are excluded from the current English-only preprocessing pipeline and preserved separately in manual_review.csv. No manual review is performed in this project.
 ## 2. Source data and integrity
 
 - Source file: `Data/rowdata.csv`
@@ -116,8 +116,7 @@ Missing values are reported only; this stage does not fill or remove them.
 | subject_body_disagreement | 44 |
 | substantial_code_switching | 3 |
 
-Review records with missing or short text, low confidence, subject/body disagreement, or mixed languages. Confirm the actual language by examining the customer body and subject. Only manually verified English records should be added to the next-stage input, and any such decision should be documented.
-
+The team decided to exclude all manual-review records from the current English-only dataset. These records are preserved separately for documentation and are not included in subsequent preprocessing or model training.
 ## 10. Files produced
 
 - `Data/Processed/sara/english_candidates.csv`: 19,319 records; the next preprocessing input.
@@ -150,6 +149,5 @@ Review records with missing or short text, low confidence, subject/body disagree
 3. Inspect missing values and duplicates before choosing how to handle them; they were not fixed in this stage.
 4. Perform the agreed next preprocessing operations and save the new result in a different student-specific folder under `Data/Processed/`.
 5. Keep `queue` and `priority` as separate target labels for future prediction; do not use them or `answer` as input complaint text.
-6. Keep `manual_review.csv` separate until its records have been manually checked.
-
-Execution time: 305.0 seconds.
+6. Exclude all records in manual_review.csv from subsequent preprocessing and model training. Use only english_candidates.csv.
+Execution time: 279.2 seconds.
