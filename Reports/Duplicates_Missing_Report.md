@@ -1,164 +1,172 @@
 
-    
-PART 2: DUPLICATES & MISSING VALUES Report"
+# Duplicates & Missing Values Processing Report
 
-"
-Purpose,"","
+## Project Information
 
-" 
-To ensure data quality and integrity by detecting and removing fully duplicate rows to prevent data leakage 
-and biased model performance, and to handle missing value in core text columns (bode, subject, answer) .
-This step is guarantees that only comlete and clean records are passed to the next stage of the NLP pipeline, 
-enabling accurate text preprocessing and reliable model training.
+Project: SmartTicket-NLP
 
-Dataset Summary
-|Metric|Value|
-|---|---|
-|Rows before processing:| 19371|
-|Duplicate rows found:| 0|
-|Rows after removing duplicates:| 19371|
-|Rows after processing:| 19371|
+Stage: Duplicates & Missing Values Preprocessing
 
+Input Dataset:
+`Data/Processed/sara/english_candidates.csv`
+Output Dataset:
+`Data/Processed/duplicates_missing/duplicates_missing_processed.csv`
+---
+## 1. Dataset Overview
 
-Missing values before Processing:
-|Coulumn|Missing Values|
-|---|---|
-|Missing values before:|subject|2634|
-|body|0|
-|answer|6|
-|type|0|
-|queue|0|
-|priority|0|
-|language|0|
-|version|0|
-|tag_1|0|
-|tag_2|6|
-|tag_3|73|
-|tag_4|1950|
-|tag_5|9293|
-|tag_6|15388|
-|tag_7|18082|
-|tag_8|19049|
-|source_row_id|0|
-|predicted_language|0|
-|detection_confidence|0|
-|english_confidence|0|
-|language_filter_category|0|
-|filter_reason|0|
-|detection_evidence|0||
+- Initial Records: 19,371
+- Initial Features: 23
+- Final Records: 19,371
+- Final Features: 23
+---
 
+## 2. Exact Duplicate Analysis
 
-Missing Values Details:
-|Coulumn|Missing Values|
-|---|---| 
-|Missing body values: 0|
-|Missing subject values: 2634|
-|Missing answer values: 6|
+- Exact Duplicate Rows Detected: 0
+- Exact Duplicate Rows Removed: 0
+- Rows After Duplicate Removal: 19,371
+Fully identical records were removed to reduce
+unnecessary data redundancy.
+---
 
+## 3. Missing Values Analysis
 
-Missing values after Processing:
-|Coulumn|Missing Values|
-|---|---|
-|Missing values after:|subject|0|
-|body|0|
-|answer|0|
-|type|0|
-|queue|0|
-|priority|0|
-|language|0|
-|version|0|
-|tag_1|0|
-|tag_2|6|
-|tag_3|73|
-|tag_4|1950|
-|tag_5|9293|
-|tag_6|15388|
-|tag_7|18082|
-|tag_8|19049|
-|source_row_id|0|
-|predicted_language|0|
-|detection_confidence|0|
-|english_confidence|0|
-|language_filter_category|0|
-|filter_reason|0|
-|detection_evidence|0||
+| Column | Missing Before | Missing Percentage | Missing After |
+|---|---:|---:|---:|
+| subject | 2,634 | 13.60% | 0 |
+| body | 0 | 0.00% | 0 |
+| answer | 6 | 0.03% | 6 |
+| type | 0 | 0.00% | 0 |
+| queue | 0 | 0.00% | 0 |
+| priority | 0 | 0.00% | 0 |
+| language | 0 | 0.00% | 0 |
+| version | 0 | 0.00% | 0 |
+| tag_1 | 0 | 0.00% | 0 |
+| tag_2 | 6 | 0.03% | 6 |
+| tag_3 | 73 | 0.38% | 73 |
+| tag_4 | 1,950 | 10.07% | 1,950 |
+| tag_5 | 9,293 | 47.97% | 9,293 |
+| tag_6 | 15,388 | 79.44% | 15,388 |
+| tag_7 | 18,082 | 93.35% | 18,082 |
+| tag_8 | 19,049 | 98.34% | 19,049 |
+| source_row_id | 0 | 0.00% | 0 |
+| predicted_language | 0 | 0.00% | 0 |
+| detection_confidence | 0 | 0.00% | 0 |
+| english_confidence | 0 | 0.00% | 0 |
+| language_filter_category | 0 | 0.00% | 0 |
+| filter_reason | 0 | 0.00% | 0 |
+| detection_evidence | 0 | 0.00% | 0 |
+---
 
- Method and limitations
-  Method:The following methodology was applied to handle duplicate records and missing values in the dataset.
- -Duplicate Detection "
-"
- Duplicate rows are identified based on exact matching across all columns using df.duplicated().
- The first occurrence of each record is retained, while additional identical rows are counted as duplicates."
-"
- -Handling Empty and Whitespace Values "
-"
- Cells containing only whitespace characters, such as spaces or tabs, are converted into missing values."
-"
- -Handling Missing Values in Body"
-"
- The number of missing values in the body column is calculated. Rows with missing body values are
- then removed because this column contains the main ticket text required for subsequent text-processing stages."
-"
- -Handling Missing Values in Subject "
-"
- Missing values in the subject column are replaced with empty strings ("") instead of removing the entire records. 
- This helps preserve the remaining information in the dataset."
-"
- -Handling Missing Values in Answer "
-"
- Missing values in the answer column are also replaced with empty strings ("") to preserve
- records that may contain other useful information."
-"
- -Saving the Processed Data "
-"
- The processed dataset is saved as a new CSV file. 
- A Markdown report is also generated to document the cleaning operations and their results."
-"
-  #limitations"
-"
- -Whitespace Handling: Only cells containing whitespace characters without actual content
-   are treated as missing values."
-"
- -Empty String Replacement: Replacing missing subject and answer values with empty strings does 
- not recover the original missing information."
-"
- -Other Columns: Missing values in other columns are not directly handled in this 
- stage and may remain in the processed dataset."
-"
- -Scope of Processing: This stage focuses only on duplicate detection and missing-value handling. 
- Advanced text-cleaning operations, such as tokenization and text normalization, are not included."
-"
+## 4. Missing Values Handling
 
-Output Files"
-"
- This stage generates two  main output files:"
-"
- Processed Dataset:"
-"
- File name: Duplicates_Missing_Processed.csv "
-"
- Location: Data folder "
-"
+The following processing rules were applied:
 
- Processing Report:"
-"
- File name: Duplicates_Missing_Report.md"
-"
- Location: Reports folder "
-"
+1. Whitespace-only values were converted into missing values.
 
- 
-In conclusion"
-"
- the Duplicates and Missing Values stage successfully
- applies essential data-cleaning operations to the SmartTicket-NLP dataset."
-"
- The process identifies and removes completely duplicated records, removes rows that do not contain
- the main ticket text, and replaces missing values in the subject and answer columns with empty strings."
-"
- Finally, the cleaned dataset is saved as a new CSV file, and a Markdown report is generated to 
- document the operations and their results."
-"
- This stage provides a cleaner and more organized dataset that can be used in the next stages of the NLP project."
-"
+2. Records were removed only when both subject
+   and body were missing.
 
+3. Missing subject values were replaced with
+   empty strings.
+
+4. Missing body values were replaced with
+   empty strings.
+
+5. Missing target labels were preserved without
+   assigning artificial values.
+
+6. Other missing values were retained.
+
+Records Removed Due to Missing Text:
+0
+---
+
+## 5. Text Duplicate Analysis
+
+Repeated Text Records:
+0
+
+Repeated Text Groups:
+0
+
+Text duplicates were detected using normalized
+subject and body values.
+
+Normalization included:
+
+- Removing leading and trailing whitespace.
+- Case-insensitive comparison.
+- Collapsing repeated whitespace.
+
+Original text values were preserved.
+
+Text duplicates were retained because they may
+represent legitimate independent support tickets.
+---
+
+## 6. Conflicting Labels Analysis
+
+- `queue`: 0 conflicting text groups
+- `priority`: 0 conflicting text groups
+
+Conflicting labels occur when identical ticket
+texts have different classification labels.
+
+These records were retained for further review.
+---
+
+## 7. Missing Target Labels
+
+- `queue`: 0 missing labels (retained, not imputed)
+- `priority`: 0 missing labels (retained, not imputed)
+
+Missing labels were not automatically filled.
+
+Before supervised model training, records
+without the required target label must be handled
+according to the selected classification task.
+---
+
+## 8. Processing Decisions
+
+- Removed fully identical rows.
+- Removed records without usable subject or body.
+- Preserved original text content.
+- Preserved non-text metadata.
+- Retained repeated ticket texts.
+- Retained conflicting labels for review.
+- Avoided generating artificial target labels.
+---
+
+## 9. Recommendations for Next Stages
+
+1. Review conflicting labels before model training.
+
+2. Handle missing target labels separately for
+   ticket routing and priority classification.
+
+3. Prevent data leakage by ensuring identical
+   ticket texts do not appear in both training
+   and testing datasets.
+
+4. Avoid using the answer field as an input feature
+   if it contains information generated after
+   ticket routing.
+
+5. Continue with the next preprocessing stage
+   using the generated processed dataset.
+
+6. When reloading the CSV, note that pandas may
+   interpret empty strings as NaN by default.
+---
+
+## 10. Final Validation
+
+- Row Count Validation: PASSED
+- Missing Text Validation: PASSED
+- Exact Duplicate Validation: PASSED
+
+Final Dataset Records: 19,371
+
+Processing Status: COMPLETED
