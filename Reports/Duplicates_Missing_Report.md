@@ -1,32 +1,47 @@
 
-# Duplicates & Missing Values Processing Report
+# Duplicates & Missing Values Preprocessing Report
 
 ## Project Information
 
-Project: SmartTicket-NLP
+**Project:** SmartTicket-NLP
 
-Stage: Duplicates & Missing Values Preprocessing
+**Stage:** Stage 2 - Duplicates & Missing Values
 
-Input Dataset:
+**Input Dataset:**
 `Data/Processed/sara/english_candidates.csv`
-Output Dataset:
-`Data/Processed/duplicates_missing/duplicates_missing_processed.csv`
+
+**Output Dataset:**
+`Data/Processed/duplicates_missing_processed.csv`
 ---
+
 ## 1. Dataset Overview
 
-- Initial Records: 19,371
-- Initial Features: 23
-- Final Records: 19,371
-- Final Features: 23
+| Metric | Value |
+|---|---:|
+| Initial Records | 19,371 |
+| Initial Features | 23 |
+| Final Records | 19,371 |
+| Final Features | 23 |
 ---
 
 ## 2. Exact Duplicate Analysis
 
-- Exact Duplicate Rows Detected: 0
-- Exact Duplicate Rows Removed: 0
-- Rows After Duplicate Removal: 19,371
-Fully identical records were removed to reduce
-unnecessary data redundancy.
+| Metric | Count |
+|---|---:|
+| Exact Duplicates Detected | 0 |
+| Exact Duplicates Removed | 0 |
+| Rows After Duplicate Removal | 19,371 |
+
+Exact duplicates were identified by comparing
+all original dataset columns while excluding
+language-filtering metadata.
+
+The `source_row_id` column was excluded from
+duplicate comparison but preserved in the
+processed dataset.
+
+The first occurrence of each duplicate record
+was retained.
 ---
 
 ## 3. Missing Values Analysis
@@ -60,49 +75,38 @@ unnecessary data redundancy.
 
 ## 4. Missing Values Handling
 
-The following processing rules were applied:
-
+The following rules were applied:
 1. Whitespace-only values were converted into missing values.
+2. Records were removed only when both subject and body were missing.
+3. Missing subject values were replaced with empty strings.
+4. Missing body values were replaced with empty strings.
+5. Missing target labels were retained without imputation.
+6. Other missing values were preserved.
 
-2. Records were removed only when both subject
-   and body were missing.
-
-3. Missing subject values were replaced with
-   empty strings.
-
-4. Missing body values were replaced with
-   empty strings.
-
-5. Missing target labels were preserved without
-   assigning artificial values.
-
-6. Other missing values were retained.
-
-Records Removed Due to Missing Text:
-0
+**Records Removed Due to Missing Text:** 0
 ---
 
 ## 5. Text Duplicate Analysis
 
-Repeated Text Records:
-0
+| Metric | Count |
+|---|---:|
+| Repeated Text Records | 0 |
+| Repeated Text Groups | 0 |
 
-Repeated Text Groups:
-0
-
-Text duplicates were detected using normalized
+Text duplicates were identified using normalized
 subject and body values.
 
 Normalization included:
-
 - Removing leading and trailing whitespace.
 - Case-insensitive comparison.
 - Collapsing repeated whitespace.
 
-Original text values were preserved.
+Text normalization was used only for comparison.
 
-Text duplicates were retained because they may
-represent legitimate independent support tickets.
+The original text content was preserved.
+
+Remaining text duplicates were retained because
+they may represent independent support tickets.
 ---
 
 ## 6. Conflicting Labels Analysis
@@ -121,52 +125,92 @@ These records were retained for further review.
 - `queue`: 0 missing labels (retained, not imputed)
 - `priority`: 0 missing labels (retained, not imputed)
 
-Missing labels were not automatically filled.
+Missing target labels were not automatically
+filled with artificial values.
 
-Before supervised model training, records
-without the required target label must be handled
-according to the selected classification task.
+Records with missing labels should be handled
+according to the selected classification task
+before supervised model training.
 ---
 
 ## 8. Processing Decisions
 
-- Removed fully identical rows.
-- Removed records without usable subject or body.
-- Preserved original text content.
-- Preserved non-text metadata.
-- Retained repeated ticket texts.
+- Removed exact duplicate records when detected.
+- Excluded language-filtering metadata from duplicate comparison.
+- Preserved source row identifiers.
+- Removed records with both text fields missing.
+- Filled missing subject and body values with empty strings.
+- Preserved original non-text metadata.
+- Retained remaining repeated ticket texts.
 - Retained conflicting labels for review.
 - Avoided generating artificial target labels.
 ---
 
-## 9. Recommendations for Next Stages
+## 9. Processing Validation
+
+| Validation Check | Result |
+|---|---|
+| Row Count | PASS |
+| Column Preservation | PASS |
+| Source ID Uniqueness | PASS |
+| Source ID Completeness | PASS |
+| No Exact Duplicates | PASS |
+| No Empty Text Records | PASS |
+| No Missing Text Values | PASS |
+| Original Row Order | PASS |
+| Original IDs Preserved | PASS |
+| Expected Data Preservation | PASS |
+| Missing Labels Preserved | PASS |
+**Processing Validation Status: PASSED**
+---
+
+## 10. Saved File Validation
+
+| Validation Check | Result |
+|---|---|
+| File Exists | PASS |
+| Saved Row Count | PASS |
+| Saved Column Count | PASS |
+| Saved Column Names | PASS |
+| Saved Source IDs | PASS |
+| Saved Source IDs Unique | PASS |
+| Saved Text Not Completely Missing | PASS |
+
+**Saved File Validation Status: PASSED**
+---
+
+## 11. Recommendations for Next Stages
 
 1. Review conflicting labels before model training.
 
-2. Handle missing target labels separately for
-   ticket routing and priority classification.
+2. Handle missing target labels according to
+   the selected classification task.
 
 3. Prevent data leakage by ensuring identical
    ticket texts do not appear in both training
    and testing datasets.
 
-4. Avoid using the answer field as an input feature
-   if it contains information generated after
-   ticket routing.
+4. Avoid using the answer field as an input
+   feature if it contains information generated
+   after ticket routing.
 
-5. Continue with the next preprocessing stage
-   using the generated processed dataset.
+5. Continue preprocessing using the generated
+   processed dataset.
 
-6. When reloading the CSV, note that pandas may
-   interpret empty strings as NaN by default.
+6. When reloading the CSV, remember that pandas
+   may interpret empty strings as NaN by default.
 ---
 
-## 10. Final Validation
+## 12. Final Summary
 
-- Row Count Validation: PASSED
-- Missing Text Validation: PASSED
-- Exact Duplicate Validation: PASSED
+| Metric | Value |
+|---|---:|
+| Initial Records | 19,371 |
+| Exact Duplicates Removed | 0 |
+| Missing Text Records Removed | 0 |
+| Final Records | 19,371 |
+| Remaining Repeated Text Records | 0 |
 
-Final Dataset Records: 19,371
+**Processing Status: COMPLETED**
 
-Processing Status: COMPLETED
+**Validation Status: PASSED**
