@@ -1,7 +1,11 @@
 
     
-##PART 2: DUPLICATES & MISSING VALUES Report
-##Purpose,"", 
+##PART 2: DUPLICATES & MISSING VALUES Report"
+
+"
+##Purpose,"","
+
+" 
 To ensure data quality and integrity by detecting and removing fully duplicate rows to prevent data leakage 
 and biased model performance, and to handle missing value in core text columns (bode, subject, answer) .
 This step is guarantees that only comlete and clean records are passed to the next stage of the NLP pipeline, 
@@ -10,10 +14,10 @@ enabling accurate text preprocessing and reliable model training.
 ##Dataset Summary
 |Metric|Value|
 |---|---|
-|Rows before processing: 19371|
-|Duplicate rows found: 0|
-|Rows after removing duplicates: 19371|
-|Rows after processing: 19371|
+|Rows before processing:| 19371|
+|Duplicate rows found:| 0|
+|Rows after removing duplicates:| 19371|
+|Rows after processing:| 19371|
 
 
 ##Missing values before Processing:

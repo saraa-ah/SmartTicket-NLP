@@ -56,8 +56,8 @@ def main():
 
     report = f"""
     
-##PART 2: DUPLICATES & MISSING VALUES Report
-##Purpose,"", 
+##PART 2: DUPLICATES & MISSING VALUES Report"\n\n"
+##Purpose,"","\n\n" 
 To ensure data quality and integrity by detecting and removing fully duplicate rows to prevent data leakage 
 and biased model performance, and to handle missing value in core text columns (bode, subject, answer) .
 This step is guarantees that only comlete and clean records are passed to the next stage of the NLP pipeline, 
@@ -66,10 +66,10 @@ enabling accurate text preprocessing and reliable model training.
 ##Dataset Summary
 |Metric|Value|
 |---|---|
-|Rows before processing: {rows_before}|
-|Duplicate rows found: {duplicate_rows}|
-|Rows after removing duplicates: {rows_after_duplicates}|
-|Rows after processing: {rows_after}|
+|Rows before processing:| {rows_before}|
+|Duplicate rows found:| {duplicate_rows}|
+|Rows after removing duplicates:| {rows_after_duplicates}|
+|Rows after processing:| {rows_after}|
 
 
 ##Missing values before Processing:
