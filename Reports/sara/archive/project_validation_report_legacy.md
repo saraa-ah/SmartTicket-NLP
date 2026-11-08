@@ -1,3 +1,14 @@
+> [!WARNING]
+> **ARCHIVED HISTORICAL REPORT — DO NOT USE AS CURRENT VALIDATION EVIDENCE**
+>
+> This document belongs to an **older version** of the language-filtering pipeline (which exported `19,319` English candidates and `460` manual-review records across `25` columns, and used a historical `10`-test suite in `tests/test_sara_integration.py`).
+>
+> It is preserved strictly for historical traceability and **must not** be used as validation evidence for the current implementation in `Preprocessing/language_filtering_sara.py` (`19,371` English candidates, `23` columns, no `manual_review.csv` export). For current pipeline metrics and validation results, see:
+> - `Reports/sara/language_filtering_report.md`
+> - `Reports/sara/language_validation_results.md`
+
+---
+
 # Final Portability & Release Readiness Report
 
 **Project:** Customer Support Ticket NLP Preprocessing Pipeline  
