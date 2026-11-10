@@ -27,6 +27,7 @@
 - URL removal.
 - Email address removal.
 - Whitespace normalization.
+- Escaped newline/tab removal (`\n`, `\r`, `\t`).
 - Leading and trailing whitespace removal.
 - Subject and body cleaning.
 - Subject and body combination.
