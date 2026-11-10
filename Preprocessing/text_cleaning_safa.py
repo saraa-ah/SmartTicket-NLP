@@ -66,6 +66,9 @@ EMAIL_RE = re.compile(
     r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b"
 )
 
+# تعبير منظم شامل لإزالة الرموز النصية للأسطر الجديدة والمسافات الزائدة
+WHITESPACE_RE = re.compile(r"[\n\r\t]+|\\n|\\r|\\t")
+
 SPACE_RE = re.compile(r"\s+")
 
 
@@ -83,6 +86,9 @@ def clean_text(value):
     text = URL_RE.sub(" ", text)
 
     text = EMAIL_RE.sub(" ", text)
+
+    # إزالة رموز الأسطر والمسافات الخاصة والشرطات المائلة الحرفية
+    text = WHITESPACE_RE.sub(" ", text)
 
     text = SPACE_RE.sub(" ", text).strip()
 
@@ -436,6 +442,7 @@ def main():
 - URL removal.
 - Email address removal.
 - Whitespace normalization.
+- Escaped newline/tab removal (`\\n`, `\\r`, `\\t`).
 - Leading and trailing whitespace removal.
 - Subject and body cleaning.
 - Subject and body combination.
