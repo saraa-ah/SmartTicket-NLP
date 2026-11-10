@@ -1,34 +1,58 @@
 # Text Cleaning Report
 
-**Project:** SmartTicket-NLP  
-**Stage:** 3 — Text Cleaning  
-**Input:** `Data/Processed/duplicates_missing_processed.csv`  
-**Output:** `Data/Processed/text_cleaning_processed.csv`
+*Project:* SmartTicket-NLP
 
-## Dataset overview
+*Stage:* 3 - Text Cleaning
+
+*Input:* Data/Processed/duplicates_missing_processed.csv
+
+*Output:* Data/Processed/text_cleaning_processed.csv.gz
+
+## Dataset Overview
 
 | Metric | Value |
 |---|---:|
-| Input rows | 19,371 |
-| Output rows | 19,371 |
-| Original columns | 23 |
-| Output columns | 26 |
-| Empty original subjects | 2,634 |
-| Empty cleaned subjects | 2,634 |
+| Input Rows | 19,371 |
+| Output Rows | 19,371 |
+| Original Columns | 23 |
+| Output Columns | 26 |
+| Empty Original Subjects | 2,634 |
+| Empty Cleaned Subjects | 2,634 |
+| Removed Rows | 0 |
+| Compressed File Size | 5.00 MiB |
 
-## Cleaning operations
+## Cleaning Operations
 
-- Case folding (lowercase-like Unicode normalization).
-- Removal of URLs and email addresses from the new cleaned text columns.
-- Whitespace normalization and trimming.
-- Preservation of original `subject`, `body`, labels, IDs and all metadata.
-- Creation of `cleaned_subject`, `cleaned_body`, and `cleaned_text`.
-- Technical punctuation (e.g., `C++`, `C#`, `.NET`) and digits are retained.
-- No rows are removed and no duplicate or missing-value processing is repeated.
+- Case folding.
+- URL removal.
+- Email address removal.
+- Whitespace normalization.
+- Leading and trailing whitespace removal.
+- Subject and body cleaning.
+- Subject and body combination.
+- Preservation of technical punctuation and digits.
+- Preservation of negation words.
+- Preservation of original text columns.
+- Preservation of queue and priority labels.
+- Preservation of source_row_id.
+- No rows removed.
 
-**Deferred to the next stage:** tokenization, lemmatization and any optional stopword filtering. Negation words are retained.
+## New Columns
 
-## Processing validation
+- cleaned_subject
+- cleaned_body
+- cleaned_text
+
+## Deferred Operations
+
+The following operations will be performed
+in the next preprocessing stage:
+
+- Tokenization
+- Lemmatization
+- Optional Stopword Removal
+
+## Processing Validation
 
 | Check | Result |
 |---|---|
@@ -41,19 +65,42 @@
 | No empty combined texts | PASS |
 | No repeated whitespace | PASS |
 
-## Saved-file validation
+## Saved File Validation
 
 | Check | Result |
 |---|---|
 | Saved row count | PASS |
 | Saved column names | PASS |
-| Saved IDs | PASS |
-| Saved queue labels | PASS |
-| Saved priority labels | PASS |
+| Saved Source IDs | PASS |
+| Saved Queue labels | PASS |
+| Saved Priority labels | PASS |
 | Saved cleaned text | PASS |
 
-**Status:** PASSED
+## File Size Validation
 
-## Modeling notes
+*Compressed Size:* 5.00 MiB
 
-Use `cleaned_text` as an optional text input for later feature engineering. Do not use `answer` as a predictive input if it is generated after ticket handling. Compare preprocessing choices on validation data; do not assume aggressive cleaning improves every model.
+*GitHub Status:* Within GitHub web upload limit
+
+## Modeling Notes
+
+The cleaned_text column can be used
+for subsequent NLP feature engineering.
+
+The source_row_id column is preserved
+for tracking purposes only.
+
+The queue and priority columns remain
+unchanged and will be used as target labels.
+
+The answer column should not be used
+as a predictive input if it contains
+information generated after ticket handling.
+
+## Final Status
+
+*Text Cleaning: PASSED*
+
+*Data Preservation: PASSED*
+
+*Saved File Validation: PASSED*
