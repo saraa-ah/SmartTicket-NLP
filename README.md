@@ -41,3 +41,13 @@ The project uses a multilingual customer support ticket dataset containing 28,58
 ## Status
 
 In Progress — Data Preprocessing.
+- Stage 4 – Hadeel: Tokenization, Lemmatization, Stopword Handling, Label Inspection, Train/Validation/Test Split.
+- Stage 5 – Raneem: Feature Engineering, Text Vectorization, Class Imbalance Handling, Final Preprocessing Checks.
+
+## Planned Models:
+
+Multinomial Naive Bayes (Baseline)
+
+Logistic Regression
+
+Linear Support Vector Machine (Linear SVM)
