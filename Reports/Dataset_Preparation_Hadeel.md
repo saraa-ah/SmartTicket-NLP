@@ -1,6 +1,5 @@
 # NLP Processing & Dataset Preparation Report (Stage 4)
 
-*Generated automatically by `Preprocessing/Dataset_Preparation_Hadeel.py` on 2026-11-12 12:18:34. Every number below was computed by that execution.*
 
 ## 1. Project and Stage Information
 
