@@ -1,6 +1,5 @@
 # Independent Preprocessing Validation Report
 
-*Generated automatically by `Preprocessing/Validate_Preprocessing_Hadeel.py` on 2026-11-12 12:28:48. The script reads the final files, never changes them, and does not import the Stage 4 script.*
 
 ## 1. Summary
 
