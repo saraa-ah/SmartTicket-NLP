@@ -1,0 +1,13 @@
+# Python virtual environments
+.venv/
+.venv-linux/
+.venv312/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local editor files
+.vscode/
