@@ -4,7 +4,44 @@
 - Train: 15497 tickets (`train_Hadeel.csv.gz`); Test: 3874 tickets (`test_Hadeel.csv`); total: 19371.
 - Train and test were combined temporarily in memory for descriptive analysis only. The combined file was not saved and the original files were not modified.
 - Columns: subject, body, answer, type, queue, priority, language, version, tag_1, tag_2, tag_3, tag_4, tag_5, tag_6, tag_7, tag_8, source_row_id, predicted_language, detection_confidence, english_confidence, language_filter_category, filter_reason, detection_evidence, cleaned_subject, cleaned_body, cleaned_text, tokens, lemmatized_text, processed_text, group_id, label_conflict_group, dataset_split.
-- Missing values (all columns): 0; duplicate rows: 0; empty processed texts: 0.
+- Missing/blank cells (all columns): 69115; exact duplicate rows including IDs: 0; empty processed texts: 0.
+- Missing/blank-cell counts by column (blank values are preserved by `keep_default_na=False`, so `isna()` alone would undercount them):
+
+```
+                          Missing Values (NaN or Blank)  Missing Percentage
+subject                                            2634                13.6
+body                                                  0                 0.0
+answer                                                6                0.03
+type                                                  0                 0.0
+queue                                                 0                 0.0
+priority                                              0                 0.0
+language                                              0                 0.0
+version                                               0                 0.0
+tag_1                                                 0                 0.0
+tag_2                                                 6                0.03
+tag_3                                                73                0.38
+tag_4                                              1950               10.07
+tag_5                                              9293               47.97
+tag_6                                             15388               79.44
+tag_7                                             18082               93.35
+tag_8                                             19049               98.34
+source_row_id                                         0                 0.0
+predicted_language                                    0                 0.0
+detection_confidence                                  0                 0.0
+english_confidence                                    0                 0.0
+language_filter_category                              0                 0.0
+filter_reason                                         0                 0.0
+detection_evidence                                    0                 0.0
+cleaned_subject                                    2634                13.6
+cleaned_body                                          0                 0.0
+cleaned_text                                          0                 0.0
+tokens                                                0                 0.0
+lemmatized_text                                       0                 0.0
+processed_text                                        0                 0.0
+group_id                                              0                 0.0
+label_conflict_group                                  0                 0.0
+dataset_split                                         0                 0.0
+```
 - Text length, vocabulary and frequent-word analyses use the **train set only**, so they can safely guide feature engineering without test leakage. Label distributions and conflicts are descriptive and use train + test.
 
 ## 2. Department Distribution
@@ -80,33 +117,34 @@ Technical Support                58.0  11.6    30.4
 Observations (computed from the table above):
 - Highest share of **high** priority: Service Outages and Maintenance (70.3%) and Technical Support (58.0%).
 - Highest share of **low** priority: General Inquiry (58.2%) and Human Resources (49.1%).
-- Overall priority mix is 40.5% medium / 38.9% high / 20.6% low, so departments whose mix differs strongly from this have a characteristic priority profile. Department and priority are therefore **not independent**: the department label carries information about priority (and the text may carry it too).
+- Overall priority mix is 40.5% medium / 38.9% high / 20.6% low. Department priority shares differ descriptively; a formal statistical test would be needed for an inferential claim of dependence.
 - Smallest department-priority cell: General Inquiry / high with 41 tickets (across train + test), so per-cell metrics for rare combinations will be unstable.
 
 ## 5. Text Length Analysis (train only)
 ![Text length](../EDA%26Visualizations/Figures_Raneem/Text_Length_Raneem.png)
 
 ```
-       Before Preprocessing  After Preprocessing
-count              15497.00             15497.00
-mean                  58.57                39.04
-std                   26.83                16.75
-min                    4.00                 3.00
-25%                   36.00                25.00
-50%                   59.00                39.00
-75%                   82.00                54.00
-max                  172.00               115.00
+       Before Preprocessing (whitespace tokens)  After Preprocessing (whitespace tokens)
+count                                  15497.00                                 15497.00
+mean                                      58.57                                    39.04
+std                                       26.83                                    16.75
+min                                        4.00                                     3.00
+25%                                       36.00                                    25.00
+50%                                       59.00                                    39.00
+75%                                       82.00                                    54.00
+max                                      172.00                                   115.00
 ```
 
-After preprocessing, 95% of train tickets have at most 62 words and 99% at most 70 words. These figures can inform a maximum sequence length or truncation threshold later.
-- Median length falls from 59 to 39 words (mean 58.6 to 39.0), which is the effect of stopword removal; the distribution keeps its shape.
-- Tickets are short and fairly uniform (max 115 words after preprocessing, minimum 3), so no extreme outliers need special handling and very short tickets carry little text.
+Using approximate whitespace-token counts, 95% of training tickets have at most 62 tokens and 99% at most 70. These are descriptive percentiles, not a recommended sequence-length threshold; a tokenizer and modeling objective must be selected later.
+- Length counts are approximate whitespace-token measures and can split punctuation-marked forms inconsistently; use a consistent model tokenizer before setting sequence limits.
+- Median length falls from 59 to 39 words (mean 58.6 to 39.0), consistent with the combined effects of the existing text preprocessing stages; this EDA does not isolate the contribution of any single preprocessing step.
+- Observed training-set processed text spans 3 to 115 whitespace tokens. These descriptive extremes alone cannot establish whether any ticket needs truncation; that depends on a defined downstream model and tokenizer.
 
 ## 6. Vocabulary Analysis (train only)
 ![Vocabulary](../EDA%26Visualizations/Figures_Raneem/Vocabulary_Analysis_Raneem.png)
 
 Unique words: 10897 before preprocessing, 3777 after (65.34% reduction).
-Caveat: the 'before' vocabulary is built by splitting raw subject + body on whitespace and lower-casing, so punctuation attached to words (for example `issue,` vs `issue`) counts as separate types. Part of the reduction therefore comes from tokenisation, lemmatisation and punctuation handling, not only from stopword removal. The 'after' vocabulary (about 3.8k types) is small enough for a bag-of-words / TF-IDF representation.
+Both vocabulary sizes are **approximate whitespace-token types**, lower-cased consistently. Attached punctuation can still create different apparent types (e.g. `issue,` vs `issue`). The observed reduction reflects the upstream processed representation and does not isolate any single cleaning step. No vectorizer settings or modeling suitability are inferred here.
 
 ## 7. Most Frequent Words (train only)
 ![Frequent words](../EDA%26Visualizations/Figures_Raneem/Frequent_Words_Raneem.png)
@@ -155,17 +193,17 @@ Top words by priority:
 - **low**: issue (2395), datum (1919), support (1745), would (1656), could (1489), problem (1406), update (1344), system (1270), provide (1251), customer (1242)
 - **medium**: issue (4846), datum (3588), support (3345), would (3069), problem (2846), could (2620), system (2577), update (2561), assistance (2391), software (2295)
 
-Observations:
-- The most frequent words (issue, support, system, problem, update, assistance, would, could) appear near the top in almost every department and every priority level, so on their own they carry little discriminative value. This is typical of templated support tickets.
-- Some words are clearly department-specific: for example *billing* and *payment* for Billing and Payments, and *service*, *outage*, *disruption*, *impact* for Service Outages and Maintenance. These are the kind of terms feature engineering should be able to exploit.
-- The three priority levels share nearly the same top words, so priority is unlikely to be separable by frequent words alone; it will need weighting such as TF-IDF or the department/context signal.
-- Preprocessing artefacts to be aware of: *datum* is the spaCy lemma of *data*, and `?` appears as a frequent token because `?` and `!` were deliberately kept. *would*, *could* and similar modal words are frequent because they were protected from stopword removal on purpose. None of these were changed in this stage.
+Observations computed from the training word-frequency tables:
+- Highest-frequency processed tokens: `issue` (12352), `datum` (8670), `support` (8280), `would` (7400), `system` (7154), `problem` (7089), `update` (6609), `could` (6393).
+- Tokens shared among the top 10 of all three priority levels: `datum`, `issue`, `problem`, `support`, `system`, `update`, `would`.
+- Token occurrence counts alone do not show predictive importance or class separability. These observations are descriptive and require later feature-engineering and modeling checks.
+- No upstream lemmatization, punctuation handling, or other preprocessing step was modified in this analysis.
 
 ## 8. Class Imbalance
 - **Department**: 10 classes; largest = Technical Support (5701, 29.43%); smallest = General Inquiry (268, 1.38%); imbalance ratio = 21.27:1 (severe).
 - **Priority**: 3 classes; largest = medium (7849, 40.52%); smallest = low (3997, 20.63%); imbalance ratio = 1.96:1 (mild).
 
-Potential impact on models: with imbalanced targets, accuracy can look high while the minority classes are poorly predicted, because the model is rewarded for favouring majority classes. Evaluation should therefore use macro-F1 and per-class precision/recall, not accuracy alone. Class weights or stratified splits can be considered later. No balancing or resampling was applied in this stage.
+Potential impact on models: with imbalanced targets, accuracy can look high while the minority classes are poorly predicted, because the model is rewarded for favouring majority classes. Evaluation should therefore use macro-F1 and per-class precision/recall, not accuracy alone. Class weights can be considered later using training data only; do not change the existing train/test split. No balancing or resampling was applied in this stage.
 
 ## 9. Conflicting Labels
 - Similar-ticket groups: 4866 of 10366 groups (13871 tickets).
@@ -173,7 +211,8 @@ Potential impact on models: with imbalanced targets, accuracy can look high whil
   - Department conflict only: 29
   - Priority conflict only: 18
   - Both department and priority: 98
-- These numbers come from the group and conflict columns produced by Hadeel's pipeline; no similarity analysis was re-run.
+- These counts summarize Stage-4 `group_id` and `label_conflict_group` fields, not new similarity discovery. They are checked automatically against the Stage-4 report reference: 29 queue-only, 18 priority-only, 98 both, 145 groups and 1,170 tickets.
+- Conflict-type subtotal matches flagged group total: True.
 - **Why the original labels were kept unchanged:** we do not have the original labelling criteria or any reliable reference that determines which label is correct for a conflicting group. Changing or removing labels would introduce our own assumptions. The conflicts are documented here and should be considered when interpreting model errors.
 
 ## 10. Validation
@@ -189,10 +228,12 @@ Potential impact on models: with imbalanced targets, accuracy can look high whil
 - Original data files unchanged (hash check): True
 - All six figures saved in the expected folder: True
 - Word, vocabulary and length analyses used the train set only.
+- Conflict category reconciliation: PASS; Stage-4 reference cross-check: PASS.
+- Important: this validation documents exact observed overlaps only; it cannot rule out all leakage or prove label correctness.
 
 ## 11. Conclusion: Readiness for Feature Engineering
-The preprocessed data has complete labels and texts, clean train/test separation (see validation above) and unchanged source files, so it can proceed to feature engineering. Points to carry forward:
+The observed critical checks passed and the Stage-4 conflict totals match the reference figures. These results support a review for progression to feature engineering; exact-match checks alone cannot exclude every possible form of data leakage. Points to carry forward:
 - Class imbalance (department 21.27:1, priority 1.96:1) should be handled at the modelling/evaluation stage, with macro-level metrics.
-- Label-conflict groups (145) place a ceiling on achievable accuracy and should be kept in mind when reading errors.
-- Vocabulary and length statistics from the train set can guide vectorizer settings and sequence length.
+- Label-conflict groups (145) can introduce ambiguity and should be kept in mind when interpreting model errors; a numeric performance ceiling cannot be inferred from this count alone.
+- Approximate vocabulary and length statistics from the training set can be considered when comparing later feature representations, after a consistent tokenizer and model requirements are selected.
 - Any item marked REVIEW in the validation section should be resolved before merging.
