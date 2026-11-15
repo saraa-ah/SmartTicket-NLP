@@ -62,11 +62,18 @@ report = {}  # numbers collected here are written into the final report
 # ---------------------------------------------------------------------------
 print("\n--- Final Dataset Inspection ---")
 
+# Hadeel's keep_default_na=False preserves blank cells as empty strings.
+# Count both actual NaN and whitespace-only values as missing for EDA.
+missing_mask = df.isna() | df.apply(
+    lambda c: c.astype("string").str.strip().eq("").fillna(False)
+)
 inspection = pd.DataFrame({
     "Data Type": df.dtypes.astype(str),
-    "Missing Values": df.isnull().sum(),
-    "Missing Percentage": (df.isnull().mean() * 100).round(2),
-    "Empty Strings": (df.astype(str).apply(lambda c: c.str.strip().eq("")).sum()),
+    "Missing Values (NaN or Blank)": missing_mask.sum(),
+    "Missing Percentage": (missing_mask.mean() * 100).round(2),
+    "Empty Strings": df.apply(
+        lambda c: c.astype("string").str.strip().eq("").fillna(False)
+    ).sum(),
 })
 print(inspection.to_string())
 
@@ -81,7 +88,8 @@ report["n_test"] = len(test)
 report["columns"] = train.columns.tolist()
 report["dup_rows"] = dup_rows
 report["empty_texts"] = empty_texts
-report["missing_total"] = int(df.isnull().sum().sum())
+report["missing_total"] = int(missing_mask.sum().sum())
+report["inspection"] = inspection
 
 # ---------------------------------------------------------------------------
 # 2. Department Distribution  (Figure 1)
@@ -181,15 +189,15 @@ before_length = raw_text_train.str.split().str.len()
 after_length = train["processed_text"].fillna("").str.split().str.len()
 
 length_summary = pd.DataFrame({
-    "Before Preprocessing": before_length.describe(),
-    "After Preprocessing": after_length.describe(),
+    "Before Preprocessing (whitespace tokens)": before_length.describe(),
+    "After Preprocessing (whitespace tokens)": after_length.describe(),
 })
 print("\n--- Text Length Analysis (train only) ---")
 print(length_summary.round(2))
 
 plt.figure(figsize=(12, 6))
-plt.hist(before_length, bins=50, alpha=0.6, label="Before Preprocessing", color="steelblue")
-plt.hist(after_length, bins=50, alpha=0.6, label="After Preprocessing", color="orange")
+plt.hist(before_length, bins=50, alpha=0.6, label="Before Preprocessing (whitespace tokens)", color="steelblue")
+plt.hist(after_length, bins=50, alpha=0.6, label="After Preprocessing (whitespace tokens)", color="orange")
 plt.title("Text Length Before and After Preprocessing (Train Only)")
 plt.xlabel("Number of Words")
 plt.ylabel("Number of Tickets")
@@ -272,7 +280,7 @@ print("Vocabulary After:", after_size)
 print(f"Vocabulary Reduction: {reduction:.2f}%")
 
 plt.figure(figsize=(8, 6))
-bars = plt.bar(["Before Preprocessing", "After Preprocessing"],
+bars = plt.bar(["Before Preprocessing (whitespace tokens)", "After Preprocessing (whitespace tokens)"],
                [before_size, after_size], color=["steelblue", "orange"])
 for bar in bars:
     plt.text(bar.get_x() + bar.get_width() / 2, bar.get_height(),
@@ -341,8 +349,12 @@ conflict_groups = conflict_tickets["group_id"].unique()
 print("Tickets in Label Conflict Groups:", len(conflict_tickets))
 print("Label Conflict Groups:", len(conflict_groups))
 
-q_nunique = conflict_tickets.groupby("group_id")["queue"].nunique()
-p_nunique = conflict_tickets.groupby("group_id")["priority"].nunique()
+# A conflict flag may mark only some rows in a group. Compare labels across
+# ALL original rows belonging to flagged groups, not flagged rows alone.
+flagged_groups = df.loc[conflict_flag, "group_id"].dropna().unique()
+conflict_full_groups = df[df["group_id"].isin(flagged_groups)]
+q_nunique = conflict_full_groups.groupby("group_id")["queue"].nunique(dropna=False)
+p_nunique = conflict_full_groups.groupby("group_id")["priority"].nunique(dropna=False)
 
 dept_conflict = q_nunique > 1
 prio_conflict = p_nunique.reindex(q_nunique.index) > 1
@@ -356,7 +368,28 @@ print("Priority-only conflict groups:", prio_only)
 print("Both department and priority conflict groups:", both)
 print("Check: sum =", dept_only + prio_only + both,
       "| total conflict groups =", len(conflict_groups))
-print("NOTE: compare these numbers with Hadeel's report before merging.")
+conflict_consistent = (dept_only + prio_only + both == len(conflict_groups))
+print("Conflict categories cover every flagged group:", conflict_consistent)
+# Values transcribed from the Stage-4 Hadeel report and confirmed in the
+# screenshots supplied for this project. Compare them against the data at run time.
+EXPECTED_CONFLICTS_STAGE4 = {
+    "dept_only": 29,
+    "prio_only": 18,
+    "both": 98,
+    "groups": 145,
+    "tickets": 1170,
+}
+observed_conflicts = {
+    "dept_only": dept_only,
+    "prio_only": prio_only,
+    "both": both,
+    "groups": len(conflict_groups),
+    "tickets": len(conflict_tickets),
+}
+conflict_matches_stage4 = observed_conflicts == EXPECTED_CONFLICTS_STAGE4
+print("Stage-4 conflict count agreement:", conflict_matches_stage4)
+print("Expected:", EXPECTED_CONFLICTS_STAGE4)
+print("Observed:", observed_conflicts)
 print("No tickets were removed or modified.")
 
 report["total_groups"] = len(group_sizes)
@@ -367,6 +400,8 @@ report["conflict_groups"] = len(conflict_groups)
 report["dept_only"] = dept_only
 report["prio_only"] = prio_only
 report["both_conflict"] = both
+report["conflict_consistent"] = conflict_consistent
+report["conflict_matches_stage4"] = conflict_matches_stage4
 
 # ---------------------------------------------------------------------------
 # 10. Final Preprocessing Validation
@@ -376,13 +411,13 @@ print("\n--- Final Preprocessing Validation ---")
 validation = {
     "Missing processed texts": int(df["processed_text"].isna().sum()),
     "Empty processed texts": empty_texts,
-    "Missing department labels": int(df["queue"].isna().sum()),
-    "Missing priority labels": int(df["priority"].isna().sum()),
-    "Missing source IDs": int(df["source_row_id"].isna().sum()),
+    "Missing department labels": int(df["queue"].astype("string").str.strip().eq("").fillna(True).sum()),
+    "Missing priority labels": int(df["priority"].astype("string").str.strip().eq("").fillna(True).sum()),
+    "Missing source IDs": int(df["source_row_id"].astype("string").str.strip().eq("").fillna(True).sum()),
     "Duplicate source IDs": int(df["source_row_id"].duplicated().sum()),
-    "Train-test ID overlap": len(set(train["source_row_id"]) & set(test["source_row_id"])),
-    "Train-test group overlap": len(set(train["group_id"]) & set(test["group_id"])),
-    "Train-test text overlap": len(set(train["processed_text"]) & set(test["processed_text"])),
+    "Train-test ID overlap": len(set(train["source_row_id"].astype(str)) & set(test["source_row_id"].astype(str))),
+    "Train-test group overlap": len(set(train["group_id"].astype(str)) & set(test["group_id"].astype(str))),
+    "Train-test text overlap": len(set(train["processed_text"].astype(str)) & set(test["processed_text"].astype(str))),
 }
 for check, result in validation.items():
     status = "PASS" if result == 0 else "REVIEW"
@@ -405,21 +440,30 @@ expected_figs = [
 missing_figs = [f for f in expected_figs if not (FIG_DIR / f).exists()]
 print("All figures saved:", not missing_figs, missing_figs if missing_figs else "")
 
-print("Word/vocabulary analysis computed on train only: True (train.* used above)")
+print("Word/vocabulary/length analysis computed using train only (verified in source code)")
 print("Total tickets:", len(df), "| Train:", len(train), "| Test:", len(test))
 
 report["validation"] = validation
 report["files_unchanged"] = files_unchanged
 report["figs_ok"] = not missing_figs
 
+# Stop instead of silently generating a seemingly valid report when critical
+# integrity rules are violated. Noncritical columns may remain blank.
+critical_failures = [name for name, count in validation.items() if count != 0]
+if not files_unchanged:
+    critical_failures.append("original input-file hash changed")
+if missing_figs:
+    critical_failures.append("missing figure files: " + ", ".join(missing_figs))
+if not conflict_consistent or not conflict_matches_stage4:
+    critical_failures.append("conflict counts disagree with Stage-4 reference")
+if critical_failures:
+    raise RuntimeError("EDA VALIDATION FAILED; report not generated: " + "; ".join(critical_failures))
+print("CRITICAL VALIDATION: PASS")
+
 # ---------------------------------------------------------------------------
 # 11. Final EDA Report (Markdown, numbers pulled directly from the variables
 #     above so the report always matches the code and the figures)
 # ---------------------------------------------------------------------------
-def md_table(df_):
-    return df_.to_markdown() if hasattr(df_, "to_markdown") else df_.to_string()
-
-
 try:
     import tabulate  # noqa: F401
     _has_tabulate = True
@@ -455,7 +499,10 @@ add("## 1. Data Description")
 add(f"- Train: {report['n_train']} tickets (`train_Hadeel.csv.gz`); Test: {report['n_test']} tickets (`test_Hadeel.csv`); total: {report['n_total']}.")
 add("- Train and test were combined temporarily in memory for descriptive analysis only. The combined file was not saved and the original files were not modified.")
 add(f"- Columns: {', '.join(report['columns'])}.")
-add(f"- Missing values (all columns): {report['missing_total']}; duplicate rows: {report['dup_rows']}; empty processed texts: {report['empty_texts']}.")
+add(f"- Missing/blank cells (all columns): {report['missing_total']}; exact duplicate rows including IDs: {report['dup_rows']}; empty processed texts: {report['empty_texts']}.")
+add("- Missing/blank-cell counts by column (blank values are preserved by `keep_default_na=False`, so `isna()` alone would undercount them):")
+add("")
+add(table(report["inspection"][["Missing Values (NaN or Blank)", "Missing Percentage"]]))
 add("- Text length, vocabulary and frequent-word analyses use the **train set only**, so they can safely guide feature engineering without test leakage. Label distributions and conflicts are descriptive and use train + test.")
 add("")
 
@@ -492,7 +539,7 @@ _top_low = _sh["low"].sort_values(ascending=False)
 add("Observations (computed from the table above):")
 add(f"- Highest share of **high** priority: {_top_high.index[0]} ({_top_high.iloc[0]}%) and {_top_high.index[1]} ({_top_high.iloc[1]}%).")
 add(f"- Highest share of **low** priority: {_top_low.index[0]} ({_top_low.iloc[0]}%) and {_top_low.index[1]} ({_top_low.iloc[1]}%).")
-add(f"- Overall priority mix is {priority_percentages.get('medium', 0):.1f}% medium / {priority_percentages.get('high', 0):.1f}% high / {priority_percentages.get('low', 0):.1f}% low, so departments whose mix differs strongly from this have a characteristic priority profile. Department and priority are therefore **not independent**: the department label carries information about priority (and the text may carry it too).")
+add(f"- Overall priority mix is {priority_percentages.get('medium', 0):.1f}% medium / {priority_percentages.get('high', 0):.1f}% high / {priority_percentages.get('low', 0):.1f}% low. Department priority shares differ descriptively; a formal statistical test would be needed for an inferential claim of dependence.")
 _stack = department_priority.stack()
 add(f"- Smallest department-priority cell: {_stack.idxmin()[0]} / {_stack.idxmin()[1]} with {int(_stack.min())} tickets (across train + test), so per-cell metrics for rare combinations will be unstable.")
 add("")
@@ -502,17 +549,18 @@ add(f"![Text length]({fig_rel}Text_Length_Raneem.png)")
 add("")
 add(table(report["length_summary"]))
 add("")
-add(f"After preprocessing, 95% of train tickets have at most {report['len_p95_after']:.0f} words and 99% at most {report['len_p99_after']:.0f} words. These figures can inform a maximum sequence length or truncation threshold later.")
+add(f"Using approximate whitespace-token counts, 95% of training tickets have at most {report['len_p95_after']:.0f} tokens and 99% at most {report['len_p99_after']:.0f}. These are descriptive percentiles, not a recommended sequence-length threshold; a tokenizer and modeling objective must be selected later.")
 _ls = report["length_summary"]
-add(f"- Median length falls from {_ls.loc['50%','Before Preprocessing']:.0f} to {_ls.loc['50%','After Preprocessing']:.0f} words (mean {_ls.loc['mean','Before Preprocessing']:.1f} to {_ls.loc['mean','After Preprocessing']:.1f}), which is the effect of stopword removal; the distribution keeps its shape.")
-add(f"- Tickets are short and fairly uniform (max {_ls.loc['max','After Preprocessing']:.0f} words after preprocessing, minimum {_ls.loc['min','After Preprocessing']:.0f}), so no extreme outliers need special handling and very short tickets carry little text.")
+add("- Length counts are approximate whitespace-token measures and can split punctuation-marked forms inconsistently; use a consistent model tokenizer before setting sequence limits.")
+add(f"- Median length falls from {_ls.loc['50%','Before Preprocessing (whitespace tokens)']:.0f} to {_ls.loc['50%','After Preprocessing (whitespace tokens)']:.0f} words (mean {_ls.loc['mean','Before Preprocessing (whitespace tokens)']:.1f} to {_ls.loc['mean','After Preprocessing (whitespace tokens)']:.1f}), consistent with the combined effects of the existing text preprocessing stages; this EDA does not isolate the contribution of any single preprocessing step.")
+add(f"- Observed training-set processed text spans {_ls.loc['min','After Preprocessing (whitespace tokens)']:.0f} to {_ls.loc['max','After Preprocessing (whitespace tokens)']:.0f} whitespace tokens. These descriptive extremes alone cannot establish whether any ticket needs truncation; that depends on a defined downstream model and tokenizer.")
 add("")
 
 add("## 6. Vocabulary Analysis (train only)")
 add(f"![Vocabulary]({fig_rel}Vocabulary_Analysis_Raneem.png)")
 add("")
 add(f"Unique words: {report['vocab_before']} before preprocessing, {report['vocab_after']} after ({report['vocab_reduction']:.2f}% reduction).")
-add("Caveat: the 'before' vocabulary is built by splitting raw subject + body on whitespace and lower-casing, so punctuation attached to words (for example `issue,` vs `issue`) counts as separate types. Part of the reduction therefore comes from tokenisation, lemmatisation and punctuation handling, not only from stopword removal. The 'after' vocabulary (about 3.8k types) is small enough for a bag-of-words / TF-IDF representation.")
+add("Both vocabulary sizes are **approximate whitespace-token types**, lower-cased consistently. Attached punctuation can still create different apparent types (e.g. `issue,` vs `issue`). The observed reduction reflects the upstream processed representation and does not isolate any single cleaning step. No vectorizer settings or modeling suitability are inferred here.")
 add("")
 
 add("## 7. Most Frequent Words (train only)")
@@ -530,18 +578,22 @@ add("")
 for pr, words in report["words_by_priority"].items():
     add(f"- **{pr}**: " + ", ".join(f"{w} ({c})" for w, c in words[:10]))
 add("")
-add("Observations:")
-add("- The most frequent words (issue, support, system, problem, update, assistance, would, could) appear near the top in almost every department and every priority level, so on their own they carry little discriminative value. This is typical of templated support tickets.")
-add("- Some words are clearly department-specific: for example *billing* and *payment* for Billing and Payments, and *service*, *outage*, *disruption*, *impact* for Service Outages and Maintenance. These are the kind of terms feature engineering should be able to exploit.")
-add("- The three priority levels share nearly the same top words, so priority is unlikely to be separable by frequent words alone; it will need weighting such as TF-IDF or the department/context signal.")
-add("- Preprocessing artefacts to be aware of: *datum* is the spaCy lemma of *data*, and `?` appears as a frequent token because `?` and `!` were deliberately kept. *would*, *could* and similar modal words are frequent because they were protected from stopword removal on purpose. None of these were changed in this stage.")
+add("Observations computed from the training word-frequency tables:")
+_top = report["overall_words"].head(8)
+add("- Highest-frequency processed tokens: " + ", ".join(
+    f"`{r.Word}` ({int(r.Frequency)})" for r in _top.itertuples(index=False)) + ".")
+_shared = set.intersection(*(set(w for w, _ in ranked[:10]) for ranked in report["words_by_priority"].values())) if report["words_by_priority"] else set()
+add("- Tokens shared among the top 10 of all three priority levels: " +
+    (", ".join(f"`{w}`" for w in sorted(_shared)) if _shared else "none") + ".")
+add("- Token occurrence counts alone do not show predictive importance or class separability. These observations are descriptive and require later feature-engineering and modeling checks.")
+add("- No upstream lemmatization, punctuation handling, or other preprocessing step was modified in this analysis.")
 add("")
 
 add("## 8. Class Imbalance")
 for name, info in [("Department", imb_q), ("Priority", imb_p)]:
     add(f"- **{name}**: {info['n_classes']} classes; largest = {info['largest']} ({info['largest_count']}, {info['largest_pct']}%); smallest = {info['smallest']} ({info['smallest_count']}, {info['smallest_pct']}%); imbalance ratio = {info['ratio']:.2f}:1 ({severity(info['ratio'])}).")
 add("")
-add("Potential impact on models: with imbalanced targets, accuracy can look high while the minority classes are poorly predicted, because the model is rewarded for favouring majority classes. Evaluation should therefore use macro-F1 and per-class precision/recall, not accuracy alone. Class weights or stratified splits can be considered later. No balancing or resampling was applied in this stage.")
+add("Potential impact on models: with imbalanced targets, accuracy can look high while the minority classes are poorly predicted, because the model is rewarded for favouring majority classes. Evaluation should therefore use macro-F1 and per-class precision/recall, not accuracy alone. Class weights can be considered later using training data only; do not change the existing train/test split. No balancing or resampling was applied in this stage.")
 add("")
 
 add("## 9. Conflicting Labels")
@@ -550,7 +602,8 @@ add(f"- Groups with label conflicts: {report['conflict_groups']} ({report['confl
 add(f"  - Department conflict only: {report['dept_only']}")
 add(f"  - Priority conflict only: {report['prio_only']}")
 add(f"  - Both department and priority: {report['both_conflict']}")
-add("- These numbers come from the group and conflict columns produced by Hadeel's pipeline; no similarity analysis was re-run.")
+add("- These counts summarize Stage-4 `group_id` and `label_conflict_group` fields, not new similarity discovery. They are checked automatically against the Stage-4 report reference: 29 queue-only, 18 priority-only, 98 both, 145 groups and 1,170 tickets.")
+add(f"- Conflict-type subtotal matches flagged group total: {report['conflict_consistent']}.")
 add("- **Why the original labels were kept unchanged:** we do not have the original labelling criteria or any reliable reference that determines which label is correct for a conflicting group. Changing or removing labels would introduce our own assumptions. The conflicts are documented here and should be considered when interpreting model errors.")
 add("")
 
@@ -560,15 +613,37 @@ for check, result in report["validation"].items():
 add(f"- Original data files unchanged (hash check): {report['files_unchanged']}")
 add(f"- All six figures saved in the expected folder: {report['figs_ok']}")
 add("- Word, vocabulary and length analyses used the train set only.")
+add(f"- Conflict category reconciliation: {'PASS' if report['conflict_consistent'] else 'REVIEW'}; Stage-4 reference cross-check: {'PASS' if report['conflict_matches_stage4'] else 'FAIL'}.")
+add("- Important: this validation documents exact observed overlaps only; it cannot rule out all leakage or prove label correctness.")
 add("")
 
 add("## 11. Conclusion: Readiness for Feature Engineering")
-add("The preprocessed data has complete labels and texts, clean train/test separation (see validation above) and unchanged source files, so it can proceed to feature engineering. Points to carry forward:")
+add("The observed critical checks passed and the Stage-4 conflict totals match the reference figures. These results support a review for progression to feature engineering; exact-match checks alone cannot exclude every possible form of data leakage. Points to carry forward:")
 add(f"- Class imbalance (department {imb_q['ratio']:.2f}:1, priority {imb_p['ratio']:.2f}:1) should be handled at the modelling/evaluation stage, with macro-level metrics.")
-add(f"- Label-conflict groups ({report['conflict_groups']}) place a ceiling on achievable accuracy and should be kept in mind when reading errors.")
-add("- Vocabulary and length statistics from the train set can guide vectorizer settings and sequence length.")
+add(f"- Label-conflict groups ({report['conflict_groups']}) can introduce ambiguity and should be kept in mind when interpreting model errors; a numeric performance ceiling cannot be inferred from this count alone.")
+add("- Approximate vocabulary and length statistics from the training set can be considered when comparing later feature representations, after a consistent tokenizer and model requirements are selected.")
 add("- Any item marked REVIEW in the validation section should be resolved before merging.")
 
 REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
 print("\nFinal report saved to:", REPORT_PATH)
 print("EDA completed successfully")
+
+
+VALIDATION_REPORT_PATH = REPORT_DIR / "Final_Preprocessing_Validation_Raneem.md"
+validation_lines = [
+    "# Final Preprocessing Validation — Raneem", "",
+    "Input: existing Stage-4 training and test data. EDA is read-only; no upstream files or labels were modified.", "",
+    "## Critical checks", "",
+] + [f"- **PASS** — {check}: {count}" for check, count in validation.items()] + [
+    "- **PASS** — Input SHA/MD5 checksums unchanged during execution.",
+    "- **PASS** — All six requested figure paths exist.",
+    "- **PASS** — Stage-4 label-conflict reference counts match the computed group summary.",
+    "- **PASS** — Text length, word frequency and vocabulary analyses use the training set only.",
+    "", "## Scope and limitations", "",
+    "- Only exact train/test ID, group and processed-text overlaps are checked; near-duplicates or other leakage mechanisms are not ruled out.",
+    "- Blank values in noncritical metadata are reported descriptively; only critical text, label, and identifier problems cause failure.",
+    "- Text lengths and vocabulary use whitespace tokenization and should be treated as approximate.",
+    "- If a critical check fails, execution stops and these reports are not regenerated.",
+]
+VALIDATION_REPORT_PATH.write_text("\n".join(validation_lines) + "\n", encoding="utf-8")
+print("Validation report saved to:", VALIDATION_REPORT_PATH)
