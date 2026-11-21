@@ -11,9 +11,9 @@ Expected rows:
 - Final Testing: 3,873
 
 Outputs:
-1. Features/Hadeel/extra_features_train.csv
-2. Features/Hadeel/extra_features_test.csv
-3. Reports/FeatureEngineering/03_Additional_Features_Hadeel_Report.md
+1. Features/Remas/extra_features_train.csv
+2. Features/Remas/extra_features_test.csv
+3. Reports/FeatureEngineering/03_Additional_Features_Remas_Report.md
 
 Generated features:
 - word_count
@@ -25,7 +25,7 @@ Generated features:
 Important:
 - Original input datasets are not modified.
 - Labels are not used as input features.
-- ticket ID and group_id are preserved when available.
+- source_row_id and group_id are preserved when available.
 - No model training or feature selection is performed here.
 """
 
@@ -37,7 +37,7 @@ PROJECT_DIR = BASE_DIR.parent
 TRAIN_FILE = (PROJECT_DIR/ "Data"/ "Processed"/"train_Hadeel_english_corrected.csv.gz")
 
 TEST_FILE = (PROJECT_DIR/ "Data"/ "Processed" /"test_Hadeel_model_ready.csv")
-FEATURES_DIR = PROJECT_DIR / "Data"/ "Features" 
+FEATURES_DIR = PROJECT_DIR / "Features" / "Remas"
 
 TRAIN_OUTPUT = FEATURES_DIR / "extra_features_train.csv"
 TEST_OUTPUT = FEATURES_DIR / "extra_features_test.csv"
@@ -49,7 +49,7 @@ EXPECTED_TRAIN_ROWS = 15497
 EXPECTED_TEST_ROWS = 3873
 
 REQUIRED_COLUMNS = ["subject", "body"]
-ID_CANDIDATES = ["ticket_id","ticketid","id"]
+ID_CANDIDATES = ["source_row_id", "ticket_id", "ticketid", "id"]
 GROUP_COLUMN = "group_id"
 
 FEATURE_COLUMNS = [
@@ -189,6 +189,11 @@ def validate_features(
             f"{dataset_name}: Original row order was not preserved."
         )
 
+    for column in original_df.columns:
+        if column.lower() in ID_CANDIDATES:
+            if column not in features_df.columns or not original_df[column].equals(features_df[column]):
+                raise ValueError(f"{dataset_name}: {column} was not preserved.")
+
     if GROUP_COLUMN in original_df.columns:
         if GROUP_COLUMN not in features_df.columns:
             raise ValueError(
@@ -260,6 +265,26 @@ def create_report(
         for column in train_features.columns
         if column not in FEATURE_COLUMNS
     ]
+    all_features = pd.concat(
+        [train_features[FEATURE_COLUMNS], test_features[FEATURE_COLUMNS]],
+        ignore_index=True
+    )
+    no_negative_values = not (all_features < 0).any().any()
+    binary_subject = all_features["has_subject"].isin([0, 1]).all()
+    row_order_preserved = (
+        train_features.index.equals(train_df.index)
+        and test_features.index.equals(test_df.index)
+    )
+    id_columns = [column for column in train_df.columns
+                  if column.lower() in ID_CANDIDATES]
+    ids_preserved = bool(id_columns) and all(
+        column in test_df.columns
+        and column in train_features.columns
+        and column in test_features.columns
+        and train_df[column].equals(train_features[column])
+        and test_df[column].equals(test_features[column])
+        for column in id_columns
+    )
     validation_results = [
         [
             "Training row count",
@@ -293,18 +318,23 @@ def create_report(
         ],
         [
             "Negative feature values",
-            0,
-            "PASS"
+            int((all_features < 0).sum().sum()),
+            "PASS" if no_negative_values else "FAIL"
         ],
         [
             "has_subject contains only 0 and 1",
             "Checked",
-            "PASS"
+            "PASS" if binary_subject else "FAIL"
         ],
         [
             "Original row order preserved",
             "Checked",
-            "PASS"
+            "PASS" if row_order_preserved else "FAIL"
+        ],
+        [
+            "Original ticket IDs preserved",
+            ", ".join(id_columns) if id_columns else "No ID column found",
+            "PASS" if ids_preserved else "FAIL"
         ]
     ]
     validation_df = pd.DataFrame(
@@ -413,10 +443,10 @@ They must not be treated as numerical model input features.
 
 ## 12. Output Files
 
-- `Features/Hadeel/extra_features_train.csv`
-- `Features/Hadeel/extra_features_test.csv`
+- `Features/Remas/extra_features_train.csv`
+- `Features/Remas/extra_features_test.csv`
 
-- `Reports/FeatureEngineering/03_Additional_Features_Hadeel_Report.md`
+- `Reports/FeatureEngineering/03_Additional_Features_Remas_Report.md`
 
 ## 13. Limitations
 

@@ -117,12 +117,13 @@ The original datasets are not modified.
 | Negative feature values | 0 | PASS |
 | has_subject contains only 0 and 1 | Checked | PASS |
 | Original row order preserved | Checked | PASS |
+| Original ticket IDs preserved | source_row_id | PASS |
 
 ## 10. Preserved Identification Columns
 
 The following non-feature columns were preserved when available:
 
-group_id, source_row_index
+source_row_id, group_id
 
 These columns are retained for matching generated features with their
 original tickets and supporting later Group-aware validation.
@@ -139,10 +140,10 @@ They must not be treated as numerical model input features.
 
 ## 12. Output Files
 
-- `Features/Hadeel/extra_features_train.csv`
-- `Features/Hadeel/extra_features_test.csv`
+- `Features/Remas/extra_features_train.csv`
+- `Features/Remas/extra_features_test.csv`
 
-- `Reports/FeatureEngineering/03_Additional_Features_Hadeel_Report.md`
+- `Reports/FeatureEngineering/03_Additional_Features_Remas_Report.md`
 
 ## 13. Limitations
 
