@@ -24,3 +24,4 @@ scipy==1.18.1
 pandas==3.0.5
 scikit-learn==1.9.1
 spacy==3.8.18
+matplotlib==3.11.2
