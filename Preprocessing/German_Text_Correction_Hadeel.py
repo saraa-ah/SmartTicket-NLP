@@ -25,7 +25,7 @@ Dataset_Preparation_Hadeel.py):
 Extra modes
     --preview         Apply the corrections, recompute cleaned_* columns and run
                       every check that does not need spaCy. Writes NOTHING.
-    --print-mapping   Regenerate the frozen CORRECTIONS table from the TERMS
+    --print-mapping   Generate the current CORRECTIONS mapping from the TERMS
                       table and the current inputs (development aid).
     --restore-pinned-lemmas
                       spaCy-free repair of an EXISTING corrected output: restores the
@@ -852,7 +852,7 @@ class Checks:
 
 
 def generate_corrections(frames):
-    """Rebuild the frozen CORRECTIONS list from TERMS and the input data."""
+    """Generate the correction mapping from TERMS and the current input datasets."""
     surfaces = list(TERMS)
     counter = Counter()
     for split, frame in frames.items():
