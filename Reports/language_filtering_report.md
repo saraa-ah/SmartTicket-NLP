@@ -9,7 +9,7 @@ Detect likely English customer-written ticket bodies and preserve original colum
 - Source: `Data/rowdata.csv`
 - Total rows: 28,587
 - Original columns: subject, body, answer, type, queue, priority, language, version, tag_1, tag_2, tag_3, tag_4, tag_5, tag_6, tag_7, tag_8
-- SHA-256: `bc5061217353110d36be423f25cdc515d16996b54aa845243553c6ff330893c2`
+- SHA-256: `07f2268c5672e4a4f548f4ab1fd3fa43e76fb8511c432f3857f37c0993aed485`
 - Raw file unchanged: YES
 
 ## Data inspection
@@ -109,7 +109,7 @@ Detect likely English customer-written ticket bodies and preserve original colum
 
 ## Files and handoff
 
-- Next input: `Data/Processed/sara/english_candidates.csv` (19,371 rows).
+- Next input: `Data/Processed/english_candidates.csv` (19,371 rows).
 - Only this CSV and the present Markdown report are generated.
 - Keep `source_row_id` to trace records back to the original dataset.
 - Next team member should inspect and handle missing values/duplicates in their own preprocessing stage.
@@ -127,4 +127,4 @@ Detect likely English customer-written ticket bodies and preserve original colum
 
 **Overall validation: PASS**
 
-Execution time: 218.6 seconds.
+Execution time: 193.1 seconds.
