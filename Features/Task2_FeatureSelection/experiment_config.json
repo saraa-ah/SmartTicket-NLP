@@ -1,0 +1,114 @@
+{
+  "task": "Task 2 - N-grams & Feature Selection",
+  "generated_at": "2026-11-22 03:05:25",
+  "environment": {
+    "python": "3.13.14",
+    "scikit_learn": "1.7.2",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "pandas": "3.0.1"
+  },
+  "dataset": {
+    "train_path": "Data/Processed/train_Hadeel_english_corrected.csv.gz",
+    "rows": 15497,
+    "unique_source_row_ids": 15497,
+    "unique_groups": 8303,
+    "text_column": "processed_text",
+    "targets": [
+      "queue",
+      "priority"
+    ],
+    "test_set_used": false
+  },
+  "tfidf_base_params": {
+    "lowercase": false,
+    "token_pattern": "\\S+",
+    "stop_words": null,
+    "min_df": 2,
+    "max_df": 0.95,
+    "max_features": null,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "use_idf": true,
+    "smooth_idf": true,
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "cv_params": {
+    "splitter": "StratifiedGroupKFold",
+    "n_splits": 3,
+    "shuffle": true,
+    "random_state": 42,
+    "group_column": "group_id"
+  },
+  "classifier": {
+    "model": "SGDClassifier",
+    "params": {
+      "loss": "hinge",
+      "alpha": 0.0001,
+      "max_iter": 1000,
+      "tol": 0.001,
+      "random_state": 42
+    },
+    "purpose": "Experimental baseline for feature comparison only (not final modeling)"
+  },
+  "configurations": [
+    {
+      "config_id": "unigram_no_fs",
+      "label": "Unigrams without Feature Selection",
+      "ngram_range": [
+        1,
+        1
+      ],
+      "feature_selection": null,
+      "k": null
+    },
+    {
+      "config_id": "bigram_no_fs",
+      "label": "Unigrams + Bigrams without Feature Selection",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "feature_selection": null,
+      "k": null
+    },
+    {
+      "config_id": "bigram_chi2_3000",
+      "label": "Unigrams + Bigrams with SelectKBest(chi2, k=3000)",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "feature_selection": "chi2",
+      "k": 3000
+    },
+    {
+      "config_id": "bigram_chi2_10000",
+      "label": "Unigrams + Bigrams with SelectKBest(chi2, k=10000)",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "feature_selection": "chi2",
+      "k": 10000
+    }
+  ],
+  "best_by_target": {
+    "queue": {
+      "config_id": "bigram_no_fs",
+      "configuration": "Unigrams + Bigrams without Feature Selection",
+      "mean_macro_f1": 0.316158,
+      "std_macro_f1": 0.007688,
+      "mean_n_features": 36717.33
+    },
+    "priority": {
+      "config_id": "bigram_no_fs",
+      "configuration": "Unigrams + Bigrams without Feature Selection",
+      "mean_macro_f1": 0.415643,
+      "std_macro_f1": 0.006603,
+      "mean_n_features": 36667.0
+    }
+  },
+  "validation_checks_passed": 53,
+  "validation_checks_total": 53
+}
