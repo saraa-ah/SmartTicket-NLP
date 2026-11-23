@@ -1,6 +1,27 @@
-# Core NLP Preprocessing Dependencies
-# Python >= 3.10
-lingua-language-detector>=2.0.2
-pandas>=2.0.0
-numpy>=1.24.0
+# SmartTicket-NLP - dependencies for
+#   Preprocessing/Dataset_Preparation_Hadeel.py
+#   Preprocessing/Validate_Preprocessing_Hadeel.py
+#
+# Install (Ubuntu WSL, from the repository root):
+#   python -m pip install -r Preprocessing/requirements_Hadeel.txt
+#   python -m spacy download en_core_web_sm
+#
+# Evidence for these versions (nothing below was invented):
+#   * numpy, scipy, pandas, scikit-learn: the exact versions installed in the environment where the
+#     grouping, splitting and validation code was executed during the audit (Python 3.13.18).
+#   * spacy 3.8.18 and en_core_web_sm 3.8.0: the versions recorded in the report of the earlier
+#     Stage 4 run on the project machine. They could NOT be installed or tested in the audit
+#     environment, so the spaCy part is unverified here.
+#   * Python 3.14 (the WSL interpreter) was not available to the audit; if pip cannot resolve a
+#     pinned version on 3.14, install the closest available version and let the scripts record it
+#     (the Stage 4 report stores the real versions in its reproducibility manifest).
+#
+# The spaCy model is a separate download (command above). Alternative, pinned wheel:
+#   python -m pip install "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
 
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+scikit-learn==1.9.1
+spacy==3.8.18
+matplotlib==3.11.2

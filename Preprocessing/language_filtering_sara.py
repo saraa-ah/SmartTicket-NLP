@@ -1,11 +1,11 @@
 """English language filtering and data inspection for the ticket dataset.
 
 Outputs ONLY:
-  Data/Processed/sara/english_candidates.csv
-  Reports/sara/language_filtering_report.md
+  Data/Processed/english_candidates.csv
+  Reports/language_filtering_report.md
 
 Requires: pip install pandas lingua-language-detector
-Run from any working directory: python Preprocessing/language_filtering_sara_final.py
+Run from any working directory: python Preprocessing/language_filtering_sara.py
 """
 from pathlib import Path
 from collections import Counter
@@ -178,8 +178,8 @@ def main():
     if not all(tests.values()):
         raise RuntimeError(f"Validation failed: {[k for k, ok in tests.items() if not ok]}")
 
-    output_dir = root / "Data" / "Processed" / "sara"
-    report_dir = root / "Reports" / "sara"
+    output_dir = root / "Data" / "Processed"
+    report_dir = root / "Reports"
     output_dir.mkdir(parents=True, exist_ok=True)
     report_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "english_candidates.csv"
@@ -238,7 +238,7 @@ def main():
         "- No missing values or duplicates are removed, and no original column is modified.",
         "- `queue` and `priority` are future target labels, not language-detection features. Do not use `answer` as customer complaint text.", "",
         "## Files and handoff", "",
-        f"- Next input: `Data/Processed/sara/english_candidates.csv` ({len(english):,} rows).",
+        f"- Next input: `Data/Processed/english_candidates.csv` ({len(english):,} rows).",
         "- Only this CSV and the present Markdown report are generated.",
         "- Keep `source_row_id` to trace records back to the original dataset.",
         "- Next team member should inspect and handle missing values/duplicates in their own preprocessing stage.", "",
