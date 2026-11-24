@@ -1,0 +1,14 @@
+Class,Count,Percentage,Target
+Technical Support,4561,29.43,queue
+Product Support,2867,18.5,queue
+Customer Service,2273,14.67,queue
+IT Support,1859,12.0,queue
+Billing and Payments,1520,9.81,queue
+Returns and Exchanges,794,5.12,queue
+Service Outages and Maintenance,627,4.05,queue
+Sales and Pre-Sales,461,2.97,queue
+Human Resources,321,2.07,queue
+General Inquiry,214,1.38,queue
+medium,6277,40.5,priority
+high,6021,38.85,priority
+low,3199,20.64,priority
