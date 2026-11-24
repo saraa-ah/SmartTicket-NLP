@@ -8,7 +8,7 @@
 **Stage:** Stage 2 - Duplicates & Missing Values
 
 **Input Dataset:**
-`Data/Processed/sara/english_candidates.csv`
+`Data/Processed/english_candidates.csv`
 
 **Output Dataset:**
 `Data/Processed/duplicates_missing_processed.csv`

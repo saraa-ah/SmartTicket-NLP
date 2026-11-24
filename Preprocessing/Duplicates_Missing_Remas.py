@@ -3,7 +3,7 @@ SmartTicket-NLP
 Stage 2: Duplicates & Missing Values Preprocessing
 
 Input:
-Data/Processed/sara/english_candidates.csv
+Data/Processed/english_candidates.csv
 
 Outputs:
 1. Data/Processed/duplicates_missing_processed.csv
@@ -13,14 +13,14 @@ Required Library:
 pandas
 
 Run:
-python Preprocessing/duplicates_missing_preprocessing.py
+python Preprocessing/Duplicates_Missing_Remas.py
 """
 
 from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-INPUT = (ROOT / "Data" / "Processed" / "sara"/ "english_candidates.csv")
+INPUT = (ROOT / "Data" / "Processed" / "english_candidates.csv")
 OUTPUT = (ROOT / "Data" / "Processed"/ "duplicates_missing_processed.csv")
 REPORT = (ROOT / "Reports"/ "duplicates_missing_report.md")
 
