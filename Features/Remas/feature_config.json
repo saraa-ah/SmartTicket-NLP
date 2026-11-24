@@ -1,0 +1,167 @@
+{
+  "task": "Task 4 - Feature Scaling, Integration & Verification",
+  "generated_at": "2026-11-25T01:46:50",
+  "environment": {
+    "python": "3.12.10",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "inputs": {
+    "train": "Data\\Processed\\train_Hadeel_english_corrected.csv.gz",
+    "test": "Data\\Processed\\test_Hadeel_model_ready.csv",
+    "task3_train_features": "Features\\Remas\\extra_features_train.csv",
+    "task3_test_features": "Features\\Remas\\extra_features_test.csv"
+  },
+  "numeric_feature_order": [
+    "word_count",
+    "char_count",
+    "subject_length",
+    "body_length",
+    "has_subject"
+  ],
+  "scaling": {
+    "method": "StandardScaler",
+    "fit_on": "training data only",
+    "mean": [
+      39.09382461121508,
+      305.8704265341679,
+      36.86810350390398,
+      367.44847389817386,
+      0.8635865006130219
+    ],
+    "scale": [
+      16.78971125465435,
+      131.393334745699,
+      20.607647232215523,
+      178.71315027821768,
+      0.3432271209738197
+    ]
+  },
+  "text_features": {
+    "unigram_features": 3059,
+    "bigram_features": 47713
+  },
+  "integrated_matrices": {
+    "unigram": {
+      "train_shape": [
+        15497,
+        3064
+      ],
+      "test_shape": [
+        3873,
+        3064
+      ],
+      "train_sparse_mb": 6.879833221435547,
+      "test_sparse_mb": 1.7315635681152344,
+      "format": "CSR",
+      "feature_order": "TF-IDF text features first, then the five scaled numeric features"
+    },
+    "bigram": {
+      "train_shape": [
+        15497,
+        47718
+      ],
+      "test_shape": [
+        3873,
+        47718
+      ],
+      "train_sparse_mb": 12.931354522705078,
+      "test_sparse_mb": 3.1040420532226562,
+      "format": "CSR",
+      "feature_order": "TF-IDF text features first, then the five scaled numeric features"
+    }
+  },
+  "task2_verification": {
+    "cv": {
+      "splitter": "StratifiedGroupKFold",
+      "n_splits": 3,
+      "shuffle": true,
+      "random_state": 42,
+      "groups": "group_id"
+    },
+    "classifier": {
+      "model": "SGDClassifier",
+      "params": {
+        "loss": "hinge",
+        "alpha": 0.0001,
+        "max_iter": 1000,
+        "tol": 0.001,
+        "random_state": 42
+      }
+    },
+    "tfidf_params": {
+      "lowercase": false,
+      "token_pattern": "\\S+",
+      "stop_words": null,
+      "min_df": 2,
+      "max_df": 0.95,
+      "max_features": null,
+      "sublinear_tf": true,
+      "norm": "l2",
+      "use_idf": true,
+      "smooth_idf": true,
+      "dtype": "<class 'numpy.float32'>"
+    },
+    "configurations": [
+      {
+        "config_id": "unigram_no_fs",
+        "label": "Unigrams without Feature Selection",
+        "ngram_range": [
+          1,
+          1
+        ],
+        "feature_selection": null,
+        "k": null
+      },
+      {
+        "config_id": "bigram_no_fs",
+        "label": "Unigrams + Bigrams without Feature Selection",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "feature_selection": null,
+        "k": null
+      },
+      {
+        "config_id": "bigram_chi2_3000",
+        "label": "Unigrams + Bigrams with SelectKBest(chi2, k=3000)",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "feature_selection": "chi2",
+        "k": 3000
+      },
+      {
+        "config_id": "bigram_chi2_10000",
+        "label": "Unigrams + Bigrams with SelectKBest(chi2, k=10000)",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "feature_selection": "chi2",
+        "k": 10000
+      }
+    ],
+    "comparison_rows": 8
+  },
+  "reusable_pipeline": {
+    "function": "build_reusable_feature_pipeline",
+    "supports": [
+      "Unigrams",
+      "Unigrams + Bigrams",
+      "Chi-square k=3000 or k=10000 on text branch only",
+      "StandardScaler on numeric branch",
+      "FeatureUnion sparse integration",
+      "fold-local fitting when pipeline.fit is called inside each CV fold"
+    ]
+  },
+  "validation": {
+    "passed": 130,
+    "total": 130,
+    "failed": 0
+  }
+}
