@@ -1,0 +1,31 @@
+check,status
+queue pipeline reload,PASS
+queue train row count,PASS
+queue train feature count,PASS
+queue train CSR format,PASS
+queue train finite values,PASS
+queue train saved dimensions,PASS
+queue train transformation reproducibility,PASS
+queue test row count,PASS
+queue test feature count,PASS
+queue test CSR format,PASS
+queue test finite values,PASS
+queue test saved dimensions,PASS
+queue test transformation reproducibility,PASS
+priority pipeline reload,PASS
+priority train row count,PASS
+priority train feature count,PASS
+priority train CSR format,PASS
+priority train finite values,PASS
+priority train saved dimensions,PASS
+priority train transformation reproducibility,PASS
+priority test row count,PASS
+priority test feature count,PASS
+priority test CSR format,PASS
+priority test finite values,PASS
+priority test saved dimensions,PASS
+priority test transformation reproducibility,PASS
+train source_row_id alignment,PASS
+train group_id alignment,PASS
+test source_row_id alignment,PASS
+test group_id alignment,PASS
