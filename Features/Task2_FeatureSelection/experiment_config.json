@@ -1,12 +1,12 @@
 {
   "task": "Task 2 - N-grams & Feature Selection",
-  "generated_at": "2026-11-22 03:05:25",
+  "generated_at": "2026-12-11 13:28:13",
   "environment": {
-    "python": "3.13.14",
-    "scikit_learn": "1.7.2",
+    "python": "3.13.15",
+    "scikit_learn": "1.9.1",
     "scipy": "1.18.1",
-    "numpy": "2.5.5",
-    "pandas": "3.0.1"
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
   },
   "dataset": {
     "train_path": "Data/Processed/train_Hadeel_english_corrected.csv.gz",
@@ -97,18 +97,18 @@
     "queue": {
       "config_id": "bigram_no_fs",
       "configuration": "Unigrams + Bigrams without Feature Selection",
-      "mean_macro_f1": 0.316158,
-      "std_macro_f1": 0.007688,
-      "mean_n_features": 36717.33
+      "mean_macro_f1": 0.320929,
+      "std_macro_f1": 0.005462,
+      "mean_n_features": 36670.0
     },
     "priority": {
       "config_id": "bigram_no_fs",
       "configuration": "Unigrams + Bigrams without Feature Selection",
-      "mean_macro_f1": 0.415643,
-      "std_macro_f1": 0.006603,
-      "mean_n_features": 36667.0
+      "mean_macro_f1": 0.404303,
+      "std_macro_f1": 0.003846,
+      "mean_n_features": 36718.0
     }
   },
-  "validation_checks_passed": 53,
-  "validation_checks_total": 53
+  "validation_checks_passed": 56,
+  "validation_checks_total": 56
 }

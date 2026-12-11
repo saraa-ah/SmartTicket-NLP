@@ -21,7 +21,6 @@ from datetime import datetime
 import json
 import sys
 import time
-import warnings
 from pathlib import Path
 
 import joblib
@@ -30,7 +29,6 @@ import pandas as pd
 import scipy
 from scipy import sparse
 import sklearn
-from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.feature_selection import SelectKBest, chi2
 from sklearn.linear_model import SGDClassifier
@@ -38,6 +36,9 @@ from sklearn.metrics import f1_score
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import StandardScaler
+
+# Shared selector module keeps saved Task 5 pipelines loadable.
+from feature_transformers import DataFrameColumnSelector
 
 
 # ---------------------------------------------------------------------------
@@ -722,23 +723,6 @@ def investigate_task2(train: pd.DataFrame):
 # 9. Reusable fold-safe feature pipeline for Task 5
 # ---------------------------------------------------------------------------
 
-class DataFrameColumnSelector(BaseEstimator, TransformerMixin):
-    """Select named DataFrame columns; return 1-D for text or 2-D for numeric."""
-
-    def __init__(self, columns, one_dimensional=False):
-        self.columns = columns
-        self.one_dimensional = one_dimensional
-
-    def fit(self, X, y=None):
-        return self
-
-    def transform(self, X):
-        selected = X.loc[:, self.columns]
-        if self.one_dimensional:
-            return selected.iloc[:, 0].fillna("").astype(str).to_numpy()
-        return selected.apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
-
-
 def build_reusable_feature_pipeline(
     ngram_range=(1, 2),
     chi2_k=None,
@@ -979,6 +963,18 @@ def save_outputs(
         log.require("Saved outputs", f"{filename} exists and is nonempty",
                     path.is_file() and path.stat().st_size > 0)
 
+    # Refresh the persisted validation totals after all Saved outputs checks.
+    # This keeps feature_config.json consistent with the final report and console.
+    config["validation"] = {
+        "passed": sum(r["status"] == "PASS" for r in log.rows),
+        "total": len(log.rows),
+        "failed": sum(r["status"] == "FAIL" for r in log.rows),
+    }
+    (OWNER_DIR / "feature_config.json").write_text(
+        json.dumps(config, indent=2, default=json_safe),
+        encoding="utf-8",
+    )
+
     return config
 
 
@@ -1173,6 +1169,9 @@ def write_report(
         "",
         "`build_reusable_feature_pipeline(ngram_range=(1, 1) or (1, 2), "
         "chi2_k=None/3000/10000)` is included in `04_Feature_Integration.py`. "
+        "Its shared `DataFrameColumnSelector` is imported from "
+        "`Feature Engineering/feature_transformers.py` so serialized pipelines "
+        "can be reloaded by Task 5. "
         "It uses a text branch (TF-IDF then optional Chi-square) and a numerical "
         "branch (StandardScaler), then combines them with FeatureUnion. For Task 5, "
         "fit the complete pipeline separately inside each training fold so the "
@@ -1311,6 +1310,27 @@ def main():
         task2_folds["old_macro_f1"] = np.nan
         task2_folds["fold_difference"] = np.nan
         task2_folds["fold_comparison_status"] = "OLD_FOLD_COLUMNS_MISSING"
+
+    # Explicitly validate both the eight summary comparisons and all 24 fold scores.
+    n_summary_not_match = int(
+        (task2_comparison["comparison_status"] != "MATCH").sum()
+    )
+    log.require(
+        "Task 2 reproducibility",
+        "all 8 Task 2 vs Task 4 mean/std comparisons match",
+        len(task2_comparison) == 8 and n_summary_not_match == 0,
+        f"{n_summary_not_match} of {len(task2_comparison)} comparisons are not MATCH",
+    )
+
+    n_fold_not_match = int(
+        (task2_folds["fold_comparison_status"] != "MATCH").sum()
+    )
+    log.require(
+        "Task 2 reproducibility",
+        "all 24 fold-level Macro F1 scores match",
+        len(task2_folds) == 24 and n_fold_not_match == 0,
+        f"{n_fold_not_match} of {len(task2_folds)} fold scores are not MATCH",
+    )
 
     print("\n6. Analyzing numerical features (training only)...")
     numeric_stats, correlation, outliers, constant_features, missing_numeric = (

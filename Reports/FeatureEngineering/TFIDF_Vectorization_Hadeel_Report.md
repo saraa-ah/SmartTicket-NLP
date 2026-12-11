@@ -3,8 +3,8 @@
 ## Project information
 
 - Task owner: Hadeel
-- Generated: 2026-11-21 15:37:48
-- Python: 3.12.0; scikit-learn: 1.9.1; scipy: 1.18.1; numpy: 2.5.5; pandas: 3.1.1
+- Generated: 2026-12-11 13:24:35
+- Python: 3.13.15; scikit-learn: 1.9.1; scipy: 1.18.1; numpy: 2.5.4; pandas: 3.1.1
 - Train input: `Data/Processed/train_Hadeel_english_corrected.csv.gz`
 - Test input: `Data/Processed/test_Hadeel_model_ready.csv`
 
@@ -55,7 +55,7 @@ No target labels, answer text, or metadata are used as TF-IDF features. No featu
 | Test nonzero elements | 130650 | 250579 |
 | Train sparsity (%) | 98.90620300171776 | 99.85835864790823 |
 | Test sparsity (%) | 98.89723635529398 | 99.86439976235177 |
-| Time (seconds) | 0.429975499981083 | 0.9337646999629214 |
+| Time (seconds) | 0.3491619000001265 | 0.8572005999999419 |
 | Train sparse memory (MB) | 4.015098571777344 | 8.049446105957031 |
 | Test sparse memory (MB) | 1.0115585327148438 | 1.926544189453125 |
 
@@ -84,6 +84,9 @@ No target labels, answer text, or metadata are used as TF-IDF features. No featu
 | Dataset | previously leaked ticket 9697 absent from final test | PASS |  |
 | Dataset | train and test source IDs do not overlap | PASS |  |
 | Dataset | train and test groups do not overlap | PASS |  |
+| Dataset | every test queue class also appears in train | PASS |  |
+| Dataset | every test priority class also appears in train | PASS |  |
+| Dataset | no identical processed_text appears in both train and test | PASS |  |
 | Unigrams | train matrix has correct row count | PASS |  |
 | Unigrams | train matrix is sparse CSR | PASS |  |
 | Unigrams | train matrix has only finite values | PASS |  |
@@ -136,7 +139,7 @@ No target labels, answer text, or metadata are used as TF-IDF features. No featu
 | Vocabulary | bigram vocabulary includes bigrams | PASS |  |
 | Vocabulary | all unigram features appear in combined vocabulary | PASS |  |
 
-**72 / 72 checks passed.**
+**75 / 75 checks passed.**
 
 ## Outputs
 
@@ -151,7 +154,7 @@ No target labels, answer text, or metadata are used as TF-IDF features. No featu
 
 ## Limitations and next steps
 
-- The original `language` metadata may contain `de` even after German text correction; it does not prove `processed_text` is German.
+- The `language` column is unreliable: 2586 training and 686 test rows are labelled `de`, but 2585 and 686 of them have `predicted_language` = `en`. Their `processed_text` is English. The column is not used as a feature.
 - The whitespace token pattern retains punctuation and technical terms; feature selection may reduce low-value features.
 - Test-only terms and terms appearing in fewer than two training tickets are excluded from the learned vocabulary.
 - For cross-validation, fit feature selection and any TF-IDF tuning within each training fold and use group-aware splits by `group_id`.

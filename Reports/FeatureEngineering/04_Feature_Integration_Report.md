@@ -2,9 +2,9 @@
 
 ## 1. Project Information
 
-- Generated: 2026-11-25T01:46:50
+- Generated: 2026-12-11T13:35:37
 - Task owner output folder: `Features/Remas`
-- Python: 3.12.10; scikit-learn: 1.9.1; SciPy: 1.18.1; NumPy: 2.5.4; pandas: 3.1.1
+- Python: 3.13.15; scikit-learn: 1.9.1; SciPy: 1.18.1; NumPy: 2.5.4; pandas: 3.1.1
 
 ## 2. Task Objective
 
@@ -31,16 +31,16 @@ The four configurations were rerun for both `queue` and `priority` using `SGDCla
 
 | target | config_id | old_mean_macro_f1 | new_mean_macro_f1 | mean_difference | old_std_macro_f1 | new_std_macro_f1 | std_difference | comparison_status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| queue | unigram_no_fs | 0.2932012836011727 | 0.29598138210281716 | 0.002780098501644457 | 0.012097593482395076 | 0.007692270006070296 | -0.004405323476324779 | DIFFERENCE |
-| queue | bigram_no_fs | 0.31615757985752246 | 0.3209288009098488 | 0.004771221052326358 | 0.007687987185127253 | 0.005462437651442385 | -0.0022255495336848683 | DIFFERENCE |
-| queue | bigram_chi2_3000 | 0.29644073725180475 | 0.28868117395775217 | -0.007759563294052585 | 0.008392869830523252 | 0.004095856476585689 | -0.004297013353937563 | DIFFERENCE |
-| queue | bigram_chi2_10000 | 0.31106420920645017 | 0.3110942188159662 | 3.0009609516046254e-05 | 0.006315717938350034 | 0.006822648116583036 | 0.0005069301782330022 | DIFFERENCE |
-| priority | unigram_no_fs | 0.3933222336615518 | 0.38526783506962786 | -0.008054398591923917 | 0.01045456760815405 | 0.008582775408760948 | -0.0018717921993931016 | DIFFERENCE |
-| priority | bigram_no_fs | 0.41564264206043094 | 0.40430317693971274 | -0.011339465120718206 | 0.006603471137767574 | 0.00384577320015621 | -0.002757697937611364 | DIFFERENCE |
-| priority | bigram_chi2_3000 | 0.3813245156116118 | 0.3801765502563493 | -0.0011479653552625146 | 0.0070331726211444665 | 0.0010638768018038504 | -0.005969295819340616 | DIFFERENCE |
-| priority | bigram_chi2_10000 | 0.3938507960002498 | 0.39061957180497675 | -0.0032312241952730525 | 0.007568194443215031 | 0.005828351819484466 | -0.0017398426237305647 | DIFFERENCE |
+| queue | unigram_no_fs | 0.29598138210281716 | 0.29598138210281716 | 0.0 | 0.007692270006070296 | 0.007692270006070296 | 0.0 | MATCH |
+| queue | bigram_no_fs | 0.3209288009098488 | 0.3209288009098488 | 0.0 | 0.005462437651442385 | 0.005462437651442385 | 0.0 | MATCH |
+| queue | bigram_chi2_3000 | 0.28868117395775217 | 0.28868117395775217 | 0.0 | 0.004095856476585689 | 0.004095856476585689 | 0.0 | MATCH |
+| queue | bigram_chi2_10000 | 0.3110942188159662 | 0.3110942188159662 | 0.0 | 0.006822648116583036 | 0.006822648116583036 | 0.0 | MATCH |
+| priority | unigram_no_fs | 0.38526783506962786 | 0.38526783506962786 | 0.0 | 0.008582775408760948 | 0.008582775408760948 | 0.0 | MATCH |
+| priority | bigram_no_fs | 0.40430317693971274 | 0.40430317693971274 | 0.0 | 0.00384577320015621 | 0.00384577320015621 | 0.0 | MATCH |
+| priority | bigram_chi2_3000 | 0.3801765502563493 | 0.3801765502563493 | 0.0 | 0.0010638768018038504 | 0.0010638768018038504 | 0.0 | MATCH |
+| priority | bigram_chi2_10000 | 0.39061957180497675 | 0.39061957180497675 | 0.0 | 0.005828351819484466 | 0.005828351819484466 | 0.0 | MATCH |
 
-- Comparison statuses: `{'DIFFERENCE': 8}`.
+- Comparison statuses: `{'MATCH': 8}`.
 - Standard deviation is the population standard deviation (`ddof=0`), matching the Task 2 implementation.
 
 ## 6. Task 2 Performance Analysis
@@ -146,7 +146,7 @@ All integrated outputs remain CSR sparse matrices. No full TF-IDF matrix was con
 
 ## 13. Reusable Feature Pipeline
 
-`build_reusable_feature_pipeline(ngram_range=(1, 1) or (1, 2), chi2_k=None/3000/10000)` is included in `04_Feature_Integration.py`. It uses a text branch (TF-IDF then optional Chi-square) and a numerical branch (StandardScaler), then combines them with FeatureUnion. For Task 5, fit the complete pipeline separately inside each training fold so the vocabulary, IDF, selector, and scaler are learned from that fold only.
+`build_reusable_feature_pipeline(ngram_range=(1, 1) or (1, 2), chi2_k=None/3000/10000)` is included in `04_Feature_Integration.py`. Its shared `DataFrameColumnSelector` is imported from `Feature Engineering/feature_transformers.py` so serialized pipelines can be reloaded by Task 5. It uses a text branch (TF-IDF then optional Chi-square) and a numerical branch (StandardScaler), then combines them with FeatureUnion. For Task 5, fit the complete pipeline separately inside each training fold so the vocabulary, IDF, selector, and scaler are learned from that fold only.
 
 ## 14. Data Leakage Prevention
 
@@ -182,9 +182,9 @@ All integrated outputs remain CSR sparse matrices. No full TF-IDF matrix was con
 | Input | Train/test source_row_id do not overlap | PASS | overlap=0 |
 | Input | Train/test group_id do not overlap | PASS | overlap=0 |
 | Input | Ticket 9697 is absent from final test | PASS |  |
-| Task 1 | unigram: vectorizer artifact exists | PASS | C:\Users\Designer\Downloads\SmartTicket-NLP-task4\Features\Hadeel\unigram_vectorizer.joblib |
-| Task 1 | unigram: train artifact exists | PASS | C:\Users\Designer\Downloads\SmartTicket-NLP-task4\Features\Hadeel\tfidf_unigram_train.npz |
-| Task 1 | unigram: test artifact exists | PASS | C:\Users\Designer\Downloads\SmartTicket-NLP-task4\Features\Hadeel\tfidf_unigram_test.npz |
+| Task 1 | unigram: vectorizer artifact exists | PASS | C:\Users\hadee\SmartTicket-NLP\Features\Hadeel\unigram_vectorizer.joblib |
+| Task 1 | unigram: train artifact exists | PASS | C:\Users\hadee\SmartTicket-NLP\Features\Hadeel\tfidf_unigram_train.npz |
+| Task 1 | unigram: test artifact exists | PASS | C:\Users\hadee\SmartTicket-NLP\Features\Hadeel\tfidf_unigram_test.npz |
 | Task 1 | unigram: vocabulary feature count matches expected | PASS | actual=3059, expected=3059 |
 | Task 1 | unigram: train matrix has correct rows | PASS | shape=(15497, 3059) |
 | Task 1 | unigram: test matrix has correct rows | PASS | shape=(3873, 3059) |
@@ -195,9 +195,9 @@ All integrated outputs remain CSR sparse matrices. No full TF-IDF matrix was con
 | Task 1 | unigram: saved test matrix matches saved vectorizer | PASS |  |
 | Task 1 | unigram: matrices contain finite values | PASS |  |
 | Task 1 | unigram: matrices contain no negative TF-IDF values | PASS |  |
-| Task 1 | bigram: vectorizer artifact exists | PASS | C:\Users\Designer\Downloads\SmartTicket-NLP-task4\Features\Hadeel\bigram_vectorizer.joblib |
-| Task 1 | bigram: train artifact exists | PASS | C:\Users\Designer\Downloads\SmartTicket-NLP-task4\Features\Hadeel\tfidf_bigram_train.npz |
-| Task 1 | bigram: test artifact exists | PASS | C:\Users\Designer\Downloads\SmartTicket-NLP-task4\Features\Hadeel\tfidf_bigram_test.npz |
+| Task 1 | bigram: vectorizer artifact exists | PASS | C:\Users\hadee\SmartTicket-NLP\Features\Hadeel\bigram_vectorizer.joblib |
+| Task 1 | bigram: train artifact exists | PASS | C:\Users\hadee\SmartTicket-NLP\Features\Hadeel\tfidf_bigram_train.npz |
+| Task 1 | bigram: test artifact exists | PASS | C:\Users\hadee\SmartTicket-NLP\Features\Hadeel\tfidf_bigram_test.npz |
 | Task 1 | bigram: vocabulary feature count matches expected | PASS | actual=47713, expected=47713 |
 | Task 1 | bigram: train matrix has correct rows | PASS | shape=(15497, 47713) |
 | Task 1 | bigram: test matrix has correct rows | PASS | shape=(3873, 47713) |
@@ -274,6 +274,8 @@ All integrated outputs remain CSR sparse matrices. No full TF-IDF matrix was con
 | Task 2 CV (priority) | bigram_chi2_10000 fold 2: classifier feature count valid | PASS | selected=10000, classifier=10000 |
 | Task 2 CV (priority) | bigram_chi2_10000 fold 3: classifier feature count valid | PASS | selected=10000, classifier=10000 |
 | Task 2 comparison | previous Task 2 summary has required columns | PASS | columns=['target', 'config_id', 'configuration', 'ngram_range', 'feature_selection', 'k', 'fold_1_macro_f1', 'fold_2_macro_f1', 'fold_3_macro_f1', 'mean_macro_f1', 'std_macro_f1', 'mean_tfidf_features', 'mean_n_features', 'min_n_features', 'max_n_features', 'total_elapsed_sec'] |
+| Task 2 reproducibility | all 8 Task 2 vs Task 4 mean/std comparisons match | PASS | 0 of 8 comparisons are not MATCH |
+| Task 2 reproducibility | all 24 fold-level Macro F1 scores match | PASS | 0 of 24 fold scores are not MATCH |
 | Scaling | scaled training values are finite | PASS |  |
 | Scaling | scaled testing values are finite | PASS |  |
 | Scaling | training scaled means are approximately zero | PASS |  |
@@ -306,7 +308,7 @@ All integrated outputs remain CSR sparse matrices. No full TF-IDF matrix was con
 | Saved outputs | test_row_ids.csv exists and is nonempty | PASS |  |
 | Saved outputs | feature_config.json exists and is nonempty | PASS |  |
 
-**Validation checks passed: 144 / 144. Failed: 0.**
+**Validation checks passed: 146 / 146. Failed: 0.**
 
 ## 16. Output Files
 
