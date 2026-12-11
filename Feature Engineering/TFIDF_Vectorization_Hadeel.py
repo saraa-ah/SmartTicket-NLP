@@ -1,9 +1,10 @@
 """SmartTicket-NLP | Task 1: TF-IDF vectorization (Hadeel).
 
-Run: python FeatureEngineering/TFIDF_Vectorization_Hadeel.py
+Run: python "Feature Engineering/TFIDF_Vectorization_Hadeel.py"
 Reads the FINAL corrected train and model-ready test datasets.
 Fits vocabulary/IDF on training data only; does not alter input CSVs.
 """
+
 from datetime import datetime
 from pathlib import Path
 import sys
@@ -105,6 +106,23 @@ def validate_datasets(train, test, log):
     log.check("Dataset", "train and test groups do not overlap",
               set(train[GROUP_COL]).isdisjoint(set(test[GROUP_COL])))
 
+    for label in LABEL_COLS:
+        unseen = sorted(set(test[label]) - set(train[label]))
+        log.check(
+            "Dataset",
+            f"every test {label} class also appears in train",
+            not unseen,
+            f"unseen classes: {unseen}" if unseen else ""
+        )
+
+    shared_texts = set(train[TEXT_COL]) & set(test[TEXT_COL])
+    log.check(
+        "Dataset",
+        "no identical processed_text appears in both train and test",
+        not shared_texts,
+        f"{len(shared_texts)} shared texts" if shared_texts else ""
+    )
+
 
 def output_paths(key):
     return {
@@ -174,6 +192,18 @@ def save_and_verify(key, vectorizer, x_train, x_test, sample_text, log):
 
 def write_report(train, test, train_info, test_info, stats, log):
     rel = lambda p: p.relative_to(ROOT).as_posix()
+
+    def english_share(df):
+        if {"language", "predicted_language"} <= set(df.columns):
+            de = df[df["language"] == "de"]
+            return len(de), int((de["predicted_language"] == "en").sum())
+        return 0, 0
+
+    (de_train, en_train), (de_test, en_test) = (
+        english_share(train),
+        english_share(test),
+    )
+
     lines = [
         "# SmartTicket-NLP - Task 1: TF-IDF Vectorization Report", "",
         "## Project information", "",
@@ -219,7 +249,8 @@ def write_report(train, test, train_info, test_info, stats, log):
         for kind, path in paths.items():
             lines.append(f"| `{rel(path)}` | {CONFIGS[key][0]} {kind} |")
     lines.extend(["", "## Limitations and next steps", "",
-                  "- The original `language` metadata may contain `de` even after German text correction; it does not prove `processed_text` is German.",
+                  f"- The `language` column is unreliable: {de_train} training and {de_test} test rows are labelled `de`, but "
+                  f"{en_train} and {en_test} of them have `predicted_language` = `en`. Their `processed_text` is English. The column is not used as a feature.",
                   "- The whitespace token pattern retains punctuation and technical terms; feature selection may reduce low-value features.",
                   "- Test-only terms and terms appearing in fewer than two training tickets are excluded from the learned vocabulary.",
                   "- For cross-validation, fit feature selection and any TF-IDF tuning within each training fold and use group-aware splits by `group_id`.",

@@ -34,14 +34,14 @@ subject and body, so no row has empty `cleaned_text`.
 Operations are applied in this order to `subject` and `body`:
 
 1. Case folding.
-2. HTML line-break tag replacement: `<br>`, `<br/>` and `<br />`
-   are replaced with a space (new in this version).
+2. HTML line-break tag replacement: tags matching `<br\s*/?>` are
+   replaced with a space. This includes `<br>`, `<br >`, `<br/>`,
+   `<br />` and `<br  />`; a space after the slash is not accepted.
 3. URL removal.
 4. Email address removal.
 5. Literal escaped newline, carriage return, and tab removal,
-   including double-escaped forms such as `\\n` (the backslash
-   run is removed together with the letter, so no stray backslash
-   remains).
+   including double-escaped forms such as `\\n`. The complete
+   backslash run and following letter are replaced with a space.
 6. Actual newline, carriage return, and tab normalization.
 7. Whitespace normalization and trimming.
 
@@ -52,7 +52,9 @@ Intentionally preserved:
 - Punctuation (`? ! , . - _ / '`), digits, technical terms and error codes.
 - Negation words (no stopword removal is performed).
 - Anonymization placeholders (`<email>`, `<name>`, `<tel_num>`,
-  `<acc_num>`) and any other non-`<br>` angle-bracket token.
+  `<acc_num>`) and other non-`<br>` angle-bracket tokens.
+- Ordinary backslashes that are not part of escaped `\n`, `\r`
+  or `\t` sequences.
 - Original text columns, `source_row_id`, `queue` and `priority`.
 - No rows removed; no duplicate or missing-value processing repeated.
 
@@ -60,10 +62,12 @@ Known limitations:
 
 - Bare domain names such as `monday.com` are kept (not treated as URLs).
 - Paragraph boundaries are not retained (they become single spaces).
-- Any backslash followed by `n`, `r` or `t` is treated as an escape
-  sequence, including in a hypothetical Windows path such as `c:\temp`.
-  The dataset contains no such paths (the independent check below would
-  fail if any backslash remained).
+- Any backslash run followed by `n`, `r` or `t` is treated as an
+  escaped whitespace sequence. This can affect a hypothetical Windows
+  path such as `c:\temp`, where `\t` is interpreted as a tab
+  escape. Other backslashes are intentionally preserved.
+- Validation checks for leftover escaped `\n`, `\r` and `\t`
+  sequences; it does not require all backslashes to be absent.
 
 ## Placeholder Preservation
 
@@ -82,8 +86,7 @@ Known limitations:
 
 ## Deferred Operations
 
-The following operations are deferred
-to the next preprocessing stage:
+The following operations are deferred to the next preprocessing stage:
 
 - Tokenization
 - Lemmatization
@@ -92,22 +95,21 @@ to the next preprocessing stage:
 
 ## Unit Tests
 
-86 assertions on `clean_text` ran and passed before any data was processed.
-They cover literal `\n`, `\r` and `\t`, double and triple-escaped
-sequences, actual newline, carriage return and tab characters, mixed
-sequences, repeated, leading and trailing whitespace, non-breaking space,
-empty, `None`, NaN and non-string input, `<br>` variants, placeholders,
-URLs, emails, bare domains, error codes, numbers, punctuation, negations,
-case folding, and idempotence (cleaning twice equals cleaning once).
+143 assertions ran and passed before data processing.
+They cover the cleaning cases, idempotence, ordinary backslash
+preservation, and consistency between the independent expected-content
+validator and `clean_text()`. URL/email cases are excluded from the
+validator-consistency comparison because their removal is intentional.
 
 ## Processing Validation
 
-Checks below are independent of the cleaning regular expressions: they use
-plain string operations (`in`, `count`, `replace`, `split`, `isspace`).
-The content-preservation check re-derives the expected text from the raw
-input and compares it with the cleaned text for every row that has no URL
-or email (0 rows skipped because URLs and emails
-are removed on purpose).
+Checks below are independent of the cleaning regular expressions.
+They use plain string operations and verify that no escaped `\n`,
+`\r` or `\t` residue remains while allowing unrelated backslashes.
+The content-preservation check re-derives expected text from raw input
+and compares it with cleaned text for every row without a URL or email
+(0 rows skipped because URLs and emails are
+removed on purpose).
 
 | Check | Result |
 |---|---|
@@ -120,7 +122,7 @@ are removed on purpose).
 | No empty combined texts | PASS |
 | cleaned_text equals cleaned_subject + cleaned_body | PASS |
 | cleaned_subject: all values are strings | PASS |
-| cleaned_subject: no backslash | PASS |
+| cleaned_subject: no escaped \n \r \t residue | PASS |
 | cleaned_subject: no newline/CR/tab (actual) | PASS |
 | cleaned_subject: only plain spaces as whitespace | PASS |
 | cleaned_subject: no double spaces | PASS |
@@ -130,7 +132,7 @@ are removed on purpose).
 | cleaned_subject: no URLs | PASS |
 | cleaned_subject: no email addresses | PASS |
 | cleaned_body: all values are strings | PASS |
-| cleaned_body: no backslash | PASS |
+| cleaned_body: no escaped \n \r \t residue | PASS |
 | cleaned_body: no newline/CR/tab (actual) | PASS |
 | cleaned_body: only plain spaces as whitespace | PASS |
 | cleaned_body: no double spaces | PASS |
@@ -140,7 +142,7 @@ are removed on purpose).
 | cleaned_body: no URLs | PASS |
 | cleaned_body: no email addresses | PASS |
 | cleaned_text: all values are strings | PASS |
-| cleaned_text: no backslash | PASS |
+| cleaned_text: no escaped \n \r \t residue | PASS |
 | cleaned_text: no newline/CR/tab (actual) | PASS |
 | cleaned_text: only plain spaces as whitespace | PASS |
 | cleaned_text: no double spaces | PASS |
@@ -156,8 +158,9 @@ are removed on purpose).
 
 ## Saved File Validation
 
-The saved file is re-read and compared with a fresh read of the input file
-(not only with in-memory objects).
+The saved file is re-read and compared with a fresh read of the input.
+Original columns are also compared as text (`dtype=str`) to detect
+changes in their textual representations.
 
 | Check | Result |
 |---|---|
@@ -167,12 +170,13 @@ The saved file is re-read and compared with a fresh read of the input file
 | Saved Queue labels | PASS |
 | Saved Priority labels | PASS |
 | All original columns saved (vs fresh input read) | PASS |
+| Original columns identical as raw text (dtype=str) | PASS |
 | Saved cleaned subject | PASS |
 | Saved cleaned body | PASS |
 | Saved cleaned text | PASS |
 | Saved file has no empty cleaned_text | PASS |
 | Saved cleaned_subject: all values are strings | PASS |
-| Saved cleaned_subject: no backslash | PASS |
+| Saved cleaned_subject: no escaped \n \r \t residue | PASS |
 | Saved cleaned_subject: no newline/CR/tab (actual) | PASS |
 | Saved cleaned_subject: only plain spaces as whitespace | PASS |
 | Saved cleaned_subject: no double spaces | PASS |
@@ -182,7 +186,7 @@ The saved file is re-read and compared with a fresh read of the input file
 | Saved cleaned_subject: no URLs | PASS |
 | Saved cleaned_subject: no email addresses | PASS |
 | Saved cleaned_body: all values are strings | PASS |
-| Saved cleaned_body: no backslash | PASS |
+| Saved cleaned_body: no escaped \n \r \t residue | PASS |
 | Saved cleaned_body: no newline/CR/tab (actual) | PASS |
 | Saved cleaned_body: only plain spaces as whitespace | PASS |
 | Saved cleaned_body: no double spaces | PASS |
@@ -192,7 +196,7 @@ The saved file is re-read and compared with a fresh read of the input file
 | Saved cleaned_body: no URLs | PASS |
 | Saved cleaned_body: no email addresses | PASS |
 | Saved cleaned_text: all values are strings | PASS |
-| Saved cleaned_text: no backslash | PASS |
+| Saved cleaned_text: no escaped \n \r \t residue | PASS |
 | Saved cleaned_text: no newline/CR/tab (actual) | PASS |
 | Saved cleaned_text: only plain spaces as whitespace | PASS |
 | Saved cleaned_text: no double spaces | PASS |
@@ -210,35 +214,34 @@ The saved file is re-read and compared with a fresh read of the input file
 
 ## Reproducibility
 
-The file is written with `\n` line endings (independent of the operating
-system) and a fixed gzip timestamp, so re-running the script on the same
-input with the same pandas/zlib versions produces identical bytes. The CSV is saved with a UTF-8 BOM; read it with
-`encoding="utf-8-sig"`.
+The file is written with `\n` line endings (independent of the
+operating system) and a fixed gzip timestamp. All CSV columns are read as
+text (`dtype=str`) so floating-point metadata is not parsed and reformatted
+during this pass-through stage. The saved original columns are compared
+with the input as raw text. Re-running with the same input and compatible
+pandas/zlib versions should produce the same output bytes. The CSV is
+saved with a UTF-8 BOM; read it with `encoding="utf-8-sig"`.
 
 | File | SHA-256 |
 |---|---|
-| Input CSV | `c9b87477982696beb30613d792a8e4ecca8848cbd1e9f0cf6841b1e8fb035f18` |
-| Output (compressed) | `558287da304e63c9dd32e57e4cf70a6bb87493fee545c77b9468851c245eae7f` |
+| Input CSV | `1883d143f349aa52bed147d1d32ca05d5b59169ce0c370bb7ae3b17d18c78b28` |
+| Output (compressed) | `8c6a84f96abb97f32524b3424ee4311f7f57ed039c0d43abbdb335c9da949f9c` |
 
 ## Modeling Notes
 
-Use `cleaned_text` as an optional input
-for subsequent NLP feature engineering.
+Use `cleaned_text` as an optional input for subsequent NLP feature engineering.
 
-The `source_row_id` column is preserved
-for tracking purposes only.
+The `source_row_id` column is preserved for tracking purposes only.
 
-The `queue` and `priority` columns remain
-unchanged and will be used as target labels.
+The `queue` and `priority` columns remain unchanged and will be used
+as target labels.
 
-Do not use `answer` as a predictive input
-if it contains information generated
-after ticket handling.
+Do not use `answer` as a predictive input if it contains information
+generated after ticket handling.
 
 If stopword removal is applied later, do not remove negation words.
 
-Compare preprocessing choices using
-validation data before model selection.
+Compare preprocessing choices using validation data before model selection.
 
 ## Final Status
 

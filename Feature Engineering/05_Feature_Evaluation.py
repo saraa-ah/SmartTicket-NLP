@@ -12,6 +12,7 @@ TRAIN_PATH = ROOT / "Data/Processed/train_Hadeel_english_corrected.csv.gz"
 TEST_PATH = ROOT / "Data/Processed/test_Hadeel_model_ready.csv"
 
 OUTPUT_DIR = ROOT / "Features/Safa"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Load datasets
 train = pd.read_csv(TRAIN_PATH)
@@ -1060,13 +1061,40 @@ previous_comparison["experiment"] = (
 
 assert previous_comparison["experiment"].notna().all()
 
+# Give Task 4 and Task 5 metrics explicit names before merging.
+# Task 4 verification stores its independently reproduced values
+# in new_mean_macro_f1 and new_std_macro_f1.
+required_task4_columns = {
+    "target", "config_id", "new_mean_macro_f1", "new_std_macro_f1"
+}
+missing_task4_columns = required_task4_columns.difference(
+    previous_comparison.columns
+)
+assert not missing_task4_columns, (
+    f"Task 4 verification is missing columns: {sorted(missing_task4_columns)}"
+)
+
+previous_comparison = previous_comparison.rename(
+    columns={
+        "new_mean_macro_f1": "task4_mean_macro_f1",
+        "new_std_macro_f1": "task4_std_macro_f1"
+    }
+)
+
+task5_metrics = summary_df[[
+    "target",
+    "experiment",
+    "mean_macro_f1",
+    "std_macro_f1"
+]].rename(
+    columns={
+        "mean_macro_f1": "task5_mean_macro_f1",
+        "std_macro_f1": "task5_std_macro_f1"
+    }
+)
+
 comparison_df = previous_comparison.merge(
-    summary_df[[
-        "target",
-        "experiment",
-        "mean_macro_f1",
-        "std_macro_f1"
-    ]],
+    task5_metrics,
     on=["target", "experiment"],
     validate="one_to_one"
 )
@@ -1074,25 +1102,25 @@ comparison_df = previous_comparison.merge(
 assert len(comparison_df) == 8
 
 comparison_df["task5_task4_mean_difference"] = (
-    comparison_df["mean_macro_f1"] -
-    comparison_df["new_mean_macro_f1"]
+    comparison_df["task5_mean_macro_f1"] -
+    comparison_df["task4_mean_macro_f1"]
 )
 
 comparison_df["task5_task4_std_difference"] = (
-    comparison_df["std_macro_f1"] -
-    comparison_df["new_std_macro_f1"]
+    comparison_df["task5_std_macro_f1"] -
+    comparison_df["task4_std_macro_f1"]
 )
 
 comparison_df["mean_match"] = np.isclose(
-    comparison_df["mean_macro_f1"],
-    comparison_df["new_mean_macro_f1"],
+    comparison_df["task4_mean_macro_f1"],
+    comparison_df["task5_mean_macro_f1"],
     atol=1e-6,
     rtol=0
 )
 
 comparison_df["std_match"] = np.isclose(
-    comparison_df["std_macro_f1"],
-    comparison_df["new_std_macro_f1"],
+    comparison_df["task4_std_macro_f1"],
+    comparison_df["task5_std_macro_f1"],
     atol=1e-6,
     rtol=0
 )
@@ -1125,8 +1153,19 @@ print(
     comparison_df["task5_task4_status"].value_counts()
 )
 
+final_check(
+    "Task 4 vs Task 5: all 8 mean/std comparisons match",
+    comparison_df["task5_task4_status"].eq("MATCH").all()
+)
+
 print("\nPrevious stages comparison saved successfully.")
-# Save final validation results
+# Save final validation results, including the Task 4 vs Task 5 comparison check.
+final_validation_df = pd.DataFrame(final_checks)
+
+print("\nUPDATED FINAL VALIDATION SUMMARY")
+print("Total checks:", len(final_validation_df))
+print("Passed:", (final_validation_df["status"] == "PASS").sum())
+print("Failed:", (final_validation_df["status"] == "FAIL").sum())
 
 final_validation_df.to_csv(
     OUTPUT_DIR / "final_validation_results.csv",

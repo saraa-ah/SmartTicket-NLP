@@ -187,10 +187,27 @@ def save_outputs(df: pd.DataFrame, fold_df: pd.DataFrame, summary_df: pd.DataFra
         "validation_checks_passed": sum(r[2] == "PASS" for r in log.rows),
         "validation_checks_total": len(log.rows),
     }
+    # Write an initial config so its existence can be validated with the other artifacts.
     config_path.write_text(json.dumps(config_payload, indent=2), encoding="utf-8")
 
     for path in (fold_path, summary_path, config_path):
-        log.check("Saved files", f"{path.name} exists and is nonempty", path.is_file() and path.stat().st_size > 0)
+        log.check(
+            "Saved files",
+            f"{path.name} exists and is nonempty",
+            path.is_file() and path.stat().st_size > 0,
+        )
+
+    # Include the three Saved files checks in the persisted validation totals.
+    # The config is rewritten after those checks so JSON and the final report agree.
+    config_payload["validation_checks_passed"] = sum(
+        row[2] == "PASS" for row in log.rows
+    )
+    config_payload["validation_checks_total"] = len(log.rows)
+    config_path.write_text(
+        json.dumps(config_payload, indent=2),
+        encoding="utf-8",
+    )
+
     return config_payload
 
 

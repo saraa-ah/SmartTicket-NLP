@@ -29,3 +29,4 @@ train source_row_id alignment,PASS
 train group_id alignment,PASS
 test source_row_id alignment,PASS
 test group_id alignment,PASS
+Task 4 vs Task 5: all 8 mean/std comparisons match,PASS
