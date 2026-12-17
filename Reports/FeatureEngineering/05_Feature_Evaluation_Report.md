@@ -444,8 +444,8 @@ The final automated validation produced the following results:
 
 | Validation metric | Result |
 |---|---:|
-| Total checks | 30 |
-| Passed | 30 |
+| Total checks | 31 |
+| Passed | 31 |
 | Failed | 0 |
 
 The checks confirmed:
@@ -592,7 +592,7 @@ The best observed Priority representation was Experiment D, achieving a mean Mac
 
 Final feature matrices, reusable pipelines, row identifiers, evaluation results, and visualizations were generated successfully.
 
-All 30 final automated validation checks passed.
+All 31 final automated validation checks passed.
 
 The eight Task 5 comparisons with Task 4 also matched successfully.
 
