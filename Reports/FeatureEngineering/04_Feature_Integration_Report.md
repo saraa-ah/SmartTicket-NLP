@@ -2,7 +2,7 @@
 
 ## 1. Project Information
 
-- Generated: 2026-12-11T13:35:37
+- Generated: 2026-12-17T15:20:22
 - Task owner output folder: `Features/Remas`
 - Python: 3.13.15; scikit-learn: 1.9.1; SciPy: 1.18.1; NumPy: 2.5.4; pandas: 3.1.1
 
@@ -14,7 +14,7 @@ Validate the outputs of Tasks 1–3, independently reproduce Task 2's training-o
 
 - Training rows: 15497 (expected 15497).
 - Final test rows: 3873 (expected 3873).
-- Task 2 comparison artifacts loaded from: `Features/Task2_FeatureSelection`.
+- Task 2 comparison artifacts loaded from: `Features/Sara`.
 - Task 3 numeric files: `Features/Remas/extra_features_train.csv` and `Features/Remas/extra_features_test.csv`.
 
 ## 4. Previous Stages Verification
@@ -146,7 +146,7 @@ All integrated outputs remain CSR sparse matrices. No full TF-IDF matrix was con
 
 ## 13. Reusable Feature Pipeline
 
-`build_reusable_feature_pipeline(ngram_range=(1, 1) or (1, 2), chi2_k=None/3000/10000)` is included in `04_Feature_Integration.py`. Its shared `DataFrameColumnSelector` is imported from `Feature Engineering/feature_transformers.py` so serialized pipelines can be reloaded by Task 5. It uses a text branch (TF-IDF then optional Chi-square) and a numerical branch (StandardScaler), then combines them with FeatureUnion. For Task 5, fit the complete pipeline separately inside each training fold so the vocabulary, IDF, selector, and scaler are learned from that fold only.
+`build_reusable_feature_pipeline(ngram_range=(1, 1) or (1, 2), chi2_k=None/3000/10000)` is included in `04_Feature_Integration_Raneem.py`. Its shared `DataFrameColumnSelector` is imported from `Feature Engineering/feature_transformers_Hadeel.py` so serialized pipelines can be reloaded by Task 5. It uses a text branch (TF-IDF then optional Chi-square) and a numerical branch (StandardScaler), then combines them with FeatureUnion. For Task 5, fit the complete pipeline separately inside each training fold so the vocabulary, IDF, selector, and scaler are learned from that fold only.
 
 ## 14. Data Leakage Prevention
 

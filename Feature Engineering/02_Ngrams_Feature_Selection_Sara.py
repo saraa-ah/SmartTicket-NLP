@@ -19,7 +19,7 @@ from sklearn.pipeline import Pipeline
 
 ROOT = Path(__file__).resolve().parent.parent
 TRAIN_PATH = ROOT / "Data" / "Processed" / "train_Hadeel_english_corrected.csv.gz"
-OUT_DIR = ROOT / "Features" / "Task2_FeatureSelection"
+OUT_DIR = ROOT / "Features"/"Sara"
 REPORT_PATH = ROOT / "Reports" / "FeatureEngineering" / "02_Feature_Selection_Report.md"
 
 EXPECTED_TRAIN_ROWS = 15497
@@ -255,7 +255,7 @@ def write_report(df: pd.DataFrame, summary_df: pd.DataFrame, config_payload: dic
         "4. Unigrams + Bigrams with `SelectKBest(chi2, k=10000)`", "",
         "Experimental baseline classifier (feature comparison only, not final modeling): `SGDClassifier(loss='hinge', alpha=1e-4, max_iter=1000, tol=1e-3, random_state=42)`.", "",
         "## 4. TF-IDF Settings", "",
-        "Reused verbatim from Hadeel's Task 1 implementation (`Feature Engineering/TFIDF_Vectorization_Hadeel.py`):", "",
+        "Reused verbatim from Hadeel's Task 1 implementation (`Feature Engineering/01_TFIDF_Vectorization_Hadeel.py`):", "",
         "| Parameter | Value |", "|---|---|",
         *[f"| `{k}` | `{v}` |" for k, v in TFIDF_BASE_PARAMS.items()], "",
         "## 5. Feature Selection Implementation", "",

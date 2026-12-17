@@ -3,11 +3,11 @@ SmartTicket-NLP
 Stage 2: Duplicates & Missing Values Preprocessing
 
 Input:
-Data/Processed/english_candidates.csv
+Data/Processed/english_candidates_Sara.csv
 
 Outputs:
-1. Data/Processed/duplicates_missing_processed.csv
-2. Reports/duplicates_missing_report.md
+1. Data/Processed/duplicates_missing_processed_Remas.csv
+2. Reports/Preprocessing/duplicates_missing_report.md
 
 Required Library:
 pandas
@@ -20,9 +20,9 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-INPUT = (ROOT / "Data" / "Processed" / "english_candidates.csv")
-OUTPUT = (ROOT / "Data" / "Processed"/ "duplicates_missing_processed.csv")
-REPORT = (ROOT / "Reports"/ "duplicates_missing_report.md")
+INPUT = (ROOT / "Data" / "Processed" / "english_candidates_Sara.csv")
+OUTPUT = (ROOT / "Data" / "Processed"/ "duplicates_missing_processed_Remas.csv")
+REPORT = (ROOT / "Reports"/"Preprocessing"/ "duplicates_missing_report.md")
 
 TEXT_COLUMNS = ["subject", "body"]
 LABEL_COLUMNS = ["queue", "priority"]

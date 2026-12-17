@@ -2,11 +2,11 @@
 SmartTicket-NLP | Stage 3: Text Cleaning
 
 Input:
-    Data/Processed/duplicates_missing_processed.csv
+    Data/Processed/duplicates_missing_processed_Remas.csv
 
 Outputs:
-    Data/Processed/text_cleaning_processed.csv.gz
-    Reports/text_cleaning_report.md
+    Data/Processed/text_cleaning_processed_Safa.csv.gz
+    Reports/Preprocessing/text_cleaning_report.md
 
 Run:
     python Preprocessing/Text_Cleaning_Safa.py
@@ -46,15 +46,15 @@ ROOT = Path(__file__).resolve().parent.parent
 
 INPUT = (
     ROOT / "Data" / "Processed"
-    / "duplicates_missing_processed.csv"
+    / "duplicates_missing_processed_Remas.csv"
 )
 
 OUTPUT = (
     ROOT / "Data" / "Processed"
-    / "text_cleaning_processed.csv.gz"
+    / "text_cleaning_processed_Safa.csv.gz"
 )
 
-REPORT = ROOT / "Reports" / "text_cleaning_report.md"
+REPORT = ROOT / "Reports" /"Preprocessing"/ "text_cleaning_report.md"
 
 TEXT_COLUMNS = ("subject", "body")
 LABEL_COLUMNS = ("queue", "priority")
@@ -937,9 +937,9 @@ def main():
 
 **Stage:** 3 — Text Cleaning
 
-**Input:** `Data/Processed/duplicates_missing_processed.csv`
+**Input:** `Data/Processed/duplicates_missing_processed_Remas.csv`
 
-**Output:** `Data/Processed/text_cleaning_processed.csv.gz`
+**Output:** `Data/Processed/text_cleaning_processed_Safa.csv.gz`
 
 ## Dataset Overview
 

@@ -275,8 +275,11 @@ def create_report(
         train_features.index.equals(train_df.index)
         and test_features.index.equals(test_df.index)
     )
-    id_columns = [column for column in train_df.columns
-                  if column.lower() in ID_CANDIDATES]
+    id_columns = [
+        column for column in train_df.columns
+        if column.lower() in ID_CANDIDATES
+    ]
+
     ids_preserved = bool(id_columns) and all(
         column in test_df.columns
         and column in train_features.columns
@@ -285,6 +288,16 @@ def create_report(
         and test_df[column].equals(test_features[column])
         for column in id_columns
     )
+
+    group_id_preserved = (
+        GROUP_COLUMN in train_df.columns
+        and GROUP_COLUMN in test_df.columns
+        and GROUP_COLUMN in train_features.columns
+        and GROUP_COLUMN in test_features.columns
+        and train_df[GROUP_COLUMN].equals(train_features[GROUP_COLUMN])
+        and test_df[GROUP_COLUMN].equals(test_features[GROUP_COLUMN])
+    )
+
     validation_results = [
         [
             "Training row count",
@@ -335,7 +348,12 @@ def create_report(
             "Original ticket IDs preserved",
             ", ".join(id_columns) if id_columns else "No ID column found",
             "PASS" if ids_preserved else "FAIL"
-        ]
+        ],
+        [
+    "Original group_id preserved",
+    "Checked",
+    "PASS" if group_id_preserved else "FAIL"
+      ]
     ]
     validation_df = pd.DataFrame(
         validation_results,

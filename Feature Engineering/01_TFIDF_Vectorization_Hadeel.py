@@ -1,6 +1,6 @@
 """SmartTicket-NLP | Task 1: TF-IDF vectorization (Hadeel).
 
-Run: python "Feature Engineering/TFIDF_Vectorization_Hadeel.py"
+Run: python "Feature Engineering/01_TFIDF_Vectorization_Hadeel.py"
 Reads the FINAL corrected train and model-ready test datasets.
 Fits vocabulary/IDF on training data only; does not alter input CSVs.
 """
