@@ -279,3 +279,30 @@ The implementation preserved the selected feature configurations, reused the sha
 Both final models were trained, saved, and successfully reloaded.
 
 The generated results and trained pipelines are ready for the team’s comparative evaluation. Final held-out test evaluation remains outside the scope of this modeling stage.
+
+## 18. Verified Local Environment
+
+The saved Random Forest pipelines were successfully
+loaded and tested in the following local environment:
+
+| Dependency | Version |
+|---|---|
+| Python | 3.12.4 |
+| scikit-learn | 1.9.1 |
+| joblib | 1.6.0 |
+| NumPy | 2.5.3 |
+| pandas | 3.0.5 |
+| SciPy | 1.18.1 |
+
+Both saved models passed independent loading and
+prediction smoke tests.
+
+For compatibility, the same dependency versions
+are recommended when loading the saved models.
+
+Compatibility with other environments has not
+yet been verified.
+
+The held-out test set was not used during this
+verification. Full training reproducibility was
+not independently tested.
