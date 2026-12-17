@@ -16,7 +16,7 @@ Inputs (never modified)
 Outputs
     Data/Processed/train_Hadeel_english_corrected.csv.gz
     Data/Processed/test_Hadeel_english_corrected.csv
-    Reports/German_Text_Correction_Hadeel.md
+    Reports/Preprocessing/German_Text_Correction_Hadeel.md
 
 Run (from the project root; spaCy + en_core_web_sm are required, exactly as for
 Dataset_Preparation_Hadeel.py):
@@ -80,11 +80,32 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "Data" / "Processed"
 
-TRAIN_IN = PROCESSED / "train_Hadeel.csv.gz"
-TEST_IN = PROCESSED / "test_Hadeel.csv"
+def resolve_dataset(stem):
+    candidates = [
+        PROCESSED / f"{stem}.csv",
+        PROCESSED / f"{stem}.csv.gz",
+    ]
+
+    existing = [path for path in candidates if path.is_file()]
+
+    if len(existing) == 0:
+        raise FileNotFoundError(
+            f"No CSV or CSV.GZ file found for {stem}"
+        )
+
+    if len(existing) > 1:
+        raise RuntimeError(
+            f"Both CSV and CSV.GZ exist for {stem}: {existing}"
+        )
+
+    return existing[0]
+
+
+TRAIN_IN = resolve_dataset("train_Hadeel")
+TEST_IN = resolve_dataset("test_Hadeel")
 TRAIN_OUT = PROCESSED / "train_Hadeel_english_corrected.csv.gz"
 TEST_OUT = PROCESSED / "test_Hadeel_english_corrected.csv"
-REPORT = ROOT / "Reports" / "German_Text_Correction_Hadeel.md"
+REPORT = ROOT / "Reports" /"Preprocessing"/ "German_Text_Correction_Hadeel.md"
 
 CLEANING_SCRIPT = ROOT / "Preprocessing" / "Text_Cleaning_Safa.py"
 PREPARATION_SCRIPT = ROOT / "Preprocessing" / "Dataset_Preparation_Hadeel.py"

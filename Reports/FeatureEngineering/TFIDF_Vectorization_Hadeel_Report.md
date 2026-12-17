@@ -3,7 +3,7 @@
 ## Project information
 
 - Task owner: Hadeel
-- Generated: 2026-12-11 13:24:35
+- Generated: 2026-12-17 15:11:56
 - Python: 3.13.15; scikit-learn: 1.9.1; scipy: 1.18.1; numpy: 2.5.4; pandas: 3.1.1
 - Train input: `Data/Processed/train_Hadeel_english_corrected.csv.gz`
 - Test input: `Data/Processed/test_Hadeel_model_ready.csv`
@@ -55,7 +55,7 @@ No target labels, answer text, or metadata are used as TF-IDF features. No featu
 | Test nonzero elements | 130650 | 250579 |
 | Train sparsity (%) | 98.90620300171776 | 99.85835864790823 |
 | Test sparsity (%) | 98.89723635529398 | 99.86439976235177 |
-| Time (seconds) | 0.3491619000001265 | 0.8572005999999419 |
+| Time (seconds) | 0.5170578999986901 | 0.7730453000003763 |
 | Train sparse memory (MB) | 4.015098571777344 | 8.049446105957031 |
 | Test sparse memory (MB) | 1.0115585327148438 | 1.926544189453125 |
 

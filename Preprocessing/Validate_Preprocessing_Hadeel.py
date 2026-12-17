@@ -16,7 +16,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'Data' / 'Processed'
-REPORT = ROOT / 'Reports' / 'Validate_Preprocessing_Hadeel.md'
+REPORT = ROOT / 'Reports'/'Preprocessing' / 'Validate_Preprocessing_Hadeel.md'
 CORRECTION_SCRIPT = ROOT / 'Preprocessing' / 'German_Text_Correction_Hadeel.py'
 ID = 'source_row_id'
 TEXT_COLUMNS = ('cleaned_subject', 'cleaned_body', 'cleaned_text', 'tokens', 'lemmatized_text', 'processed_text')

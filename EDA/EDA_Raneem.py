@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 # ---------------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "Data" / "Processed"
-FIG_DIR = BASE_DIR / "EDA&Visualizations" / "Figures_Raneem"
+FIG_DIR = BASE_DIR / "EDA" / "Figures_Raneem"
 REPORT_DIR = BASE_DIR / "Reports"
 
 FIG_DIR.mkdir(parents=True, exist_ok=True)
