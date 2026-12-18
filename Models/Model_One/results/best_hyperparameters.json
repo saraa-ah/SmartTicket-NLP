@@ -1,0 +1,57 @@
+{
+  "algorithm": "LogisticRegression",
+  "solver": "lbfgs",
+  "class_weight": "balanced",
+  "max_iter": 3000,
+  "tol": 0.0001,
+  "random_state": 42,
+  "penalty": "l2",
+  "C_values": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "best_by_target": {
+    "queue": {
+      "C": 10.0,
+      "mean_macro_f1": 0.3345408970545263,
+      "std_macro_f1": 0.009704933741544996
+    },
+    "priority": {
+      "C": 1.0,
+      "mean_macro_f1": 0.42420163712299375,
+      "std_macro_f1": 0.002203188563362596
+    }
+  },
+  "tfidf_parameters": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "lowercase": false,
+    "token_pattern": "\\S+",
+    "min_df": 2,
+    "max_df": 0.95,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "smooth_idf": true,
+    "use_idf": true,
+    "stop_words": null,
+    "max_features": null,
+    "dtype": "float32"
+  },
+  "numeric_features": [
+    "word_count",
+    "char_count",
+    "subject_length",
+    "body_length",
+    "has_subject"
+  ],
+  "numeric_target": "priority",
+  "scaler": "StandardScaler",
+  "cv_folds": 3,
+  "selection_metric": "mean_macro_f1",
+  "std_ddof": 0,
+  "test_data_used": false
+}
