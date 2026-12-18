@@ -1,0 +1,7 @@
+target,fold,train_rows,validation_rows,group_overlap,index_overlap
+queue,1,10331,5166,0,0
+queue,2,10331,5166,0,0
+queue,3,10332,5165,0,0
+priority,1,10331,5166,0,0
+priority,2,10331,5166,0,0
+priority,3,10332,5165,0,0
