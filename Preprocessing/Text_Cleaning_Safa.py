@@ -2,11 +2,11 @@
 SmartTicket-NLP | Stage 3: Text Cleaning
 
 Input:
-    Data/Processed/duplicates_missing_processed_Remas.csv
+    Data/Processed/duplicates_missing_processed.csv
 
 Outputs:
-    Data/Processed/text_cleaning_processed_Safa.csv.gz
-    Reports/Preprocessing/text_cleaning_report.md
+    Data/Processed/text_cleaning_processed.csv.gz
+    Reports/text_cleaning_report.md
 
 Run:
     python Preprocessing/Text_Cleaning_Safa.py
@@ -45,16 +45,16 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 
 INPUT = (
-    ROOT / "Data" / "Processed"
+    ROOT / "Rerun_Results" / "Data" / "Processed"
     / "duplicates_missing_processed_Remas.csv"
 )
 
 OUTPUT = (
-    ROOT / "Data" / "Processed"
+    ROOT / "Rerun_Results" / "Data" / "Processed"
     / "text_cleaning_processed_Safa.csv.gz"
 )
 
-REPORT = ROOT / "Reports" /"Preprocessing"/ "text_cleaning_report.md"
+REPORT = ROOT / "Rerun_Results" / "Reports" /"Preprocessing"/ "text_cleaning_report.md"
 
 TEXT_COLUMNS = ("subject", "body")
 LABEL_COLUMNS = ("queue", "priority")
@@ -755,6 +755,8 @@ def main():
     # 11. SAVE COMPRESSED DATASET
     # ==================================================
 
+    if OUTPUT.exists() or REPORT.exists():
+        raise FileExistsError("Rerun output already exists; use a fresh Rerun_Results folder.")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.parent.mkdir(parents=True, exist_ok=True)
 
@@ -937,9 +939,9 @@ def main():
 
 **Stage:** 3 — Text Cleaning
 
-**Input:** `Data/Processed/duplicates_missing_processed_Remas.csv`
+**Input:** `Data/Processed/duplicates_missing_processed.csv`
 
-**Output:** `Data/Processed/text_cleaning_processed_Safa.csv.gz`
+**Output:** `Data/Processed/text_cleaning_processed.csv.gz`
 
 ## Dataset Overview
 

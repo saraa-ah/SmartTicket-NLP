@@ -3,12 +3,12 @@ SmartTicket-NLP | Stage 4: NLP Processing & Dataset Preparation (corrected versi
 Contributor: Hadeel
 
 Input:
-    Data/Processed/text_cleaning_processed_Safa.csv.gz        (Stage 3 output, exact name)
+    Data/Processed/text_cleaning_processed.csv.gz        (Stage 3 output, exact name)
 
 Outputs (the extension of each dataset is chosen automatically, see below):
-    Data/Processed/train_Hadeel.csv   or  Data/Processed/train_Hadeel.csv.gz
-    Data/Processed/test_Hadeel.csv    or  Data/Processed/test_Hadeel.csv.gz
-    Reports/Preprocessing/Dataset_Preparation_Hadeel.md
+    Data/Processed/train_Hadeel.csv   or  train_Hadeel.csv.gz
+    Data/Processed/test_Hadeel.csv    or  test_Hadeel.csv.gz
+    Reports/Dataset_Preparation_Hadeel.md
 
 Format rule: each dataset is serialised to UTF-8 in memory first. If it is
 <= 25 MiB it is saved as plain .csv, otherwise as .csv.gz. The rule is applied
@@ -66,13 +66,13 @@ from sklearn.model_selection import StratifiedGroupKFold
 SCRIPT_NAME = "Preprocessing/Dataset_Preparation_Hadeel.py"
 ROOT = Path(__file__).resolve().parent.parent
 
-INPUT = ROOT / "Data" / "Processed" / "text_cleaning_processed_Safa.csv.gz"
-TRAIN_STEM = ROOT / "Data" / "Processed" / "train_Hadeel"   # + .csv or .csv.gz
-TEST_STEM = ROOT / "Data" / "Processed" / "test_Hadeel"     # + .csv or .csv.gz
-REPORT = ROOT / "Reports" /  "Preprocessing" / "Dataset_Preparation_Hadeel.md"
+INPUT = ROOT / "Rerun_Results" / "Data" / "Processed" / "text_cleaning_processed_Safa.csv.gz"
+TRAIN_STEM = ROOT / "Rerun_Results" / "Data" / "Processed" / "train_Hadeel"   # + .csv or .csv.gz
+TEST_STEM = ROOT / "Rerun_Results" / "Data" / "Processed" / "test_Hadeel"     # + .csv or .csv.gz
+REPORT = ROOT / "Rerun_Results" / "Reports" /  "Preprocessing" / "Dataset_Preparation_Hadeel.md"
 LEGACY_VALIDATION_FILES = (
-    ROOT / "Data" / "Processed" / "validation_Hadeel.csv.gz",
-    ROOT / "Data" / "Processed" / "validation_Hadeel.csv",
+    ROOT / "Rerun_Results" / "Data" / "Processed" / "validation_Hadeel.csv.gz",
+    ROOT / "Rerun_Results" / "Data" / "Processed" / "validation_Hadeel.csv",
 )
 
 SIZE_LIMIT_BYTES = 25 * 1024 * 1024   # 25 MiB: plain .csv up to here, .csv.gz above
@@ -404,6 +404,18 @@ def load_spacy_pipeline():
                                       f"Run: python -m spacy download {SPACY_MODEL}") from exc
     from spacy.language import Language
 
+    # Keep the project-specific lemma convention identical in every stage.
+    # spaCy's English rule lemmatizer may map the noun "data" to "datum";
+    # the SmartTicket-NLP datasets intentionally preserve the surface lemma.
+    lemma_pin_component = "smartticket_lemma_pins"
+    if not Language.has_factory(lemma_pin_component):
+        @Language.component(lemma_pin_component)
+        def smartticket_lemma_pins(doc):
+            for token in doc:
+                if token.lower_ == "data" and token.lemma_ != "data":
+                    token.lemma_ = "data"
+            return doc
+
     if "protect_placeholders" not in nlp.pipe_names:
         @Language.component("protect_placeholders")
         def protect_placeholders(doc):
@@ -419,6 +431,8 @@ def load_spacy_pipeline():
             return doc
 
         nlp.add_pipe("protect_placeholders", first=True)
+    if lemma_pin_component not in nlp.pipe_names:
+        nlp.add_pipe(lemma_pin_component, after="lemmatizer")
     return nlp
 
 
@@ -1118,7 +1132,7 @@ Rare-class limitation: the smallest test cell has {ctx['min_test_cell']} rows, s
 
 {df_to_md(ctx['final_residual'])}
 
-- The independent similarity measures (not used for grouping) are evaluated by `Preprocessing/Validate_Preprocessing_Hadeel.py`; see `Reports/Preprocessing/Validate_Preprocessing_Hadeel.md`.
+- The independent similarity measures (not used for grouping) are evaluated by `Preprocessing/Validate_Preprocessing_Hadeel.py`; see `Reports/Validate_Preprocessing_Hadeel.md`.
 - **Residual train/test similarity and label disagreements:** High similarity between a training ticket and a testing ticket does not, by itself, establish that either ticket has an incorrect queue or priority label. Because the original dataset annotation criteria and verified ground truth are unavailable, the team did not relabel or delete these tickets based only on similarity. The group-aware split prevents overlap under the selected grouping rules, but independent similarity checks may still flag related tickets. Such cases are reported as a limitation and a potential residual leakage risk, not as confirmed label errors or a guarantee of leakage-free evaluation. The held-out test set is preserved for final evaluation rather than adjusted in response to individual test examples.
 - No semantic-similarity guarantee is claimed: paraphrases that share few words, and tickets generated from the same template, can still resemble each other.
 - Columns excluded from model inputs (kept only for audit/traceability):
@@ -1175,6 +1189,9 @@ Final status: **{final_status}**
 # ==================================================
 
 def main():
+    protected = [Path(str(TRAIN_STEM) + ext) for ext in (".csv", ".csv.gz")] + [Path(str(TEST_STEM) + ext) for ext in (".csv", ".csv.gz")] + [REPORT]
+    if any(p.exists() for p in protected):
+        raise FileExistsError("Rerun outputs already exist; use a fresh Rerun_Results folder.")
     started = time.strftime("%Y-%m-%d %H:%M:%S")
     if not INPUT.exists():
         raise CriticalValidationError(f"Input file not found: {relpath(INPUT)}")

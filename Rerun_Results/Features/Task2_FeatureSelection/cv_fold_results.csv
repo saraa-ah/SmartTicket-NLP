@@ -1,0 +1,25 @@
+target,config_id,configuration,ngram_range,feature_selection,k,fold,train_rows,val_rows,tfidf_features,n_features,macro_f1,elapsed_sec
+queue,unigram_no_fs,Unigrams without Feature Selection,"(1, 1)",None,All,1,10331,5166,2784,2784,0.2852647440651118,0.3058
+queue,unigram_no_fs,Unigrams without Feature Selection,"(1, 1)",None,All,2,10331,5166,2768,2768,0.3029588918596739,0.2882
+queue,unigram_no_fs,Unigrams without Feature Selection,"(1, 1)",None,All,3,10332,5165,2766,2766,0.2997205103836658,0.2817
+queue,bigram_no_fs,Unigrams + Bigrams without Feature Selection,"(1, 2)",None,All,1,10331,5166,36453,36453,0.3167427783231754,0.6551
+queue,bigram_no_fs,Unigrams + Bigrams without Feature Selection,"(1, 2)",None,All,2,10331,5166,36922,36922,0.3286445560904472,0.6697
+queue,bigram_no_fs,Unigrams + Bigrams without Feature Selection,"(1, 2)",None,All,3,10332,5165,36635,36635,0.31739906831592396,0.563
+queue,bigram_chi2_3000,"Unigrams + Bigrams with SelectKBest(chi2, k=3000)","(1, 2)",chi2,3000,1,10331,5166,36453,3000,0.2895529886241027,0.5058
+queue,bigram_chi2_3000,"Unigrams + Bigrams with SelectKBest(chi2, k=3000)","(1, 2)",chi2,3000,2,10331,5166,36922,3000,0.29320450192912084,0.4984
+queue,bigram_chi2_3000,"Unigrams + Bigrams with SelectKBest(chi2, k=3000)","(1, 2)",chi2,3000,3,10332,5165,36635,3000,0.2832860313200329,0.4986
+queue,bigram_chi2_10000,"Unigrams + Bigrams with SelectKBest(chi2, k=10000)","(1, 2)",chi2,10000,1,10331,5166,36453,10000,0.31139318696576435,0.5775
+queue,bigram_chi2_10000,"Unigrams + Bigrams with SelectKBest(chi2, k=10000)","(1, 2)",chi2,10000,2,10331,5166,36922,10000,0.30259274368993894,0.5429
+queue,bigram_chi2_10000,"Unigrams + Bigrams with SelectKBest(chi2, k=10000)","(1, 2)",chi2,10000,3,10332,5165,36635,10000,0.31929672579219537,0.5232
+priority,unigram_no_fs,Unigrams without Feature Selection,"(1, 1)",None,All,1,10331,5166,2757,2757,0.39740309654060174,0.2464
+priority,unigram_no_fs,Unigrams without Feature Selection,"(1, 1)",None,All,2,10331,5166,2747,2747,0.3794184297890497,0.2666
+priority,unigram_no_fs,Unigrams without Feature Selection,"(1, 1)",None,All,3,10332,5165,2779,2779,0.37898197887923213,0.2555
+priority,bigram_no_fs,Unigrams + Bigrams without Feature Selection,"(1, 2)",None,All,1,10331,5166,36612,36612,0.40712395938763485,0.4909
+priority,bigram_no_fs,Unigrams + Bigrams without Feature Selection,"(1, 2)",None,All,2,10331,5166,36894,36894,0.3988657089786283,0.4835
+priority,bigram_no_fs,Unigrams + Bigrams without Feature Selection,"(1, 2)",None,All,3,10332,5165,36648,36648,0.4069198624528751,0.5441
+priority,bigram_chi2_3000,"Unigrams + Bigrams with SelectKBest(chi2, k=3000)","(1, 2)",chi2,3000,1,10331,5166,36612,3000,0.3788206582806584,0.5033
+priority,bigram_chi2_3000,"Unigrams + Bigrams with SelectKBest(chi2, k=3000)","(1, 2)",chi2,3000,2,10331,5166,36894,3000,0.3802897675599423,0.4407
+priority,bigram_chi2_3000,"Unigrams + Bigrams with SelectKBest(chi2, k=3000)","(1, 2)",chi2,3000,3,10332,5165,36648,3000,0.3814192249284471,0.4579
+priority,bigram_chi2_10000,"Unigrams + Bigrams with SelectKBest(chi2, k=10000)","(1, 2)",chi2,10000,1,10331,5166,36612,10000,0.39879471911873027,0.4555
+priority,bigram_chi2_10000,"Unigrams + Bigrams with SelectKBest(chi2, k=10000)","(1, 2)",chi2,10000,2,10331,5166,36894,10000,0.38562109080025747,0.4915
+priority,bigram_chi2_10000,"Unigrams + Bigrams with SelectKBest(chi2, k=10000)","(1, 2)",chi2,10000,3,10332,5165,36648,10000,0.38744290549594257,0.4777

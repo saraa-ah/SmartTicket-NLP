@@ -1,0 +1,42 @@
+{
+  "row_alignment_checks": {
+    "source_row_id_matches_shared": true,
+    "group_id_matches_shared": true,
+    "source_row_id_matches_extra": true,
+    "group_id_matches_extra": true,
+    "source_row_id_unique": true,
+    "no_missing_targets": true,
+    "no_empty_text": true
+  },
+  "rows": 15497,
+  "target_class_counts": {
+    "queue": 10,
+    "priority": 3
+  },
+  "folds_used": 3,
+  "group_overlap_total": 0,
+  "index_overlap_total": 0,
+  "validation_folds_cover_each_row_once": true,
+  "all_feature_matrices_non_negative": true,
+  "test_data_loaded": false,
+  "previous_matrix_audit": {
+    "file_found": true,
+    "shape": [
+      15497,
+      47718
+    ],
+    "minimum_stored_value": -2.5160788522853754,
+    "negative_stored_entries": 32130,
+    "used_for_training": false,
+    "note": "Read-only audit only. Cross-validation features are rebuilt inside each training fold."
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "runtime_seconds": 12.29
+}

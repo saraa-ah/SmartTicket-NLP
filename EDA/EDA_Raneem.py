@@ -9,9 +9,9 @@ import matplotlib.pyplot as plt
 # Paths (relative to this file, so it runs from the main project folder)
 # ---------------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "Data" / "Processed"
-FIG_DIR = BASE_DIR / "EDA" / "Figures_Raneem"
-REPORT_DIR = BASE_DIR / "Reports"
+DATA_DIR = BASE_DIR / "Rerun_Results" / "Data" / "Processed"
+FIG_DIR = BASE_DIR / "Rerun_Results" / "EDA" / "Figures_Raneem"
+REPORT_DIR = BASE_DIR / "Rerun_Results" / "Reports" / "EDA"
 
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 REPORT_DIR.mkdir(parents=True, exist_ok=True)

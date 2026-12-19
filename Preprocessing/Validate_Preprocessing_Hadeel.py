@@ -15,11 +15,26 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / 'Data' / 'Processed'
-REPORT = ROOT / 'Reports'/'Preprocessing' / 'Validate_Preprocessing_Hadeel.md'
+DATA = ROOT / 'Rerun_Results' / 'Data' / 'Processed'
+REPORT = ROOT / 'Rerun_Results' / 'Reports' / 'Preprocessing' / 'Validate_Preprocessing_Hadeel.md'
 CORRECTION_SCRIPT = ROOT / 'Preprocessing' / 'German_Text_Correction_Hadeel.py'
 ID = 'source_row_id'
 TEXT_COLUMNS = ('cleaned_subject', 'cleaned_body', 'cleaned_text', 'tokens', 'lemmatized_text', 'processed_text')
+# Shared text-protection rules used by German correction validation.
+# Keep these definitions aligned with Dataset_Preparation_Hadeel.py.
+PLACEHOLDER_RE = re.compile(r"<[a-z_]+>")
+PLACEHOLDERS = ("<email>", "<name>", "<tel_num>", "<acc_num>")
+CORE_PROTECTED = (
+    {"no", "not", "never", "none", "nobody", "nothing", "nowhere", "neither",
+     "nor", "without", "cannot", "n't", "n’t", "nt"}
+    | {"please", "can", "could", "would", "should", "must", "will", "may",
+       "might", "need", "want", "if", "unless", "whether", "because", "but",
+       "however", "although", "instead", "only", "else"}
+    | {"now", "already", "still", "yet", "again", "always", "once", "ever",
+       "before", "after", "until", "during", "since", "first", "last", "next",
+       "often", "sometimes", "soon", "immediately", "anymore", "serious"}
+)
+
 RESULTS = []
 DETAILS = []
 

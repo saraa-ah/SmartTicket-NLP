@@ -1,0 +1,23 @@
+{
+  "selection_metric": "mean_macro_f1",
+  "tie_break": "lower population macro F1 standard deviation",
+  "winners": {
+    "queue": "Linear SVM",
+    "priority": "Logistic Regression"
+  },
+  "cv_comparison_sha256": "42f227eee3be3ae4f6400e444df1795705c9f309287bf1913367a4dfee6f595a",
+  "input_sha256": {
+    "Models/Model_One/results/cv_fold_results.csv": "20c5e3ceaca2117a5b8049386125dd41fe2a94d24c62195a4b662d0fe25ff5a1",
+    "Models/Model_One/results/cv_metrics_by_C.csv": "bc3045c33ee3ea0cc15226e9c81f139e1beba354e376e83e6974dd41e7e5aa1c",
+    "Models/Model_One/results/best_hyperparameters.json": "5472613996c1983f2f892d86fc222adeba3d6779a2f18e15b9794d641fa18c1d",
+    "Models/Model_Two/cv_fold_results.csv": "766f20d2ac7ed88dc34e669922645b78051081555e5ca49a89e069091d14b12f",
+    "Models/Model_Two/cv_metrics_by_C.csv": "fa9c5e54b2618cb4177a765a101dd66db73480fd07173c81060a049cb1682df6",
+    "Models/Model_Two/best_hyperparameters.json": "c8ab9644a72946fb0f5c265693a2b047f0c723c784150bf0b87b6bac65b65788",
+    "Models/Model_Three/results/cv_fold_results_all.csv": "f311d970d399636b5f724fc9faaf0c122ef24a9bb008da2652dbd1dcb0af44a7",
+    "Models/Model_Three/results/cv_summary_mean_std.csv": "209fe23d88436710636388869e222a05b6300e959451bf51f1a5ad0c7840bb1c",
+    "Models/Model_Three/results/best_hyperparameters.json": "0184df23f781f7e5901a8fe851d6085bbee76714f94f781ada671cec40abb7bf",
+    "Models/Random_Forest/cv_fold_results.csv": "c88560fce7d7f04b100c802018104e99c7549d0aae01ac40d912829ad28bb349",
+    "Models/Random_Forest/cv_summary.csv": "1fdd9473ea52e61764de08cb67b213b6934041078518d9a1247e03808ba857ad",
+    "Models/Random_Forest/best_hyperparameters.json": "3802969bfd6ca9d0281464a1c48abb6afcdc2868b3d4ff2c27c14aaf6c502d2a"
+  }
+}

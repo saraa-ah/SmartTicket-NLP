@@ -20,9 +20,9 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-INPUT = (ROOT / "Data" / "Processed" / "english_candidates_Sara.csv")
-OUTPUT = (ROOT / "Data" / "Processed"/ "duplicates_missing_processed_Remas.csv")
-REPORT = (ROOT / "Reports"/"Preprocessing"/ "duplicates_missing_report.md")
+INPUT = (ROOT / "Rerun_Results" / "Data" / "Processed" / "english_candidates_Sara.csv")
+OUTPUT = (ROOT / "Rerun_Results" / "Data" / "Processed"/ "duplicates_missing_processed_Remas.csv")
+REPORT = (ROOT / "Rerun_Results" / "Reports"/"Preprocessing"/ "duplicates_missing_report.md")
 
 TEXT_COLUMNS = ["subject", "body"]
 LABEL_COLUMNS = ["queue", "priority"]
@@ -213,6 +213,8 @@ def main():
         raise AssertionError(f"Validation failed: {failed_checks}")
 
     print("\nALL PROCESSING VALIDATIONS PASSED")
+    if OUTPUT.exists() or REPORT.exists():
+        raise FileExistsError("Rerun output already exists; archive it or use a fresh Rerun_Results folder.")
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     REPORT.parent.mkdir(parents=True,exist_ok=True)
     df.to_csv(OUTPUT,index=False,encoding="utf-8-sig")

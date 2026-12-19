@@ -2,7 +2,7 @@
 SmartTicket-NLP | Task 4: Feature Scaling, Integration & Verification
 
 Run from the project root or this file's folder:
-    python "Feature Engineering/04_Feature_Integration_Raneem.py"
+    python "Feature Engineering/04_Feature_Integration.py"
 
 This script:
 - validates Task 1 and Task 3 artifacts without modifying them;
@@ -38,7 +38,7 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import StandardScaler
 
 # Shared selector module keeps saved Task 5 pipelines loadable.
-from feature_transformers_Hadeel import DataFrameColumnSelector
+from feature_transformers import DataFrameColumnSelector
 
 
 # ---------------------------------------------------------------------------
@@ -48,21 +48,20 @@ from feature_transformers_Hadeel import DataFrameColumnSelector
 SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT = SCRIPT_DIR.parent
 
-TRAIN_PATH = ROOT / "Data" / "Processed" / "train_Hadeel_english_corrected.csv.gz"
-TEST_PATH = ROOT / "Data" / "Processed" / "test_Hadeel_model_ready.csv"
+TRAIN_PATH = ROOT / "Rerun_Results" / "Data" / "Processed" / "train_Hadeel_english_corrected.csv.gz"
+TEST_PATH = ROOT / "Rerun_Results" / "Data" / "Processed" / "test_Hadeel_model_ready.csv"
 
-OWNER_DIR = ROOT / "Features" / "Remas"
-HADEEL_DIR = ROOT / "Features" / "Hadeel"
-REPORT_PATH = ROOT / "Reports" / "FeatureEngineering" / "04_Feature_Integration_Report.md"
+OWNER_DIR = ROOT / "Rerun_Results" / "Features" / "Remas"
+HADEEL_DIR = ROOT / "Rerun_Results" / "Features" / "Hadeel"
+REPORT_PATH = ROOT / "Rerun_Results" / "Reports" / "Feature_Engineering" / "04_Feature_Integration_Report.md"
 
 TRAIN_EXTRA_PATH = OWNER_DIR / "extra_features_train.csv"
 TEST_EXTRA_PATH = OWNER_DIR / "extra_features_test.csv"
 
 TASK2_DIR_CANDIDATES = [
-    ROOT / "Features" / "Sara",  # Actual Task 2 output folder
-    ROOT / "Features" / "Task2_FeatureSelection",
-    ROOT / "Features" / "Remas" / "Task2_FeatureSelection",
-    ROOT / "Features" / "Hadeel" / "Task2_FeatureSelection",
+    ROOT / "Rerun_Results" / "Features" / "Task2_FeatureSelection",
+    ROOT / "Rerun_Results" / "Features" / "Remas" / "Task2_FeatureSelection",
+    ROOT / "Rerun_Results" / "Features" / "Hadeel" / "Task2_FeatureSelection",
 ]
 
 EXPECTED_TRAIN_ROWS = 15497
@@ -1169,9 +1168,9 @@ def write_report(
         "## 13. Reusable Feature Pipeline",
         "",
         "`build_reusable_feature_pipeline(ngram_range=(1, 1) or (1, 2), "
-        "chi2_k=None/3000/10000)` is included in `04_Feature_Integration_Raneem.py`. "
+        "chi2_k=None/3000/10000)` is included in `04_Feature_Integration.py`. "
         "Its shared `DataFrameColumnSelector` is imported from "
-        "`Feature Engineering/feature_transformers_Hadeel.py` so serialized pipelines "
+        "`Feature Engineering/feature_transformers.py` so serialized pipelines "
         "can be reloaded by Task 5. "
         "It uses a text branch (TF-IDF then optional Chi-square) and a numerical "
         "branch (StandardScaler), then combines them with FeatureUnion. For Task 5, "
