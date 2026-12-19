@@ -68,7 +68,7 @@ The project follows these main stages:
 
 ### Stage 5: Exploratory Data Analysis (EDA)
 
-EDA is performed separately from the main machine learning pipeline.
+EDA is performed separately from the main machine learning pipelines.
 
 The analysis includes:
 
@@ -212,13 +212,12 @@ Macro F1 is particularly useful for evaluating classification performance when c
 
 ## 8. Repository Structure
 
-The repository is organized into the following main directories and files:
+The repository is organized into the following directories and files:
 
 ```text
 SmartTicket-NLP/
 │
 ├── Data/
-│   ├── rowdata.csv
 │   └── Processed/
 │
 ├── Preprocessing/
@@ -241,14 +240,13 @@ SmartTicket-NLP/
 │   ├── 04_Feature_Integration_Raneem.py
 │   ├── 04_Imbalance_Validation.py
 │   ├── 05_Feature_Evaluation_Safa.py
-│   ├── feature_transformers.py
-│   └── feature_transformers_Hadeel.py
+│   └── feature_transformers.py
 │
 ├── Features/
 │   ├── Hadeel/
-│   ├── Sara/
 │   ├── Remas/
 │   ├── Safa/
+│   ├── Sara/
 │   └── Task2_FeatureSelection/
 │
 ├── Models/
@@ -262,10 +260,10 @@ SmartTicket-NLP/
 ├── Evaluation/
 │
 ├── Reports/
-│   ├── Preprocessing/
+│   ├── ClassImbalance/
 │   ├── FeatureEngineering/
 │   ├── Model_Pipeline/
-│   └── ClassImbalance/
+│   └── Preprocessing/
 │
 ├── Rerun_Results/
 │
@@ -275,6 +273,20 @@ SmartTicket-NLP/
 ├── requirements.txt
 └── README.md
 ```
+
+### Directory Description
+
+- **Data/**: Contains the original and processed datasets used throughout the project.
+- **Preprocessing/**: Contains scripts for language filtering, duplicate and missing value handling, text cleaning, dataset preparation, and validation.
+- **EDA/**: Contains the exploratory data analysis script and generated figures.
+- **Feature Engineering/**: Contains the scripts responsible for TF-IDF vectorization, n-gram feature selection, numerical feature extraction, feature integration, imbalance validation, and feature evaluation. The shared `feature_transformers.py` module provides reusable transformations.
+- **Features/**: Stores generated feature matrices, vectorizers, configurations, and validation results for the different feature engineering tasks.
+- **Models/**: Contains the trained models, shared cross-validation splits, model-specific results, and model comparison outputs.
+- **Evaluation/**: Contains final evaluation reports, classification results, and confusion matrices.
+- **Reports/**: Stores reports documenting the preprocessing, feature engineering, class imbalance, and model pipeline stages.
+- **Rerun_Results/**: Stores outputs generated during pipeline reruns, including processed datasets, feature artifacts, and reports.
+
+The three pipeline scripts in the project root allow the preprocessing, feature engineering, and model training workflows to be executed independently.
 
 ## 9. Technologies and Libraries
 
