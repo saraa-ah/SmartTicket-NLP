@@ -186,7 +186,7 @@ Automated protected-word check on every row: expected and found counts of all pr
 
 Labels are never changed, never majority-voted, and conflicting groups are never deleted. A label would be treated as objectively wrong only if it is not one of the 10 known queues or 3 known priorities; invalid label rows found: 0.
 
-**Final grouping** (selected strategy): 143 groups (1,188 rows) contain different labels: queue only 30, priority only 18, both 95. Groups containing exactly identical text with different labels: 0. All conflicting groups are kept inside one split (checked).
+**Final grouping** (selected strategy): 143 groups (1,188 rows) contain different labels: queue only 30, priority only 18, both 95. Groups containing exactly identical text with different labels: 0. All conflicting groups are kept inside one split (checked). Current preprocessing and EDA reports (`Reports/EDA/Final_EDA_Report_Hadeel.md`) agree on these counts, whereas an archived historical Stage 4 reference (`Archive/Dataset_Preparation_Hadeel.md`) reported 145 groups and 1,170 rows; that historical discrepancy remains unresolved.
 
 **Re-derivation of the earlier 19 groups** (binary hashed word 1-2-grams, cosine >= 0.70): 19 groups, 90 rows (queue only 3, priority only 3, both 13; identical text with different labels: 0).
 
@@ -212,7 +212,7 @@ Labels are never changed, never majority-voted, and conflicting groups are never
 | G9418 | 4 | True | False | False | 17201,17732,23384,23691 |
 | G10270 | 2 | True | False | False | 18797,27763 |
 
-**Reason for preserving the original queue and priority labels:** This dataset was obtained from an external source, and the team does not have the original annotation guidelines, decision rules, or independently verified ground-truth labels used by its creators. Therefore, the available ticket text and similarity scores are insufficient evidence to determine which queue or priority label is correct when similar tickets have different labels. A disagreement within a similarity group is a signal for documentation, not proof that any individual label is wrong. To avoid introducing unsupported corrections or selection bias, no conflicting labels were changed by manual judgement, majority voting, or automated reassignment; no records were removed solely because of label disagreement. These unresolved inconsistencies are documented as a dataset limitation and may affect model performance and interpretation.
+**Reason for preserving the original queue and priority labels:** This dataset was obtained from an external source (original dataset title, source URL, and license are not recorded in the repository and remain unverified), and the team does not have the original annotation guidelines, decision rules, or independently verified ground-truth labels used by its creators. Therefore, the available ticket text and similarity scores are insufficient evidence to determine which queue or priority label is correct when similar tickets have different labels. A disagreement within a similarity group is a signal for documentation, not proof that any individual label is wrong. To avoid introducing unsupported corrections or selection bias, no conflicting labels were changed by manual judgement, majority voting, or automated reassignment; no records were removed solely because of label disagreement. These unresolved inconsistencies are documented as a dataset limitation and may affect model performance and interpretation.
 
 ## 10. Near-Duplicate Grouping Methodology
 
@@ -352,7 +352,7 @@ Rare-class limitation: the smallest test cell has 8 rows, so per-cell and per-cl
 | W12_clean | 1 (0.03%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | C35_clean | 817 (21.09%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 
-- The independent similarity measures (not used for grouping) are evaluated by `Preprocessing/Validate_Preprocessing_Hadeel.py`; see `Reports/Validate_Preprocessing_Hadeel.md`.
+- The independent similarity measures (not used for grouping) are evaluated by `Preprocessing/Validate_Preprocessing_Hadeel.py`; see `Reports/Preprocessing/Validate_Preprocessing_Hadeel.md`.
 - **Residual train/test similarity and label disagreements:** High similarity between a training ticket and a testing ticket does not, by itself, establish that either ticket has an incorrect queue or priority label. Because the original dataset annotation criteria and verified ground truth are unavailable, the team did not relabel or delete these tickets based only on similarity. The group-aware split prevents overlap under the selected grouping rules, but independent similarity checks may still flag related tickets. Such cases are reported as a limitation and a potential residual leakage risk, not as confirmed label errors or a guarantee of leakage-free evaluation. The held-out test set is preserved for final evaluation rather than adjusted in response to individual test examples.
 - No semantic-similarity guarantee is claimed: paraphrases that share few words, and tickets generated from the same template, can still resemble each other.
 - Columns excluded from model inputs (kept only for audit/traceability):
@@ -591,6 +591,6 @@ Limitations:
 - Protected-term lists are a judgement and can be edited at the top of the script.
 - Label noise in near-duplicate groups is documented, not corrected.
 - Results depend on the installed package versions listed above.
-- The test file must be used once, for the final evaluation.
+- The held-out test set is excluded from classifier training, transformation fitting, hyperparameter tuning, and model selection, while participating in documented downstream preprocessing/validation steps (German text correction, approved manual exclusion of `source_row_id = 9697`, descriptive validation, and final held-out scoring; final modeling dataset: 19,370 rows = 15,497 train + 3,873 test).
 
 Final status: **PASSED WITH WARNINGS**

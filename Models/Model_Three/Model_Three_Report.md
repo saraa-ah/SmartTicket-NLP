@@ -3,10 +3,10 @@
 ## Methodology
 - Separate MultinomialNB classifiers for Queue and Priority.
 - Training rows: 15,497.
-- Existing shared group-aware 3-fold splits were reused unchanged.
-- TF-IDF was fitted on each training fold only.
-- Priority uses five numeric features scaled with MinMaxScaler(clip=True).
-- The test set was not loaded or used.
+- Separate target-specific 3-fold stratified group-aware CV splits (`Models/Shared/queue_cv_splits.npz` and `Models/Shared/priority_cv_splits.npz`) were reused unchanged across all four model families within each target.
+- TF-IDF and numerical scaling were fitted locally inside each training fold.
+- Priority uses five numeric features scaled with clipped `MinMaxScaler(feature_range=(0, 1), clip=True)` to preserve non-negative inputs (whereas Logistic Regression, Linear SVM, and Random Forest use `StandardScaler`).
+- The held-out test set was excluded from classifier training, transformation fitting, hyperparameter tuning, and model selection (while involved in documented preprocessing and descriptive validation).
 - Hyperparameters were selected using mean Macro F1.
 
 ## Best cross-validation results
@@ -47,7 +47,7 @@
 - Appending scaled numeric features changes their contribution to the likelihood; their relative weight has not been separately optimized.
 - Only three folds are available, so standard deviation is descriptive, not a confidence interval.
 - Hyperparameters are selected and summarized on the same folds; the selected CV score may be mildly optimistic.
-- The test set must remain untouched until model selection is finalized.
+- The held-out test set is excluded from training, transformation fitting, hyperparameter tuning, and CV model selection until final held-out evaluation.
 
 ## Generated outputs
 - results/cv_fold_results_all.csv

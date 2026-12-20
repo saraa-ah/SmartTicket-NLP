@@ -1,5 +1,7 @@
 # Final Preprocessing Validation — Hadeel
 
+> **Document Status (Historical Copy):** This file is an earlier preprocessing-directory copy. The canonical validation report is [`Reports/EDA/Final_Preprocessing_Validation_Hadeel.md`](../EDA/Final_Preprocessing_Validation_Hadeel.md).
+
 Input: train_Hadeel_english_corrected.csv.gz and test_Hadeel_model_ready.csv. EDA is read-only; no upstream files or labels were modified.
 
 ## Critical checks

@@ -94,7 +94,7 @@ Nine configurations were evaluated independently for each classification target.
 | H | Unigrams + Bigrams | 10000 | Yes |
 | I | None | None | Yes |
 
-The TF-IDF settings and numerical preprocessing were inherited from the reusable Task 4 pipeline.
+The TF-IDF settings and numerical preprocessing (`StandardScaler` fitted locally within each training fold for experiments including numerical features: B, D, F, H, and I) were inherited from the reusable Task 4 pipeline. During final modeling, Multinomial Naive Bayes separately uses clipped `MinMaxScaler(feature_range=(0, 1), clip=True)` rather than `StandardScaler` to preserve non-negative Priority inputs.
 
 Chi-square selection was applied to textual features only.
 
@@ -107,7 +107,7 @@ StratifiedGroupKFold was used with the following settings:
 - Random state: 42
 - Grouping column: group_id
 
-The same folds were reused across all experiments for each target.
+Separate target-specific three-fold splits were generated for `queue` and `priority` and reused across all nine experiments within each target (Queue and Priority do not share identical fold indices).
 
 | Fold | Training rows | Validation rows |
 |---|---:|---:|
@@ -153,7 +153,7 @@ Classifier parameters:
 
 The classifier settings remained unchanged across the experiments to ensure a consistent comparison.
 
-The classifier was used only to evaluate feature representations, not to determine the final classification model.
+The classifier was used only to evaluate feature representations (with fold-local `StandardScaler` on numerical features where applicable), not as a candidate in the final four-model comparison.
 
 ## 8. Queue Feature Evaluation
 
@@ -429,12 +429,12 @@ No final test predictions or final test performance metrics were produced.
 
 ## 19. Final Validation Results
 
-The final automated validation produced the following results:
+The final automated validation (`Features/Safa/final_validation_results.csv`) produced the following results (30 pipeline, matrix, and row-alignment checks plus 1 Task 4 vs. Task 5 mean/std comparison check):
 
 | Validation metric | Result |
 |---|---:|
-| Total checks | 30 |
-| Passed | 30 |
+| Total checks | 31 |
+| Passed | 31 |
 | Failed | 0 |
 
 The checks confirmed:
@@ -541,11 +541,11 @@ Future modeling should consider Macro F1, class-level performance, confusion mat
 
 Group-aware validation should remain in use during model selection.
 
-If additional cross-validation is performed, feature preprocessing should be fitted independently within each training fold rather than using the prefitted final feature matrices.
+If additional cross-validation is performed, feature preprocessing (TF-IDF and numerical scaling: `StandardScaler` for linear/tree models, or clipped `MinMaxScaler` for Multinomial Naive Bayes to preserve non-negative inputs) should be fitted independently within each training fold rather than using the prefitted final feature matrices.
 
 Hyperparameter optimization and model comparison should be performed separately during the modeling stage.
 
-The original testing dataset should remain reserved for final evaluation after model selection.
+The original testing dataset was excluded from classifier training, transformation fitting, hyperparameter tuning, and model selection, while participating in documented preprocessing, transform-only preparation, and descriptive validation prior to final held-out evaluation.
 
 To load the saved pipelines, the Feature Engineering directory must be available on the Python import path because the pipelines reuse the Task 4 DataFrameColumnSelector.
 
@@ -582,7 +582,7 @@ The best observed Priority representation was Experiment D, achieving a mean Mac
 
 Final feature matrices, reusable pipelines, row identifiers, evaluation results, and visualizations were generated successfully.
 
-All 30 final automated validation checks passed.
+All 31 final automated validation checks in `Features/Safa/final_validation_results.csv` passed (30 pipeline/matrix/alignment checks plus 1 Task 4 vs. Task 5 comparison check).
 
 The Task 2 versus Task 4 verification confirmed that all eight mean and standard deviation comparisons matched, along with all 24 fold-level Macro F1 scores.
 

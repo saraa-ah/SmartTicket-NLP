@@ -3,12 +3,12 @@
 ## Method
 - Algorithm: LinearSVC
 - Class weighting: balanced
-- Cross-validation: 3 shared group-aware folds per target.
+- Cross-validation: Separate target-specific 3-fold stratified group-aware CV splits for Queue (`Models/Shared/queue_cv_splits.npz`) and Priority (`Models/Shared/priority_cv_splits.npz`), reused across all four model families within each target.
 - TF-IDF: Unigrams and Bigrams.
 - Queue: TF-IDF features only.
 - Priority: TF-IDF + five numerical features.
-- TF-IDF and StandardScaler fitted inside each training fold.
-- Test data was not used during hyperparameter tuning.
+- TF-IDF and `StandardScaler` (for Priority; Multinomial Naive Bayes separately uses clipped `MinMaxScaler`) fitted locally inside each training fold.
+- The held-out test set was excluded from classifier training, transformation fitting, hyperparameter tuning, and CV model selection (while involved in documented preprocessing and descriptive validation).
 
 ## Hyperparameter Tuning
 - Tested C values: [0.01, 0.1, 1.0, 10.0]

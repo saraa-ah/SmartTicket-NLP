@@ -1,5 +1,7 @@
 # Final EDA Report — Hadeel
 
+> **Document Status (Historical Copy):** This file is an earlier preprocessing-directory copy of the EDA report. The canonical, authoritative EDA report is [`Reports/EDA/Final_EDA_Report_Hadeel.md`](../EDA/Final_EDA_Report_Hadeel.md).
+
 ## 1. Data Description
 - Train: 15497 tickets (`train_Hadeel_english_corrected.csv.gz`); Test: 3873 tickets (`test_Hadeel_model_ready.csv`); total: 19370.
 - Train and test were combined temporarily in memory for descriptive analysis only. The combined file was not saved and the original files were not modified.
@@ -45,7 +47,7 @@ dataset_split                                         0                 0.0
 - Text length, vocabulary and frequent-word analyses use the **train set only**, so they can safely guide feature engineering without test leakage. Label distributions and conflicts are descriptive and use train + test.
 
 ## 2. Department Distribution
-![Department distribution](../EDA%26Visualizations/Figures_Raneem/Department_Distribution_Raneem.png)
+![Department distribution](../../EDA/Figures_Raneem/Department_Distribution_Raneem.png)
 
 ```
                                  Count  Percentage
@@ -65,7 +67,7 @@ General Inquiry                    268        1.38
 There are 10 departments. The largest is **Technical Support** (5701 tickets, 29.43%) and the smallest is **General Inquiry** (268 tickets, 1.38%).
 
 ## 3. Priority Distribution
-![Priority distribution](../EDA%26Visualizations/Figures_Raneem/Priority_Distribution_Raneem.png)
+![Priority distribution](../../EDA/Figures_Raneem/Priority_Distribution_Raneem.png)
 
 ```
           Count  Percentage
@@ -78,7 +80,7 @@ low        3996       20.63
 There are 3 priority levels. The largest is **medium** (40.52%) and the smallest is **low** (20.63%).
 
 ## 4. Department vs Priority
-![Department vs priority](../EDA%26Visualizations/Figures_Raneem/Department_Priority_Raneem.png)
+![Department vs priority](../../EDA/Figures_Raneem/Department_Priority_Raneem.png)
 
 Counts:
 
@@ -121,7 +123,7 @@ Observations (computed from the table above):
 - Smallest department-priority cell: General Inquiry / high with 41 tickets (across train + test), so per-cell metrics for rare combinations will be unstable.
 
 ## 5. Text Length Analysis (train only)
-![Text length](../EDA%26Visualizations/Figures_Raneem/Text_Length_Raneem.png)
+![Text length](../../EDA/Figures_Raneem/Text_Length_Raneem.png)
 
 ```
        Before Preprocessing (whitespace tokens)  After Preprocessing (whitespace tokens)
@@ -141,13 +143,13 @@ Using approximate whitespace-token counts, 95% of training tickets have at most 
 - Observed training-set processed text spans 3 to 115 whitespace tokens. These descriptive extremes alone cannot establish whether any ticket needs truncation; that depends on a defined downstream model and tokenizer.
 
 ## 6. Vocabulary Analysis (train only)
-![Vocabulary](../EDA%26Visualizations/Figures_Raneem/Vocabulary_Analysis_Raneem.png)
+![Vocabulary](../../EDA/Figures_Raneem/Vocabulary_Analysis_Raneem.png)
 
 Unique words: 10768 before preprocessing, 3691 after (65.72% reduction).
 Both vocabulary sizes are **approximate whitespace-token types**, lower-cased consistently. Attached punctuation can still create different apparent types (e.g. `issue,` vs `issue`). The observed reduction reflects the upstream processed representation and does not isolate any single cleaning step. No vectorizer settings or modeling suitability are inferred here.
 
 ## 7. Most Frequent Words (train only)
-![Frequent words](../EDA%26Visualizations/Figures_Raneem/Frequent_Words_Raneem.png)
+![Frequent words](../../EDA/Figures_Raneem/Frequent_Words_Raneem.png)
 
 ```
              Frequency
@@ -211,7 +213,7 @@ Potential impact on models: with imbalanced targets, accuracy can look high whil
   - Department conflict only: 30
   - Priority conflict only: 18
   - Both department and priority: 95
-- These counts summarize Stage-4 `group_id` and `label_conflict_group` fields, not new similarity discovery. Historical Stage-4 reference (before final test filtering): 29 queue-only, 18 priority-only, 98 both, 145 groups and 1,170 tickets; differences are reported and require investigation; their cause has not been established.
+- These counts summarize Stage-4 `group_id` and `label_conflict_group` fields, not new similarity discovery. Current preprocessing (`Reports/Preprocessing/Dataset_Preparation_Hadeel.md`) and EDA reports agree on 143 groups and 1,188 tickets (30 queue-only, 18 priority-only, 95 both). Historical Stage-4 reference (`Archive/Dataset_Preparation_Hadeel.md`): 29 queue-only, 18 priority-only, 98 both, 145 groups and 1,170 tickets; this historical discrepancy remains unresolved and its cause has not been established.
 - Conflict-type subtotal matches flagged group total: True.
 - **Why the original labels were kept unchanged:** we do not have the original labelling criteria or any reliable reference that determines which label is correct for a conflicting group. Changing or removing labels would introduce our own assumptions. The conflicts are documented here and should be considered when interpreting model errors.
 
