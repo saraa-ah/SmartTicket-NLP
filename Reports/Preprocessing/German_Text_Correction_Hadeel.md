@@ -1,6 +1,6 @@
 # German-to-English Text Correction Report
 
-**Project:** SmartTicket-NLP | **Task owner:** Hadeel | **Generated:** 2026-11-21 12:45:54
+**Project:** SmartTicket-NLP | **Task owner:** Hadeel | **Generated:** 2026-12-20 13:08:23
 **Script:** `Preprocessing/German_Text_Correction_Hadeel.py`
 
 ## 1. Objective
@@ -16,13 +16,13 @@ membership and row order are not touched.
 
 | Dataset | File | Rows | Columns |
 |---|---|---:|---:|
-| Train | `Data/Processed/train_Hadeel.csv.gz` | 15,497 | 31 |
-| Test | `Data/Processed/test_Hadeel.csv` | 3,874 | 31 |
+| Train | `Rerun_Results/Data/Processed/train_Hadeel.csv.gz` | 15,497 | 31 |
+| Test | `Rerun_Results/Data/Processed/test_Hadeel.csv` | 3,874 | 31 |
 
 Important columns: `source_row_id`, `queue`, `priority` (targets), `group_id`, `label_conflict_group` (grouping),
 `language` (original metadata), `subject`, `body`, `cleaned_subject`, `cleaned_body`, `cleaned_text`, `tokens`,
-`lemmatized_text`, `processed_text` (text and derived text). Input SHA-256: train `11e1c66820a20dfb794a0dd7269c584f2167286ebc92a2b7bee589fab329daa4`,
-test `7668f97184b51edc2dcebf624820987ce8304fb43d2b639a50152b9ce8845650`.
+`lemmatized_text`, `processed_text` (text and derived text). Input SHA-256: train `dc9829efa9523e2b1cb93a0d7fd1bfa52c78eeb75402277bb9915666befa37ec`,
+test `1abd372b9c9dcb14e9d47659b9ecea2d7147854b82bc52f733169565a7894740`.
 
 ## 3. Language Inspection Findings
 
@@ -703,7 +703,7 @@ Not recomputed (not text-derived or produced by earlier stages): `answer`, tags,
 | train (changed rows): cleaned_body = clean_text(body) | PASS |  |
 | train (changed rows): cleaned_text = cleaned_subject + ' ' + cleaned_body | PASS |  |
 | train (changed rows): cleaned_subject: all values are strings | PASS |  |
-| train (changed rows): cleaned_subject: no backslash | PASS |  |
+| train (changed rows): cleaned_subject: no escaped \n \r \t residue | PASS |  |
 | train (changed rows): cleaned_subject: no newline/CR/tab (actual) | PASS |  |
 | train (changed rows): cleaned_subject: only plain spaces as whitespace | PASS |  |
 | train (changed rows): cleaned_subject: no double spaces | PASS |  |
@@ -713,7 +713,7 @@ Not recomputed (not text-derived or produced by earlier stages): `answer`, tags,
 | train (changed rows): cleaned_subject: no URLs | PASS |  |
 | train (changed rows): cleaned_subject: no email addresses | PASS |  |
 | train (changed rows): cleaned_body: all values are strings | PASS |  |
-| train (changed rows): cleaned_body: no backslash | PASS |  |
+| train (changed rows): cleaned_body: no escaped \n \r \t residue | PASS |  |
 | train (changed rows): cleaned_body: no newline/CR/tab (actual) | PASS |  |
 | train (changed rows): cleaned_body: only plain spaces as whitespace | PASS |  |
 | train (changed rows): cleaned_body: no double spaces | PASS |  |
@@ -723,7 +723,7 @@ Not recomputed (not text-derived or produced by earlier stages): `answer`, tags,
 | train (changed rows): cleaned_body: no URLs | PASS |  |
 | train (changed rows): cleaned_body: no email addresses | PASS |  |
 | train (changed rows): cleaned_text: all values are strings | PASS |  |
-| train (changed rows): cleaned_text: no backslash | PASS |  |
+| train (changed rows): cleaned_text: no escaped \n \r \t residue | PASS |  |
 | train (changed rows): cleaned_text: no newline/CR/tab (actual) | PASS |  |
 | train (changed rows): cleaned_text: only plain spaces as whitespace | PASS |  |
 | train (changed rows): cleaned_text: no double spaces | PASS |  |
@@ -736,13 +736,13 @@ Not recomputed (not text-derived or produced by earlier stages): `answer`, tags,
 | train (changed rows): tokens: valid non-empty JSON arrays of non-blank strings | PASS |  |
 | train (changed rows): lemmatized_text token count equals tokens count | PASS |  |
 | train (changed rows): lemmatized_text/processed_text use single spaces | PASS |  |
-| train (changed rows): protected words (negation, modality, urgency) kept with exact counts | PASS | 707 tokens checked |
+| train (changed rows): protected words (negation, modality, urgency) kept with exact counts | PASS | 807 tokens checked |
 | train (changed rows): anonymisation placeholders preserved | PASS | all counts equal |
 | test (changed rows): cleaned_subject = clean_text(subject) | PASS |  |
 | test (changed rows): cleaned_body = clean_text(body) | PASS |  |
 | test (changed rows): cleaned_text = cleaned_subject + ' ' + cleaned_body | PASS |  |
 | test (changed rows): cleaned_subject: all values are strings | PASS |  |
-| test (changed rows): cleaned_subject: no backslash | PASS |  |
+| test (changed rows): cleaned_subject: no escaped \n \r \t residue | PASS |  |
 | test (changed rows): cleaned_subject: no newline/CR/tab (actual) | PASS |  |
 | test (changed rows): cleaned_subject: only plain spaces as whitespace | PASS |  |
 | test (changed rows): cleaned_subject: no double spaces | PASS |  |
@@ -752,7 +752,7 @@ Not recomputed (not text-derived or produced by earlier stages): `answer`, tags,
 | test (changed rows): cleaned_subject: no URLs | PASS |  |
 | test (changed rows): cleaned_subject: no email addresses | PASS |  |
 | test (changed rows): cleaned_body: all values are strings | PASS |  |
-| test (changed rows): cleaned_body: no backslash | PASS |  |
+| test (changed rows): cleaned_body: no escaped \n \r \t residue | PASS |  |
 | test (changed rows): cleaned_body: no newline/CR/tab (actual) | PASS |  |
 | test (changed rows): cleaned_body: only plain spaces as whitespace | PASS |  |
 | test (changed rows): cleaned_body: no double spaces | PASS |  |
@@ -762,7 +762,7 @@ Not recomputed (not text-derived or produced by earlier stages): `answer`, tags,
 | test (changed rows): cleaned_body: no URLs | PASS |  |
 | test (changed rows): cleaned_body: no email addresses | PASS |  |
 | test (changed rows): cleaned_text: all values are strings | PASS |  |
-| test (changed rows): cleaned_text: no backslash | PASS |  |
+| test (changed rows): cleaned_text: no escaped \n \r \t residue | PASS |  |
 | test (changed rows): cleaned_text: no newline/CR/tab (actual) | PASS |  |
 | test (changed rows): cleaned_text: only plain spaces as whitespace | PASS |  |
 | test (changed rows): cleaned_text: no double spaces | PASS |  |
@@ -775,7 +775,7 @@ Not recomputed (not text-derived or produced by earlier stages): `answer`, tags,
 | test (changed rows): tokens: valid non-empty JSON arrays of non-blank strings | PASS |  |
 | test (changed rows): lemmatized_text token count equals tokens count | PASS |  |
 | test (changed rows): lemmatized_text/processed_text use single spaces | PASS |  |
-| test (changed rows): protected words (negation, modality, urgency) kept with exact counts | PASS | 182 tokens checked |
+| test (changed rows): protected words (negation, modality, urgency) kept with exact counts | PASS | 192 tokens checked |
 | test (changed rows): anonymisation placeholders preserved | PASS | all counts equal |
 | train: processed_text never empty or missing | PASS | 0 empty |
 | test: processed_text never empty or missing | PASS | 0 empty |
@@ -840,7 +840,7 @@ on purpose.
 | `German_Text_Correction_Hadeel.py` | this script | `Preprocessing/` |
 | `German_Text_Correction_Hadeel.md` | this report | `Reports/` |
 
-Output SHA-256: train `461fe2f401c1545d0d1dea72ad521b62811801445169513bfeaa741394e9d890`, test `f84337806cf5e39121fdf86b5a2c73cf3eda3eb59e914e6e50e0a208a63b3976`.
+Output SHA-256: train `971d7cf9cc05ea49598312dafe2e544bd987229890f01e1dbe7bd7bd6b66380a`, test `f3de95f0fa0ea5c6022cbc5ad5b3e43cf1c60b0eb755f2e21bc1b2735b9a7c76`.
 
 ## 10. Limitations
 
@@ -862,7 +862,7 @@ The corrected datasets are intended for a separate TF-IDF vectorization stage. T
 
 ## Environment
 
-* Python 3.14.4 on Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+* Python 3.13.18 on Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
 * Packages: {"numpy": "2.5.3", "scipy": "1.18.1", "pandas": "3.0.5", "scikit-learn": "1.9.1", "spacy": "3.8.18", "en_core_web_sm": "3.8.0"}
 * spaCy setup used for the derived columns:
   * spacy: 3.8.18

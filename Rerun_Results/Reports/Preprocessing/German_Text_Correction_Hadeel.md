@@ -1,6 +1,6 @@
 # German-to-English Text Correction Report
 
-**Project:** SmartTicket-NLP | **Task owner:** Hadeel | **Generated:** 2026-12-19 17:09:07
+**Project:** SmartTicket-NLP | **Task owner:** Hadeel | **Generated:** 2026-12-20 13:08:23
 **Script:** `Preprocessing/German_Text_Correction_Hadeel.py`
 
 ## 1. Objective
@@ -21,8 +21,8 @@ membership and row order are not touched.
 
 Important columns: `source_row_id`, `queue`, `priority` (targets), `group_id`, `label_conflict_group` (grouping),
 `language` (original metadata), `subject`, `body`, `cleaned_subject`, `cleaned_body`, `cleaned_text`, `tokens`,
-`lemmatized_text`, `processed_text` (text and derived text). Input SHA-256: train `7dda8c2d7f9b0e122db4917bfa5b733526aa69d75db8a83a24f0c2ab2b3fd0aa`,
-test `42dca20306d872369580cbebbb1f5adf513db288a623d5ea66bdb07bbfbf4b25`.
+`lemmatized_text`, `processed_text` (text and derived text). Input SHA-256: train `dc9829efa9523e2b1cb93a0d7fd1bfa52c78eeb75402277bb9915666befa37ec`,
+test `1abd372b9c9dcb14e9d47659b9ecea2d7147854b82bc52f733169565a7894740`.
 
 ## 3. Language Inspection Findings
 
@@ -840,7 +840,7 @@ on purpose.
 | `German_Text_Correction_Hadeel.py` | this script | `Preprocessing/` |
 | `German_Text_Correction_Hadeel.md` | this report | `Reports/` |
 
-Output SHA-256: train `793b4eee0c76eb630357f7f40a2fe4114d145ae15d488f0122927afd95e3b250`, test `5b1c7c8921b8d2705443023b9030a03ab594138d48a1b372b2908d50c705c51d`.
+Output SHA-256: train `971d7cf9cc05ea49598312dafe2e544bd987229890f01e1dbe7bd7bd6b66380a`, test `f3de95f0fa0ea5c6022cbc5ad5b3e43cf1c60b0eb755f2e21bc1b2735b9a7c76`.
 
 ## 10. Limitations
 

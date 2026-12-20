@@ -98,11 +98,15 @@ def validate_promoted_inputs():
 
 def main():
     LOGDIR.mkdir(parents=True,exist_ok=True)
+    if LOG.exists():
+        old_log_backup = BACKUP / LOG.relative_to(ROOT)
+        old_log_backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(LOG, old_log_backup)
     LOG.write_text(f'SmartTicket-NLP model pipeline started: {datetime.now().astimezone().isoformat()}\n',encoding='utf-8')
     log(f'Project root: {ROOT}')
     log(f'Python: {sys.executable} ({sys.version.split()[0]})')
     if os.name!='posix': raise RuntimeError('Run this pipeline in WSL/Linux, not PowerShell.')
-    if sys.prefix==sys.base_prefix: raise RuntimeError('Activate the Linux venv first: source .venv-linux/bin/activate')
+    if sys.prefix==sys.base_prefix: raise RuntimeError('Activate your Linux virtual environment first.')
     # Required scripts and rerun artifacts are checked before any mutation.
     for _,p in STEPS:
         if not p.is_file(): raise FileNotFoundError(f'Missing required script: {p}')

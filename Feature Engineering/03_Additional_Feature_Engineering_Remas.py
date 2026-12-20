@@ -74,7 +74,7 @@ def load_dataset(file_path, dataset_name):
         raise ValueError(
             f"{dataset_name} is missing required columns: "
             f"{missing_columns}")
-    
+
     print(f"{dataset_name} loaded successfully.")
     print(f"Rows: {len(df)}")
     print(f"Columns: {df.columns.tolist()}")
@@ -91,7 +91,7 @@ def determine_text_source(train_df, test_df):
 
     if train_has_processed and test_has_processed:
         print(
-            "Text source: processed_text " 
+            "Text source: processed_text "
             "(available in both datasets)."
         )
         return "processed_text"
@@ -183,7 +183,7 @@ def validate_features(
         raise ValueError(
             f"{dataset_name}: Invalid has_subject values."
         )
-    
+
     if not features_df.index.equals(original_df.index):
         raise ValueError(
             f"{dataset_name}: Original row order was not preserved."

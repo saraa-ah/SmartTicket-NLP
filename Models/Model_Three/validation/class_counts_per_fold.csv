@@ -1,0 +1,79 @@
+target,fold,part,class,count,share
+queue,1,train,Technical Support,3041,0.2943567902429581
+queue,1,train,Product Support,1911,0.18497725292808054
+queue,1,train,Customer Service,1515,0.14664601684251283
+queue,1,train,IT Support,1240,0.12002710289420192
+queue,1,train,Billing and Payments,1013,0.09805439938050528
+queue,1,train,Returns and Exchanges,529,0.05120511083147808
+queue,1,train,Service Outages and Maintenance,418,0.04046074920143258
+queue,1,train,Sales and Pre-Sales,307,0.029716387571387087
+queue,1,train,Human Resources,214,0.020714354854321944
+queue,1,train,General Inquiry,143,0.013841835253121673
+queue,1,validation,Technical Support,1520,0.2942315137437089
+queue,1,validation,Product Support,956,0.18505613627564846
+queue,1,validation,Customer Service,758,0.1467286101432443
+queue,1,validation,IT Support,619,0.11982191250483934
+queue,1,validation,Billing and Payments,507,0.09814169570267131
+queue,1,validation,Returns and Exchanges,265,0.05129694154084398
+queue,1,validation,Service Outages and Maintenance,209,0.04045683313975997
+queue,1,validation,Sales and Pre-Sales,154,0.02981029810298103
+queue,1,validation,Human Resources,107,0.020712349980642662
+queue,1,validation,General Inquiry,71,0.013743708865660086
+queue,2,train,Technical Support,3040,0.294259994192237
+queue,2,train,Product Support,1912,0.18507404897880167
+queue,2,train,Customer Service,1515,0.14664601684251283
+queue,2,train,IT Support,1239,0.11993030684348079
+queue,2,train,Billing and Payments,1013,0.09805439938050528
+queue,2,train,Returns and Exchanges,530,0.051301906882199204
+queue,2,train,Service Outages and Maintenance,418,0.04046074920143258
+queue,2,train,Sales and Pre-Sales,307,0.029716387571387087
+queue,2,train,Human Resources,214,0.020714354854321944
+queue,2,train,General Inquiry,143,0.013841835253121673
+queue,2,validation,Technical Support,1521,0.29442508710801396
+queue,2,validation,Product Support,955,0.1848625629113434
+queue,2,validation,Customer Service,758,0.1467286101432443
+queue,2,validation,IT Support,620,0.1200154858691444
+queue,2,validation,Billing and Payments,507,0.09814169570267131
+queue,2,validation,Returns and Exchanges,264,0.05110336817653891
+queue,2,validation,Service Outages and Maintenance,209,0.04045683313975997
+queue,2,validation,Sales and Pre-Sales,154,0.02981029810298103
+queue,2,validation,Human Resources,107,0.020712349980642662
+queue,2,validation,General Inquiry,71,0.013743708865660086
+queue,3,train,Technical Support,3041,0.2943283004258614
+queue,3,train,Product Support,1911,0.18495934959349594
+queue,3,train,Customer Service,1516,0.1467286101432443
+queue,3,train,IT Support,1239,0.11991869918699187
+queue,3,train,Billing and Payments,1014,0.09814169570267131
+queue,3,train,Returns and Exchanges,529,0.05120015485869144
+queue,3,train,Service Outages and Maintenance,418,0.04045683313975997
+queue,3,train,Sales and Pre-Sales,308,0.02981029810298103
+queue,3,train,Human Resources,214,0.020712349980642662
+queue,3,train,General Inquiry,142,0.013743708865660086
+queue,3,validation,Technical Support,1520,0.2942884801548887
+queue,3,validation,Product Support,956,0.18509196515004842
+queue,3,validation,Customer Service,757,0.14656340755082284
+queue,3,validation,IT Support,620,0.12003872216844143
+queue,3,validation,Billing and Payments,506,0.09796708615682478
+queue,3,validation,Returns and Exchanges,265,0.051306873184898356
+queue,3,validation,Service Outages and Maintenance,209,0.04046466602129719
+queue,3,validation,Sales and Pre-Sales,153,0.02962245885769603
+queue,3,validation,Human Resources,107,0.020716360116166507
+queue,3,validation,General Inquiry,72,0.013939980638915779
+priority,1,train,medium,4184,0.40499467621721036
+priority,1,train,high,4014,0.3885393475946181
+priority,1,train,low,2133,0.20646597618817153
+priority,1,validation,medium,2093,0.4051490514905149
+priority,1,validation,high,2007,0.3885017421602787
+priority,1,validation,low,1066,0.20634920634920634
+priority,2,train,medium,4185,0.40509147226793146
+priority,2,train,high,4014,0.3885393475946181
+priority,2,train,low,2132,0.2063691801374504
+priority,2,validation,medium,2092,0.40495547812620986
+priority,2,validation,high,2007,0.3885017421602787
+priority,2,validation,low,1067,0.20654277971351143
+priority,3,train,medium,4185,0.40505226480836237
+priority,3,train,high,4014,0.3885017421602787
+priority,3,train,low,2133,0.20644599303135888
+priority,3,validation,medium,2092,0.40503388189738626
+priority,3,validation,high,2007,0.38857696030977734
+priority,3,validation,low,1066,0.2063891577928364

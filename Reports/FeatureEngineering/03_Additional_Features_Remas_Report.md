@@ -118,7 +118,6 @@ The original datasets are not modified.
 | has_subject contains only 0 and 1 | Checked | PASS |
 | Original row order preserved | Checked | PASS |
 | Original ticket IDs preserved | source_row_id | PASS |
-| Original group_id preserved | Checked | PASS |
 
 ## 10. Preserved Identification Columns
 

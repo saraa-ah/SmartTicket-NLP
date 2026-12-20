@@ -72,14 +72,7 @@ def validate_environment() -> None:
 
     if sys.prefix == sys.base_prefix:
         raise RuntimeError(
-            "No active virtual environment detected. Activate .venv-linux first:\n"
-            "source .venv-linux/bin/activate"
-        )
-
-    if not (ROOT / ".venv-linux").exists():
-        write_log(
-            "WARNING: .venv-linux folder was not found at the project root. "
-            "Confirm that the active environment is the intended Linux venv."
+            "No active virtual environment detected. Activate your Linux virtual environment first."
         )
 
     write_log(f"Python executable: {sys.executable}")
@@ -134,6 +127,10 @@ def run_step(name: str, script: Path) -> None:
 
 def main() -> int:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
+    if LOG_PATH.exists():
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        backup = LOG_PATH.with_name(f"{LOG_PATH.stem}_{stamp}{LOG_PATH.suffix}.bak")
+        shutil.copy2(LOG_PATH, backup)
     with LOG_PATH.open("w", encoding="utf-8") as f:
         f.write(
             "SmartTicket-NLP Feature Engineering Pipeline\n"

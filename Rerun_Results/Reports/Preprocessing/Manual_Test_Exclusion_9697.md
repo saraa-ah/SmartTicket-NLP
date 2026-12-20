@@ -1,13 +1,42 @@
-# Manual Test Exclusion Record
+# Manual Test Exclusion — source_row_id 9697
 
-- Decision: approved manual exclusion of one ticket from the held-out Test set.
-- Ticket identifier: `9697` (`source_row_id`).
-- Scope: Test only; Train and Stage 3 source data are unchanged.
-- Timing: after Stage 4 grouped split and German text correction, before preprocessing validation and Feature Engineering.
-- Rationale: documented manual risk-control decision after review of the known similar ticket pair; the pair did not meet the frozen Stage 4 direct-link thresholds, so this exclusion is an explicit manual exception, not an outcome of automatic grouping or a change to its thresholds.
-- Rows before: 3,874.
-- Rows removed: 1.
-- Rows after: 3,873.
-- Input SHA-256: `5b1c7c8921b8d2705443023b9030a03ab594138d48a1b372b2908d50c705c51d`.
-- Output SHA-256: `d34a475fc81a04a05412caf3e42b15df8828ba3ca7709ff5595dcbc53686b094`.
-- Validation: PASS; exactly one matching row removed, no other row intentionally modified.
+## Purpose
+
+This step applies the approved manual exclusion of one reviewed ticket
+from the held-out Test dataset.
+
+This is an explicit manual exception. It is not an automatic duplicate
+removal rule, does not change the frozen grouping thresholds, and does
+not modify the Training dataset.
+
+## Execution details
+
+- Input file: `Rerun_Results/Data/Processed/test_Hadeel_english_corrected.csv`
+- Output file: `Rerun_Results/Data/Processed/test_Hadeel_model_ready.csv`
+- Identifier column: `source_row_id`
+- Excluded identifier: `9697`
+- Records found before exclusion: 3874
+- Matching records found: 1
+- Records excluded: 1
+- Records remaining: 3873
+
+## Validation
+
+- Exactly one matching record was found.
+- Exactly one record was removed from Test.
+- The excluded identifier is absent from the saved output.
+- The output contains unique `source_row_id` values.
+- The saved output was reloaded and validated successfully.
+- The Training dataset was not modified by this script.
+
+## Rationale
+
+The exclusion is an approved manual risk-control decision following
+review of a known similar-ticket pair. The pair did not meet the frozen
+Stage 4 direct-link thresholds. Therefore, this action is documented
+as a manual exception rather than an automatic grouping or threshold change.
+
+## File integrity
+
+- Input SHA-256: `f3de95f0fa0ea5c6022cbc5ad5b3e43cf1c60b0eb755f2e21bc1b2735b9a7c76`
+- Output SHA-256: `7e287f7dfa7c2b2a11f9174d323eae6cbdbe47fa9342355502a7657e3d9e921d`

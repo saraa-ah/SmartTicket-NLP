@@ -1,224 +1,58 @@
-# Smart Ticket Routing and Priority Classification Using NLP
+# SmartTicket-NLP
+## Smart Ticket Routing and Classification System
+
+An NLP-based system for automatically classifying customer support tickets by **department (queue)** and **priority**. The project aims to support efficient ticket routing by analyzing ticket text and predicting the appropriate destination and urgency level.
+
+---
 
 ## 1. Project Overview
 
-SmartTicket-NLP is a Natural Language Processing (NLP) project that aims to automatically classify customer support tickets into two prediction targets:
+Customer support systems receive large volumes of tickets that must be directed to the appropriate departments and assigned suitable priority levels. Manually handling this process can be time-consuming and inconsistent.
 
-- **Queue:** Identifies the department responsible for handling the ticket.
-- **Priority:** Identifies the urgency level of the ticket (Low, Medium, or High).
+SmartTicket-NLP applies Natural Language Processing and machine learning techniques to ticket data to build classification models for:
 
-The main objective is to support automated ticket routing, reduce manual classification effort, and help support teams handle incoming requests more efficiently.
+- **Queue Classification:** Predicting the department responsible for handling a ticket.
+- **Priority Classification:** Predicting the priority level of a ticket.
 
-The project uses a multilingual customer support ticket dataset and focuses on English-language records prepared through a structured preprocessing pipeline.
+The project follows a structured pipeline covering data preprocessing, exploratory data analysis, feature engineering, model training, and evaluation.
 
-## 2. Dataset Description
+## 2. Dataset
 
-The original dataset contains **28,587 records** and 23 initial features.
+The project uses a multilingual support-ticket dataset.
 
-After language filtering and preprocessing, the data was prepared for feature engineering and model development.
-
-The final modeling dataset contains **19,370 records**, divided into:
-
-| Dataset | Number of Records |
+| Description | Value |
 |---|---:|
-| Training Set | 15,497 |
-| Test Set | 3,873 |
-| **Total** | **19,370** |
+| Original dataset records | 28,587 |
+| Initial features | 23 |
+| English candidate records | 19,371 |
+| Final records used for modeling | 19,370 |
+| Training records | 15,497 |
+| Test records | 3,873 |
 
-The train/test split follows a group-aware strategy to prevent records belonging to the same source group from appearing in both sets.
+### Dataset Preparation
 
-### Prediction Targets
+The preprocessing workflow includes:
 
-- `queue`: Support department classification.
-- `priority`: Ticket priority classification.
+1. Language detection and English-language filtering using Lingua.
+2. Duplicate and missing-value handling.
+3. Text cleaning.
+4. Dataset preparation and group-aware train/test splitting.
+5. German text correction.
+6. An approved manual exclusion from the test set.
+7. Final preprocessing validation.
 
-The primary text input is the cleaned ticket text represented using TF-IDF features.
+One test record (`source_row_id = 9697`) was manually excluded following review and approval. This was a documented manual decision, not an automatic duplicate-removal rule.
 
-## 3. Project Workflow
+The final train/test split preserves group separation to reduce the risk of related tickets appearing in both sets.
 
-The project follows these main stages:
-
-### Stage 1: Language Filtering and Data Inspection
-
-- Detecting the language of ticket records using Lingua.
-- Identifying English-language candidates.
-- Reviewing uncertain language detections.
-- Preparing the English records for subsequent processing.
-
-### Stage 2: Duplicate and Missing Value Handling
-
-- Identifying duplicate records.
-- Inspecting missing values.
-- Applying the required data cleaning procedures.
-- Preparing the dataset for text processing.
-
-### Stage 3: Text Cleaning
-
-- Cleaning ticket text.
-- Handling text formatting and unwanted content.
-- Preserving the required dataset structure.
-- Preparing the text for subsequent NLP operations.
-
-### Stage 4: Tokenization and Lemmatization
-
-- Tokenizing the cleaned text.
-- Applying lemmatization.
-- Handling stopwords as part of text preparation.
-- Preparing the processed text for feature extraction.
-
-### Stage 5: Exploratory Data Analysis (EDA)
-
-EDA is performed separately from the main machine learning pipelines.
-
-The analysis includes:
-
-- Department distribution.
-- Priority distribution.
-- Department versus priority distribution.
-- Most frequent words.
-- Vocabulary analysis.
-- Text length analysis.
-
-The generated figures are stored in:
-
-`EDA/Figures_Raneem/`
-
-### Stage 6: Feature Engineering
-
-Feature engineering is organized into five tasks:
-
-**Task 1: TF-IDF Vectorization**
-- Applying TF-IDF vectorization.
-- Generating unigram and unigram-bigram representations.
-- Fitting vectorizers on training data and transforming test data using the fitted vectorizers.
-
-**Task 2: N-gram Feature Selection**
-- Comparing unigram and bigram configurations.
-- Evaluating Chi-square feature selection with different feature limits.
-- Using group-aware cross-validation for configuration comparison.
-
-**Task 3: Additional Numerical Features**
-
-Five numerical features are extracted:
-
-- `word_count`
-- `char_count`
-- `subject_length`
-- `body_length`
-- `has_subject`
-
-**Task 4: Feature Integration**
-- Combining text and numerical features.
-- Applying scaling to numerical features.
-- Preserving sparse matrix representations where appropriate.
-- Ensuring that transformations are fitted on training data only.
-
-**Task 5: Feature Evaluation**
-- Comparing different feature configurations.
-- Evaluating the impact of numerical features.
-- Evaluating feature selection strategies.
-- Selecting the best feature configuration for each prediction target.
-
-The selected configurations are:
-
-- **Queue:** Unigrams and bigrams without additional numerical features.
-- **Priority:** Unigrams and bigrams combined with numerical features.
-
-### Stage 7: Model Training and Comparison
-
-Four machine learning algorithms are evaluated:
-
-1. Logistic Regression
-2. Linear Support Vector Machine (Linear SVM)
-3. Multinomial Naive Bayes
-4. Random Forest
-
-The models are compared using shared group-aware cross-validation splits to support a fair comparison.
-
-### Stage 8: Model Evaluation
-
-The selected models are evaluated using the held-out test dataset.
-
-Evaluation includes:
-
-- Accuracy
-- Macro F1-score
-- Precision
-- Recall
-- Classification reports
-- Confusion matrices
-
-Cross-validation results are used for model selection, while the held-out test set is reserved for final performance evaluation.
-
-## 4. Feature Engineering Results
-
-Feature configurations were compared using three-fold Stratified Group K-Fold cross-validation.
-
-The final feature evaluation identified different best configurations for the two prediction targets:
-
-| Prediction Target | Selected Feature Configuration |
-|---|---|
-| Queue | Unigrams + Bigrams |
-| Priority | Unigrams + Bigrams + Numerical Features |
-
-The experiments indicated that adding numerical features improved Priority Macro F1 slightly, while the text-only configuration performed better for Queue.
-
-Chi-square feature selection did not outperform the full unigram-bigram configuration in the evaluated experiments.
-
-## 5. Model Comparison Results
-
-The following table summarizes the mean Macro F1-scores obtained during cross-validation.
-
-| Model | Queue Macro F1 | Priority Macro F1 |
-|---|---:|---:|
-| Logistic Regression | 0.333796 | **0.424202** |
-| Linear SVM | **0.335497** | 0.420362 |
-| Multinomial Naive Bayes | 0.307357 | 0.421549 |
-| Random Forest | 0.322917 | 0.417083 |
-
-### Selected Models
-
-Based on cross-validation Macro F1:
-
-- **Queue Classification:** Linear SVM.
-- **Priority Classification:** Logistic Regression.
-
-The final model selection is based on cross-validation results rather than held-out test performance, avoiding model selection based on the test set.
-
-## 6. Final Test Evaluation
-
-The selected models were evaluated on the held-out test dataset containing 3,873 records.
-
-| Model | Target | Accuracy | Macro F1 |
-|---|---|---:|---:|
-| Linear SVM | Queue | 0.393752 | **0.353764** |
-| Logistic Regression | Priority | 0.451846 | **0.433717** |
-
-These results represent the final test performance of the models selected through cross-validation.
-
-Random Forest achieved higher accuracy on the test set for both targets, but it was not selected because model selection was based on cross-validation Macro F1.
-
-## 7. Evaluation Metrics
-
-The project uses the following metrics to evaluate classification performance:
-
-- **Accuracy:** Measures the proportion of correctly classified records.
-- **Precision:** Measures how many records predicted as a particular class actually belong to that class.
-- **Recall:** Measures how many actual records of a class were correctly identified.
-- **Macro F1-score:** Calculates the F1-score independently for each class and gives all classes equal weight.
-- **Confusion Matrix:** Shows the distribution of correct and incorrect predictions across classes.
-
-Macro F1 is particularly useful for evaluating classification performance when class distributions are imbalanced because it gives equal importance to each class.
-
-## 8. Repository Structure
-
-The repository is organized into the following directories and files:
+## 3. Project Structure
 
 ```text
 SmartTicket-NLP/
 │
 ├── Data/
-│   └── Processed/
+│   ├── Processed/
+│   └── ...
 │
 ├── Preprocessing/
 │   ├── language_filtering_sara.py
@@ -230,8 +64,7 @@ SmartTicket-NLP/
 │   └── Validate_Preprocessing_Hadeel.py
 │
 ├── EDA/
-│   ├── EDA_Raneem.py
-│   └── Figures_Raneem/
+│   └── EDA_Raneem.py
 │
 ├── Feature Engineering/
 │   ├── 01_TFIDF_Vectorization_Hadeel.py
@@ -250,209 +83,341 @@ SmartTicket-NLP/
 │   └── Task2_FeatureSelection/
 │
 ├── Models/
-│   ├── Shared/
+│   ├── Model_Comparison/
 │   ├── Model_One/
 │   ├── Model_Two/
 │   ├── Model_Three/
 │   ├── Random_Forest/
-│   └── Model_Comparison/
+│   └── Shared/
 │
 ├── Evaluation/
 │
 ├── Reports/
-│   ├── ClassImbalance/
+│   ├── Preprocessing/
+│   ├── EDA/
 │   ├── FeatureEngineering/
-│   ├── Model_Pipeline/
-│   └── Preprocessing/
+│   └── ClassImbalance/
 │
 ├── Rerun_Results/
+│   ├── Data/
+│   ├── EDA/
+│   ├── Features/
+│   └── Reports/
+│
+├── Archive/
 │
 ├── run_preprocessing_pipeline.py
 ├── run_feature_engineering_pipeline.py
 ├── run_models_pipeline.py
+├── run_unified_pipeline.py
 ├── requirements.txt
 └── README.md
 ```
 
-### Directory Description
+**Note:** `Rerun_Results/` contains working data, feature artifacts, and reports used by the project pipelines. It is part of the workflow and should not be deleted blindly. `Archive/` stores backups of previous runs.
 
-- **Data/**: Contains the original and processed datasets used throughout the project.
-- **Preprocessing/**: Contains scripts for language filtering, duplicate and missing value handling, text cleaning, dataset preparation, and validation.
-- **EDA/**: Contains the exploratory data analysis script and generated figures.
-- **Feature Engineering/**: Contains the scripts responsible for TF-IDF vectorization, n-gram feature selection, numerical feature extraction, feature integration, imbalance validation, and feature evaluation. The shared `feature_transformers.py` module provides reusable transformations.
-- **Features/**: Stores generated feature matrices, vectorizers, configurations, and validation results for the different feature engineering tasks.
-- **Models/**: Contains the trained models, shared cross-validation splits, model-specific results, and model comparison outputs.
-- **Evaluation/**: Contains final evaluation reports, classification results, and confusion matrices.
-- **Reports/**: Stores reports documenting the preprocessing, feature engineering, class imbalance, and model pipeline stages.
-- **Rerun_Results/**: Stores outputs generated during pipeline reruns, including processed datasets, feature artifacts, and reports.
+## 4. Technologies and Libraries
 
-The three pipeline scripts in the project root allow the preprocessing, feature engineering, and model training workflows to be executed independently.
+The project uses:
 
-## 9. Technologies and Libraries
-
-The project uses the following technologies and libraries:
-
-### Programming Language
-- Python 3.13.x
-
-### Data Processing
-- NumPy
-- Pandas
-- SciPy
-
-### Natural Language Processing
+- Python
+- pandas and NumPy
+- scikit-learn
+- Lingua
 - spaCy
 - NLTK
-- Lingua Language Detector
+- SciPy
+- Matplotlib and Seaborn
 
-### Machine Learning
-- Scikit-learn
+### Main Techniques
 
-### Feature Engineering
-- TF-IDF Vectorization
-- N-gram Feature Extraction
-- Chi-square Feature Selection
-- Numerical Feature Extraction
-- Feature Integration
+- Language detection
+- Text cleaning and preprocessing
+- TF-IDF vectorization
+- Unigram and bigram features
+- Numerical feature engineering
+- Feature selection
+- Group-aware splitting
+- Cross-validation
+- Supervised machine learning classification
 
-### Visualization
-- Matplotlib
-- Seaborn
+## 5. Preprocessing
 
-### Utilities
-- Joblib
-- Threadpoolctl
-- Tabulate
+The preprocessing stage prepares the original dataset for NLP tasks.
 
-## 10. Installation and Setup
+### Main Steps
 
-### 10.1. Clone the Repository
+**Language Filtering**
 
-```bash
-git clone <repository-url>
-cd SmartTicket-NLP
-```
+Lingua is used to identify English-language tickets and filter the dataset for the English-only pipeline. Uncertain detections are excluded from the automatic English-only workflow.
 
-### 10.2. Create a Virtual Environment
+**Duplicates and Missing Values**
+
+Duplicate records and missing values are inspected and handled while preserving the required dataset structure.
+
+**Text Cleaning**
+
+Ticket text is cleaned while preserving the information required for subsequent NLP processing.
+
+**Dataset Preparation**
+
+The processed dataset is prepared for modeling and split into training and testing sets using group-aware splitting.
+
+**German Text Correction**
+
+The correction stage addresses identified German-text issues in the dataset.
+
+**Manual Test Exclusion**
+
+The approved exclusion of `source_row_id = 9697` is documented separately to preserve traceability.
+
+**Final Validation**
+
+The final preprocessing outputs are checked before proceeding to EDA, feature engineering, and model development.
+
+## 6. Exploratory Data Analysis (EDA)
+
+EDA is used to understand the characteristics and distribution of the processed ticket dataset.
+
+The analysis includes:
+
+- Department distribution.
+- Priority distribution.
+- Department and priority relationships.
+- Text-length analysis.
+- Frequent-word analysis.
+- Vocabulary analysis.
+- Class distribution and imbalance inspection.
+
+The generated figures and findings are documented in the EDA reports.
+
+## 7. Feature Engineering
+
+The feature engineering stage converts ticket text and selected ticket attributes into numerical representations suitable for machine learning.
+
+### TF-IDF Vectorization
+
+TF-IDF is used to represent ticket text numerically.
+
+The project evaluates:
+
+- Unigrams.
+- Unigrams and bigrams.
+
+The vocabulary is learned from training data only to avoid test-data leakage.
+
+### N-gram Feature Selection
+
+Different feature-selection configurations are evaluated using cross-validation.
+
+The best-performing configuration for both classification targets was:
+
+`bigram_no_fs`
+
+### Additional Numerical Features
+
+The following numerical and binary features are generated:
+
+- `word_count`
+- `char_count`
+- `subject_length`
+- `body_length`
+- `has_subject`
+
+### Feature Integration
+
+Text-based and numerical features are integrated into the final feature representations. Scaling is fitted using training data only.
+
+### Feature Evaluation
+
+Feature configurations are compared using cross-validation and Macro F1 to determine the most suitable feature setup for each target.
+
+### Selected Feature Configurations
+
+| Target | Selected Configuration |
+|---|---|
+| Queue | Unigrams + Bigrams without numerical features |
+| Priority | Unigrams + Bigrams with numerical features |
+
+## 8. Model Training and Selection
+
+The project evaluates multiple supervised machine learning algorithms for both classification targets.
+
+### Models
+
+- Logistic Regression
+- Linear Support Vector Machine (Linear SVM)
+- Multinomial Naive Bayes
+- Random Forest
+
+Model selection is based on cross-validation Macro F1, rather than selecting a model using the held-out test results.
+
+### Cross-validation Results
+
+| Target | Selected Model | CV Macro F1 | Standard Deviation |
+|---|---|---:|---:|
+| Queue | Linear SVM | 0.335497 | 0.011190 |
+| Priority | Logistic Regression | 0.424202 | 0.002203 |
+
+## 9. Model Evaluation
+
+The final models are evaluated on the held-out test set.
+
+The evaluation includes:
+
+- Accuracy
+- Macro Precision
+- Macro Recall
+- Macro F1-score
+- Weighted F1-score
+- Confusion matrices
+- Classification reports
+
+### Test Results
+
+| Target | Model | Accuracy | Macro Precision | Macro Recall | Macro F1 | Weighted F1 |
+|---|---|---:|---:|---:|---:|---:|
+| Queue | Logistic Regression | 0.396075 | 0.394617 | 0.335337 | 0.349929 | 0.394410 |
+| Queue | Linear SVM | 0.393752 | 0.371787 | 0.345277 | 0.353764 | 0.392957 |
+| Queue | Multinomial NB | 0.383424 | 0.343689 | 0.328771 | 0.328233 | 0.383688 |
+| Queue | Random Forest | 0.418280 | 0.526364 | 0.332075 | 0.351212 | 0.404033 |
+| Priority | Logistic Regression | 0.451846 | 0.433631 | 0.435488 | 0.433717 | 0.454918 |
+| Priority | Random Forest | 0.475084 | 0.450007 | 0.431416 | 0.431500 | 0.463668 |
+| Priority | Linear SVM | 0.455719 | 0.427536 | 0.426024 | 0.426388 | 0.453237 |
+| Priority | Multinomial NB | 0.444875 | 0.420658 | 0.421055 | 0.420576 | 0.443464 |
+
+The selected models based on cross-validation are:
+
+- **Queue:** Linear SVM.
+- **Priority:** Logistic Regression.
+
+The test results are reported separately and are not used to select the models.
+
+## 10. Class Imbalance
+
+The dataset contains imbalanced target classes, particularly for queue classification.
+
+| Target | Number of Classes | Imbalance Ratio |
+|---|---:|---:|
+| Queue | 10 | 21.27:1 |
+| Priority | 3 | 1.96:1 |
+
+Macro F1 is therefore an important evaluation metric because it gives equal importance to each class, rather than allowing majority classes to dominate the overall score.
+
+## 11. Reproducibility and Runtime Environment
+
+The project uses a pinned Python environment to support reproducibility.
+
+The validated runtime environment includes:
+
+- Python 3.13.18
+- scikit-learn 1.9.1
+- NumPy 2.5.3
+- pandas 3.0.5
+- SciPy 1.18.1
+
+The complete dependency list is available in `requirements.txt`.
+
+### Environment Setup
+
+Create and activate a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-### 10.3. Activate the Environment
+On Windows:
 
-On Linux / WSL:
+```powershell
+.venv\Scripts\activate
+```
+
+On Linux or WSL:
 
 ```bash
 source .venv/bin/activate
 ```
 
-On Windows:
+Install dependencies:
 
 ```bash
-.venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-### 10.4. Install Dependencies
+### Running the Project
 
-Install the pinned dependencies:
+The project provides separate pipeline scripts:
 
-```bash
-python -m pip install -r requirements.txt
-```
-
-The project uses a unified reproducible runtime tested with:
-
-- CPython 3.13.x
-- scikit-learn 1.9.1
-
-The English spaCy model (`en_core_web_sm`) is included as a direct wheel dependency in `requirements.txt` and is installed with the other dependencies.
-
-## 11. Running the Project
-
-Run the main pipelines from the project root directory.
-
-### Preprocessing Pipeline
+**Preprocessing:**
 
 ```bash
 python run_preprocessing_pipeline.py
 ```
 
-### Feature Engineering Pipeline
+**Feature Engineering:**
 
 ```bash
 python run_feature_engineering_pipeline.py
 ```
 
-### Model Training and Comparison Pipeline
+**Model Training and Evaluation:**
 
 ```bash
 python run_models_pipeline.py
 ```
 
-### Exploratory Data Analysis
-
-EDA is independent of the main machine learning pipelines and can be executed separately:
+**Complete Unified Pipeline:**
 
 ```bash
-python EDA/EDA_Raneem.py
+python run_unified_pipeline.py
 ```
 
-## 12. Project Outputs
+The unified pipeline executes the main stages in sequence.
 
-The repository contains the following outputs:
+**Important:** The unified runner checks whether previous preprocessing outputs already exist in `Rerun_Results/`. If they exist, it stops to prevent accidental reuse or overwriting of previous outputs. Before starting a fresh full run, use a separate backup and ensure the expected working outputs are not already present. Do not delete project data or backups without checking their contents.
 
-- Processed training and test datasets.
-- TF-IDF vectorizers.
-- Sparse text feature matrices.
-- Extracted numerical features.
-- Integrated feature matrices.
-- Saved trained machine learning models.
-- Cross-validation results.
-- Model comparison reports.
-- Feature evaluation reports.
-- Classification reports.
-- Confusion matrices.
-- EDA figures.
-- Preprocessing and validation reports.
+The project has already completed a successful full pipeline run. Existing generated results and reports are included in the project structure.
 
-The `Reports/` directory contains documentation and reports for the different project stages.
+## 12. Validation and Data Integrity
 
-The `Evaluation/` directory contains the final evaluation outputs, including classification reports and confusion matrices.
+Several validation steps are used throughout the workflow to support reliable processing and evaluation.
 
-## 13. Reproducibility
+These include:
 
-To maintain consistency across experiments:
+- Checking required columns and data integrity.
+- Validating preprocessing outputs.
+- Checking train/test group separation.
+- Checking for overlap between training and testing records.
+- Validating feature alignment.
+- Verifying feature order.
+- Checking model and evaluation artifacts.
+- Verifying evaluation manifest hashes against the corresponding files.
 
-- The project uses pinned library versions in `requirements.txt`.
-- TF-IDF vectorizers are fitted using training data only.
-- Numerical scaling is fitted using training data only.
-- Test data is transformed using the fitted training transformations.
-- Group-aware splitting is used to prevent group overlap between training and test sets.
-- Shared cross-validation splits are used for model comparison.
-- The held-out test set is reserved for final evaluation.
+The final evaluation manifest reports eight artifacts with `MATCHED_VERSION` status and no validation failures.
 
-The tested environment uses CPython 3.13.x and scikit-learn 1.9.1.
+## 13. Notes and Limitations
+
+Queue classification is more challenging than priority classification because the queue target contains more classes and a substantially higher imbalance ratio.
+
+The EDA report also documents a discrepancy between current and historical label-conflict group counts. The discrepancy is retained as an item requiring further investigation; it is not treated as resolved.
+
+Model performance should be interpreted in light of class imbalance and the distinction between cross-validation results and held-out test results.
 
 ## 14. Project Status
 
-**Status: Model Training and Evaluation Completed.**
+The following stages have been completed:
 
-The project includes:
-
-- Dataset inspection and preprocessing.
-- Language filtering and text cleaning.
-- Exploratory data analysis.
-- Tokenization and lemmatization.
-- TF-IDF vectorization and feature engineering.
+- Dataset preprocessing.
+- Exploratory Data Analysis.
+- Feature engineering.
 - Feature integration and evaluation.
-- Training and comparison of four machine learning algorithms.
-- Cross-validation-based model selection.
+- Model training and comparison.
 - Final held-out test evaluation.
+- Evaluation artifact validation.
+- Documentation and reporting.
 
-The selected models are:
+The project includes the generated reports, feature artifacts, model results, evaluation outputs, and pipeline scripts.
 
-- **Linear SVM** for Queue Classification.
-- **Logistic Regression** for Priority Classification.
+---
 
-The project demonstrates an end-to-end NLP workflow for automated customer support ticket routing and priority classification.
+**SmartTicket-NLP — Natural Language Processing Course Project**

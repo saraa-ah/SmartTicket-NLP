@@ -1,0 +1,71 @@
+{
+  "algorithm": "sklearn.naive_bayes.MultinomialNB",
+  "selection_metric": "Highest mean Macro F1 across the 3 shared folds; ties are resolved by lower Macro F1 standard deviation, then lower alpha.",
+  "alpha_grid": [
+    0.001,
+    0.01,
+    0.1,
+    0.5,
+    1.0,
+    2.0,
+    5.0
+  ],
+  "prior_modes": {
+    "empirical": "Training-fold class-frequency priors.",
+    "uniform": "Equal prior probability for each class.",
+    "sqrt": "Prior proportional to square root of training-fold class counts."
+  },
+  "best_by_target": {
+    "queue": {
+      "alpha": 0.01,
+      "prior_mode": "uniform",
+      "fit_prior": false,
+      "mean_accuracy": 0.3780727788377778,
+      "std_accuracy": 0.005374103430330958,
+      "mean_macro_precision": 0.31810400270317385,
+      "std_macro_precision": 0.0077396142620094225,
+      "mean_macro_recall": 0.3116060401638393,
+      "std_macro_recall": 0.0007891605576739337,
+      "mean_macro_f1": 0.30735714201254954,
+      "std_macro_f1": 0.003998031339246044,
+      "alpha_at_search_boundary": false
+    },
+    "priority": {
+      "alpha": 0.01,
+      "prior_mode": "uniform",
+      "fit_prior": false,
+      "mean_accuracy": 0.44911950041456805,
+      "std_accuracy": 0.004152946934794802,
+      "mean_macro_precision": 0.42287629928442844,
+      "std_macro_precision": 0.002195342784023039,
+      "mean_macro_recall": 0.42157688384614506,
+      "std_macro_recall": 0.004363196255057632,
+      "mean_macro_f1": 0.42154874202935394,
+      "std_macro_f1": 0.0032598776193558795,
+      "alpha_at_search_boundary": false
+    }
+  },
+  "tfidf_parameters": {
+    "dtype": "<class 'numpy.float32'>",
+    "lowercase": false,
+    "max_df": 0.95,
+    "min_df": 2,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "token_pattern": "\\S+",
+    "norm": "l2"
+  },
+  "priority_numeric_features": [
+    "word_count",
+    "char_count",
+    "subject_length",
+    "body_length",
+    "has_subject"
+  ],
+  "priority_scaler": "MinMaxScaler(feature_range=(0, 1), clip=True)",
+  "cross_validation_folds": 3,
+  "test_data_used": false
+}

@@ -49,7 +49,7 @@ dataset_split                                         0                 0.0
 
 ```
                                  Count  Percentage
-queue                                             
+queue
 Technical Support                 5701       29.43
 Product Support                   3583       18.50
 Customer Service                  2840       14.66
@@ -69,7 +69,7 @@ There are 10 departments. The largest is **Technical Support** (5701 tickets, 29
 
 ```
           Count  Percentage
-priority                   
+priority
 medium     7849       40.52
 high       7525       38.85
 low        3996       20.63
@@ -84,7 +84,7 @@ Counts:
 
 ```
 priority                         high  low  medium
-queue                                             
+queue
 Billing and Payments              573  415     911
 Customer Service                  522  978    1340
 General Inquiry                    41  156      71
@@ -101,7 +101,7 @@ Priority share inside each department (%):
 
 ```
 priority                         high   low  medium
-queue                                              
+queue
 Billing and Payments             30.2  21.9    48.0
 Customer Service                 18.4  34.4    47.2
 General Inquiry                  15.3  58.2    26.5
@@ -151,7 +151,7 @@ Both vocabulary sizes are **approximate whitespace-token types**, lower-cased co
 
 ```
              Frequency
-Word                  
+Word
 data             13371
 issue            12307
 support           8350
