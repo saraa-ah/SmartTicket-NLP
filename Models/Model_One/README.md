@@ -3,30 +3,44 @@
 The two trained bundles are in `artifacts/`. Open [the training report](reports/Model_One_Report.md)
 for the selected settings and cross-validation scores. Training again is optional.
 
-## Reproduce the run on Windows
+## Reproduce the Run
 
-Use PowerShell from the extracted project root (`SmartTicket-NLP-main`). The commands
-below use an isolated Python 3.12 environment and the requirements for Model One.
-The root requirements file belongs to the earlier stages and pins different versions.
-Use the model-specific versions to load the saved bundles as well.
+Run from the repository root (`SmartTicket-NLP`). The final saved bundles were trained and validated with **Python 3.13.18** and **scikit-learn 1.9.1**. Use the root [`requirements.txt`](../../requirements.txt) as the authoritative final environment specification for both training and loading the saved bundles.
+
+**On Windows (PowerShell):**
 
 ```powershell
-py -3.12 -m venv .venv-model-one
-.\.venv-model-one\Scripts\python.exe -m pip install -r Models\Model_One\requirements.txt
-.\.venv-model-one\Scripts\python.exe Models\Model_One\train_logistic_regression_one_file.py
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python Models/Model_One/train_logistic_regression_one_file.py
 ```
 
-In an existing compatible environment, use `python Models/Model_One/train_logistic_regression_one_file.py`.
-The script locates data relative to its own path. It rewrites only Model One training outputs.
+**On Linux or WSL:**
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python Models/Model_One/train_logistic_regression_one_file.py
+```
+
+In an existing compatible Python 3.13 environment, run `python Models/Model_One/train_logistic_regression_one_file.py`.
+The script locates data relative to its own path and rewrites only Model One training outputs.
 
 ## Inputs
 
-- `Data/Processed/train_Hadeel_english_corrected.csv.gz` supplies processed text, labels and IDs.
+- `Data/Processed/train_Hadeel_english_corrected.csv.gz` supplies processed text, labels and IDs (15,497 rows).
 - `Features/Remas/extra_features_train.csv` supplies the five unscaled numerical columns for Priority.
-- `Models/Shared/` supplies the two existing split files, CV summary and row IDs.
+- `Models/Shared/` supplies the three target-specific shared group-aware cross-validation folds (`queue_cv_splits.npz` and `priority_cv_splits.npz`), CV summary (`cv_split_summary.csv`) and row IDs (`train_row_ids.csv`).
 - The training ID lists in `Features/Remas/` and `Features/Safa/` are used to check row order.
 - The selected configuration and both training matrices in `Features/Safa/` are checked
   after hyperparameter selection. Neither matrix is used for fitting.
+
+## Verified Summary
+
+- **Queue (`C = 10.0`):** CV Mean Macro F1 `0.333796` (± `0.008936`); mean train-validation Macro F1 gap `+66.11` pp (`99.49%` vs. `33.38%`).
+- **Priority (`C = 1.0`):** CV Mean Macro F1 `0.424202` (± `0.002203`); mean train-validation Macro F1 gap `+49.71` pp (`92.13%` vs. `42.42%`).
 
 ## Outputs
 
