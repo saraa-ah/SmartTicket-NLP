@@ -6,7 +6,7 @@ Training included 15,497 tickets from 8,303 groups. Each target used its own thr
 
 | Target | Classes | C | Accuracy | Macro precision | Macro recall | Macro F1 |
 |---|---:|---:|---:|---:|---:|---:|
-| queue | 10 | 10 | 0.3902 ± 0.0081 | 0.3877 ± 0.0130 | 0.3190 ± 0.0049 | 0.3345 ± 0.0097 |
+| queue | 10 | 10 | 0.3896 ± 0.0083 | 0.3877 ± 0.0115 | 0.3184 ± 0.0045 | 0.3338 ± 0.0089 |
 | priority | 3 | 1 | 0.4447 ± 0.0048 | 0.4240 ± 0.0027 | 0.4249 ± 0.0015 | 0.4242 ± 0.0022 |
 
 Values are unweighted fold means ± population standard deviations (ddof = 0). Precision, recall and F1 give each class equal weight. Undefined scores use zero.
@@ -20,15 +20,15 @@ For each fold, we scored the same fitted model on its training tickets and on ti
 | Target | C | Training Macro F1 | Validation Macro F1 | Gap (pp) |
 |---|---:|---:|---:|---:|
 | queue | 0.01 | 37.26% | 22.14% | +15.13 |
-| queue | 0.1 | 51.06% | 27.19% | +23.88 |
-| queue | 1 | 85.57% | 33.07% | +52.50 |
-| queue | **10** | 99.44% | 33.45% | +65.99 |
+| queue | 0.1 | 51.05% | 27.17% | +23.88 |
+| queue | 1 | 85.53% | 33.06% | +52.47 |
+| queue | **10** | 99.49% | 33.38% | +66.11 |
 | priority | 0.01 | 49.62% | 38.14% | +11.49 |
 | priority | 0.1 | 69.28% | 41.81% | +27.47 |
 | priority | **1** | 92.13% | 42.42% | +49.71 |
 | priority | 10 | 99.93% | 42.32% | +57.62 |
 
-- **Queue** at C = 10 had fold gaps from +64.87 to +67.33 points. Raising C from 1 to 10 changed training Macro F1 by +13.87 points and validation Macro F1 by +0.38 points.
+- **Queue** at C = 10 had fold gaps from +65.10 to +67.31 points. Raising C from 1 to 10 changed training Macro F1 by +13.96 points and validation Macro F1 by +0.32 points.
 - **Priority** at C = 1 had fold gaps from +49.49 to +49.93 points. Raising C from 1 to 10 changed training Macro F1 by +7.81 points and validation Macro F1 by -0.10 points.
 
 Both selected models scored higher on training tickets in every fold. This pattern is consistent with overfitting. Training scores overstate performance on unseen ticket groups. Sparse bigrams may capture wording specific to individual groups, although these scores alone cannot establish the cause.

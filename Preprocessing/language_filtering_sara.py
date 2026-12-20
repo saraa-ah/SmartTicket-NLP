@@ -1,8 +1,8 @@
 """English language filtering and data inspection for the ticket dataset.
 
 Outputs ONLY:
-  Data/Processed/english_candidates_Sara.csv
-  Reports/Preprocessing/language_filtering_report.md
+  Data/Processed/english_candidates.csv
+  Reports/language_filtering_report.md
 
 Requires: pip install pandas lingua-language-detector
 Run from any working directory: python Preprocessing/language_filtering_sara.py
@@ -178,11 +178,14 @@ def main():
     if not all(tests.values()):
         raise RuntimeError(f"Validation failed: {[k for k, ok in tests.items() if not ok]}")
 
-    output_dir = root / "Data" / "Processed"
-    report_dir = root / "Reports"/"Preprocessing"
+    output_dir = root / "Rerun_Results" / "Data" / "Processed"
+    report_dir = root / "Rerun_Results" / "Reports" / "Preprocessing"
     output_dir.mkdir(parents=True, exist_ok=True)
     report_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "english_candidates_Sara.csv"
+    report_path = report_dir / "language_filtering_report.md"
+    if output_path.exists() or report_path.exists():
+        raise FileExistsError(f"Refusing to overwrite existing rerun output: {output_path}")
     english.to_csv(output_path, index=False, encoding="utf-8-sig")
 
     missing = raw.isna().sum()
@@ -238,7 +241,7 @@ def main():
         "- No missing values or duplicates are removed, and no original column is modified.",
         "- `queue` and `priority` are future target labels, not language-detection features. Do not use `answer` as customer complaint text.", "",
         "## Files and handoff", "",
-        f"- Next input: `Data/Processed/english_candidates_Sara.csv` ({len(english):,} rows).",
+        f"- Next input: `Data/Processed/english_candidates.csv` ({len(english):,} rows).",
         "- Only this CSV and the present Markdown report are generated.",
         "- Keep `source_row_id` to trace records back to the original dataset.",
         "- Next team member should inspect and handle missing values/duplicates in their own preprocessing stage.", "",
@@ -248,7 +251,6 @@ def main():
         f"**Overall validation: {'PASS' if all(tests.values()) else 'FAIL'}**", "",
         f"Execution time: {time.time() - start:.1f} seconds.",
     ]
-    report_path = report_dir / "language_filtering_report.md"
     report_path.write_text("\n".join(report) + "\n", encoding="utf-8")
     print(f"English candidates: {len(english):,} -> {output_path}")
     print(f"Excluded non-English: {int(counts.get('EXCLUDED_NON_ENGLISH', 0)):,}")

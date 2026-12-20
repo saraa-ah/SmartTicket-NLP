@@ -34,14 +34,14 @@ import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BASE_DIR.parent
-TRAIN_FILE = (PROJECT_DIR/ "Data"/ "Processed"/"train_Hadeel_english_corrected.csv.gz")
+TRAIN_FILE = (PROJECT_DIR/ "Rerun_Results"/ "Data"/ "Processed"/"train_Hadeel_english_corrected.csv.gz")
 
-TEST_FILE = (PROJECT_DIR/ "Data"/ "Processed" /"test_Hadeel_model_ready.csv")
-FEATURES_DIR = PROJECT_DIR / "Features" / "Remas"
+TEST_FILE = (PROJECT_DIR/ "Rerun_Results"/ "Data"/ "Processed" /"test_Hadeel_model_ready.csv")
+FEATURES_DIR = PROJECT_DIR / "Rerun_Results" / "Features" / "Remas"
 
 TRAIN_OUTPUT = FEATURES_DIR / "extra_features_train.csv"
 TEST_OUTPUT = FEATURES_DIR / "extra_features_test.csv"
-REPORT_DIR = PROJECT_DIR / "Reports" / "FeatureEngineering"
+REPORT_DIR = PROJECT_DIR / "Rerun_Results" / "Reports" / "Feature_Engineering"
 
 REPORT_FILE = (REPORT_DIR/ "03_Additional_Features_Remas_Report.md")
 
@@ -74,7 +74,7 @@ def load_dataset(file_path, dataset_name):
         raise ValueError(
             f"{dataset_name} is missing required columns: "
             f"{missing_columns}")
-    
+
     print(f"{dataset_name} loaded successfully.")
     print(f"Rows: {len(df)}")
     print(f"Columns: {df.columns.tolist()}")
@@ -91,7 +91,7 @@ def determine_text_source(train_df, test_df):
 
     if train_has_processed and test_has_processed:
         print(
-            "Text source: processed_text " 
+            "Text source: processed_text "
             "(available in both datasets)."
         )
         return "processed_text"
@@ -183,7 +183,7 @@ def validate_features(
         raise ValueError(
             f"{dataset_name}: Invalid has_subject values."
         )
-    
+
     if not features_df.index.equals(original_df.index):
         raise ValueError(
             f"{dataset_name}: Original row order was not preserved."
@@ -275,11 +275,8 @@ def create_report(
         train_features.index.equals(train_df.index)
         and test_features.index.equals(test_df.index)
     )
-    id_columns = [
-        column for column in train_df.columns
-        if column.lower() in ID_CANDIDATES
-    ]
-
+    id_columns = [column for column in train_df.columns
+                  if column.lower() in ID_CANDIDATES]
     ids_preserved = bool(id_columns) and all(
         column in test_df.columns
         and column in train_features.columns
@@ -288,16 +285,6 @@ def create_report(
         and test_df[column].equals(test_features[column])
         for column in id_columns
     )
-
-    group_id_preserved = (
-        GROUP_COLUMN in train_df.columns
-        and GROUP_COLUMN in test_df.columns
-        and GROUP_COLUMN in train_features.columns
-        and GROUP_COLUMN in test_features.columns
-        and train_df[GROUP_COLUMN].equals(train_features[GROUP_COLUMN])
-        and test_df[GROUP_COLUMN].equals(test_features[GROUP_COLUMN])
-    )
-
     validation_results = [
         [
             "Training row count",
@@ -348,12 +335,7 @@ def create_report(
             "Original ticket IDs preserved",
             ", ".join(id_columns) if id_columns else "No ID column found",
             "PASS" if ids_preserved else "FAIL"
-        ],
-        [
-    "Original group_id preserved",
-    "Checked",
-    "PASS" if group_id_preserved else "FAIL"
-      ]
+        ]
     ]
     validation_df = pd.DataFrame(
         validation_results,

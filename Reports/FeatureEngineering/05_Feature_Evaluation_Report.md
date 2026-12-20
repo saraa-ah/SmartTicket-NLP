@@ -70,24 +70,13 @@ The five numerical features are:
 4. body_length
 5. has_subject
 
-Task 4 reported eight differences when reproducing Task 2 results.
+Task 5 independently verified the reproducibility of the previous feature evaluation results.
 
-| Target | Configuration | Task 4 - Task 2 difference |
-|---|---|---:|
-| Queue | Unigram | 0.002780 |
-| Queue | Unigram + Bigram | 0.004771 |
-| Queue | Chi-square 3000 | -0.007760 |
-| Queue | Chi-square 10000 | 0.000030 |
-| Priority | Unigram | -0.008054 |
-| Priority | Unigram + Bigram | -0.011339 |
-| Priority | Chi-square 3000 | -0.001148 |
-| Priority | Chi-square 10000 | -0.003231 |
+The Task 2 versus Task 4 verification confirmed that all eight comparisons matched for both mean and standard deviation of Macro F1. Additionally, all 24 fold-level Macro F1 scores matched.
 
-Differences in software environments may have contributed to these discrepancies, but the exact cause was not established.
+The subsequent Task 5 versus Task 4 automated comparison also produced 8/8 matches for both mean and standard deviation of Macro F1.
 
-Task 5 repeated the feature evaluation experiments under a consistent environment to obtain comparable results and additional evaluation metrics.
-
-The automated comparison between Task 5 and Task 4 produced eight matches out of eight for both the mean and standard deviation of Macro F1.
+These results confirm consistency across the previous feature evaluation stages and the latest Task 5 implementation.
 
 ## 5. Experimental Configurations
 
@@ -444,8 +433,8 @@ The final automated validation produced the following results:
 
 | Validation metric | Result |
 |---|---:|
-| Total checks | 31 |
-| Passed | 31 |
+| Total checks | 30 |
+| Passed | 30 |
 | Failed | 0 |
 
 The checks confirmed:
@@ -462,6 +451,8 @@ The checks confirmed:
 Additional independent checks confirmed:
 
 - Independent Python process pipeline loading: PASS.
+- Task 2 versus Task 4 mean and standard deviation comparison: 8/8 MATCH.
+- All 24 fold-level Macro F1 comparisons between Task 2 and Task 4: MATCH.
 - Task 5 versus Task 4 mean and standard deviation comparison: 8/8 MATCH.
 - Training file SHA-256 comparison against Git HEAD: PASS.
 - Testing file normalized SHA-256 comparison against Git HEAD: PASS.
@@ -473,13 +464,13 @@ After normalizing line endings in memory, the SHA-256 comparison passed.
 
 The original testing file was not modified during this validation.
 
-Task 2 versus Task 4 differences remain documented and were not silently removed.
+These checks confirm that the latest Task 5 results are reproducible and consistent with the verified previous-stage outputs.
 
 ## 20. Output Files
 
 Implementation:
 
-- Feature Engineering/05_Feature_Evaluation.py
+- Feature Engineering/05_Feature_Evaluation_Safa.py
 
 Report:
 
@@ -531,7 +522,6 @@ The evaluation has the following limitations:
 - Label conflicts within groups may limit achievable performance.
 - Some feature configurations require higher dimensionality.
 - Training time depends on the execution environment.
-- The exact cause of the historical Task 2 versus Task 4 differences was not established.
 - The selected configurations may not be optimal for every future classifier.
 - Small differences in Macro F1 should be interpreted cautiously.
 - Final testing performance has not yet been evaluated.
@@ -592,8 +582,10 @@ The best observed Priority representation was Experiment D, achieving a mean Mac
 
 Final feature matrices, reusable pipelines, row identifiers, evaluation results, and visualizations were generated successfully.
 
-All 31 final automated validation checks passed.
+All 30 final automated validation checks passed.
 
-The eight Task 5 comparisons with Task 4 also matched successfully.
+The Task 2 versus Task 4 verification confirmed that all eight mean and standard deviation comparisons matched, along with all 24 fold-level Macro F1 scores.
+
+The Task 5 versus Task 4 comparison also confirmed 8/8 matches for both mean and standard deviation of Macro F1.
 
 The prepared feature representations provide a reproducible starting point for the subsequent modeling stage while preserving the original data split and preventing leakage during feature evaluation.

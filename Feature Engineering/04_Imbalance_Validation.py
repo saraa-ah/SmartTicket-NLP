@@ -2,18 +2,19 @@ import pandas as pd
 from pathlib import Path
 
 # Project directory
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 # Training dataset only
 TRAIN_PATH = (
     PROJECT_ROOT
+    / "Rerun_Results"
     / "Data"
     / "Processed"
     / "train_Hadeel_english_corrected.csv.gz"
 )
 
 # Output directory
-OUTPUT_DIR = PROJECT_ROOT / "Reports" / "ClassImbalance"
+OUTPUT_DIR = PROJECT_ROOT / "Rerun_Results" / "Reports" / "ClassImbalance"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 print("=" * 60)

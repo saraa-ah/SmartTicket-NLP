@@ -452,7 +452,7 @@ def frozen_inputs():
 
 
 def worker(target):
-    require(sklearn.__version__=="1.8.0","LR worker must use scikit-learn 1.8.0")
+    require(sklearn.__version__=="1.9.1","LR worker must use scikit-learn 1.9.1")
 
     _,_,train,test,train_num,test_x,config,_,input_hashes,refs=frozen_inputs()
 
@@ -479,7 +479,7 @@ def worker(target):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output-dir",type=Path,default=HERE)
-    parser.add_argument("--lr-python",type=Path,default=ROOT.parent/"SmartTicket-eval18/Scripts/python.exe")
+    parser.add_argument("--lr-python",type=Path,default=Path(sys.executable))
     parser.add_argument("--worker-target",choices=TARGETS)
     args=parser.parse_args()
 
@@ -508,7 +508,7 @@ def main():
                 if name=="Logistic Regression":
                     proc=subprocess.run(
                         [
-                            str(args.lr_python.resolve()),
+                            str(args.lr_python),
                             str(Path(__file__).resolve()),
                             "--worker-target",t
                         ],
@@ -639,9 +639,9 @@ def main():
         "",
         "## Compatibility",
         "",
-        f"Main scikit-learn version: {sklearn.__version__}. Logistic Regression uses a separate scikit-learn 1.8.0 environment.",
+        f"All models, including Logistic Regression, use the same scikit-learn {sklearn.__version__} environment.",
         "",
-        "Version mismatches are marked as provisional and must be resolved before final submission.",
+        "Serialized model versions are checked against the runtime environment. Any version mismatch is reported in the evaluation audit.",
         "",
         md_table(pd.DataFrame(audits),[
             "target","model","serialized_sklearn_version",
@@ -743,7 +743,7 @@ def main():
         "",
         "The leakage checks cover recorded groups, source IDs and exact processed text, but do not establish that all semantic near-duplicates are absent.",
         "",
-        "Successful loading and deterministic predictions do not guarantee cross-version equivalence. Provisional results require matching scikit-learn versions.",
+        "Successful loading and deterministic predictions do not guarantee cross-version equivalence. This evaluation uses one runtime scikit-learn version for all models.",
         "",
         "No model configuration or hyperparameter was changed using test results.",
         "",
@@ -751,7 +751,7 @@ def main():
         "",
         "Run from the project root:",
         "",
-        "`python Evaluation/evaluate_models.py`",
+        "`.venv-linux/bin/python Evaluation/evaluate_models.py`",
         "",
         "Input hashes, artifact hashes, record order and compatibility information are recorded in evaluation_manifest.json."
     ]

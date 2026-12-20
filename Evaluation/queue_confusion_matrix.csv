@@ -1,24 +1,24 @@
 model,actual,predicted,count
-Logistic Regression,Billing and Payments,Billing and Payments,261
-Logistic Regression,Billing and Payments,Customer Service,30
+Logistic Regression,Billing and Payments,Billing and Payments,260
+Logistic Regression,Billing and Payments,Customer Service,32
 Logistic Regression,Billing and Payments,General Inquiry,0
-Logistic Regression,Billing and Payments,Human Resources,3
+Logistic Regression,Billing and Payments,Human Resources,2
 Logistic Regression,Billing and Payments,IT Support,14
-Logistic Regression,Billing and Payments,Product Support,25
+Logistic Regression,Billing and Payments,Product Support,24
 Logistic Regression,Billing and Payments,Returns and Exchanges,5
-Logistic Regression,Billing and Payments,Sales and Pre-Sales,4
+Logistic Regression,Billing and Payments,Sales and Pre-Sales,5
 Logistic Regression,Billing and Payments,Service Outages and Maintenance,1
 Logistic Regression,Billing and Payments,Technical Support,36
 Logistic Regression,Customer Service,Billing and Payments,27
-Logistic Regression,Customer Service,Customer Service,201
+Logistic Regression,Customer Service,Customer Service,202
 Logistic Regression,Customer Service,General Inquiry,1
 Logistic Regression,Customer Service,Human Resources,5
-Logistic Regression,Customer Service,IT Support,49
-Logistic Regression,Customer Service,Product Support,114
+Logistic Regression,Customer Service,IT Support,48
+Logistic Regression,Customer Service,Product Support,116
 Logistic Regression,Customer Service,Returns and Exchanges,22
 Logistic Regression,Customer Service,Sales and Pre-Sales,17
 Logistic Regression,Customer Service,Service Outages and Maintenance,1
-Logistic Regression,Customer Service,Technical Support,130
+Logistic Regression,Customer Service,Technical Support,128
 Logistic Regression,General Inquiry,Billing and Payments,0
 Logistic Regression,General Inquiry,Customer Service,11
 Logistic Regression,General Inquiry,General Inquiry,6
@@ -33,39 +33,39 @@ Logistic Regression,Human Resources,Billing and Payments,0
 Logistic Regression,Human Resources,Customer Service,14
 Logistic Regression,Human Resources,General Inquiry,0
 Logistic Regression,Human Resources,Human Resources,11
-Logistic Regression,Human Resources,IT Support,11
+Logistic Regression,Human Resources,IT Support,12
 Logistic Regression,Human Resources,Product Support,14
 Logistic Regression,Human Resources,Returns and Exchanges,1
 Logistic Regression,Human Resources,Sales and Pre-Sales,1
 Logistic Regression,Human Resources,Service Outages and Maintenance,0
-Logistic Regression,Human Resources,Technical Support,28
+Logistic Regression,Human Resources,Technical Support,27
 Logistic Regression,IT Support,Billing and Payments,5
-Logistic Regression,IT Support,Customer Service,50
-Logistic Regression,IT Support,General Inquiry,2
+Logistic Regression,IT Support,Customer Service,49
+Logistic Regression,IT Support,General Inquiry,1
 Logistic Regression,IT Support,Human Resources,7
 Logistic Regression,IT Support,IT Support,122
-Logistic Regression,IT Support,Product Support,62
-Logistic Regression,IT Support,Returns and Exchanges,11
+Logistic Regression,IT Support,Product Support,64
+Logistic Regression,IT Support,Returns and Exchanges,10
 Logistic Regression,IT Support,Sales and Pre-Sales,6
-Logistic Regression,IT Support,Service Outages and Maintenance,15
-Logistic Regression,IT Support,Technical Support,184
+Logistic Regression,IT Support,Service Outages and Maintenance,14
+Logistic Regression,IT Support,Technical Support,186
 Logistic Regression,Product Support,Billing and Payments,14
-Logistic Regression,Product Support,Customer Service,125
+Logistic Regression,Product Support,Customer Service,124
 Logistic Regression,Product Support,General Inquiry,1
 Logistic Regression,Product Support,Human Resources,13
-Logistic Regression,Product Support,IT Support,63
-Logistic Regression,Product Support,Product Support,244
+Logistic Regression,Product Support,IT Support,62
+Logistic Regression,Product Support,Product Support,249
 Logistic Regression,Product Support,Returns and Exchanges,31
 Logistic Regression,Product Support,Sales and Pre-Sales,8
 Logistic Regression,Product Support,Service Outages and Maintenance,14
-Logistic Regression,Product Support,Technical Support,203
+Logistic Regression,Product Support,Technical Support,200
 Logistic Regression,Returns and Exchanges,Billing and Payments,13
-Logistic Regression,Returns and Exchanges,Customer Service,40
+Logistic Regression,Returns and Exchanges,Customer Service,37
 Logistic Regression,Returns and Exchanges,General Inquiry,0
 Logistic Regression,Returns and Exchanges,Human Resources,1
 Logistic Regression,Returns and Exchanges,IT Support,10
-Logistic Regression,Returns and Exchanges,Product Support,54
-Logistic Regression,Returns and Exchanges,Returns and Exchanges,45
+Logistic Regression,Returns and Exchanges,Product Support,56
+Logistic Regression,Returns and Exchanges,Returns and Exchanges,46
 Logistic Regression,Returns and Exchanges,Sales and Pre-Sales,7
 Logistic Regression,Returns and Exchanges,Service Outages and Maintenance,2
 Logistic Regression,Returns and Exchanges,Technical Support,28
@@ -73,10 +73,10 @@ Logistic Regression,Sales and Pre-Sales,Billing and Payments,6
 Logistic Regression,Sales and Pre-Sales,Customer Service,24
 Logistic Regression,Sales and Pre-Sales,General Inquiry,1
 Logistic Regression,Sales and Pre-Sales,Human Resources,1
-Logistic Regression,Sales and Pre-Sales,IT Support,13
-Logistic Regression,Sales and Pre-Sales,Product Support,32
+Logistic Regression,Sales and Pre-Sales,IT Support,10
+Logistic Regression,Sales and Pre-Sales,Product Support,34
 Logistic Regression,Sales and Pre-Sales,Returns and Exchanges,4
-Logistic Regression,Sales and Pre-Sales,Sales and Pre-Sales,15
+Logistic Regression,Sales and Pre-Sales,Sales and Pre-Sales,16
 Logistic Regression,Sales and Pre-Sales,Service Outages and Maintenance,0
 Logistic Regression,Sales and Pre-Sales,Technical Support,20
 Logistic Regression,Service Outages and Maintenance,Billing and Payments,0
@@ -89,16 +89,16 @@ Logistic Regression,Service Outages and Maintenance,Returns and Exchanges,2
 Logistic Regression,Service Outages and Maintenance,Sales and Pre-Sales,0
 Logistic Regression,Service Outages and Maintenance,Service Outages and Maintenance,98
 Logistic Regression,Service Outages and Maintenance,Technical Support,15
-Logistic Regression,Technical Support,Billing and Payments,26
-Logistic Regression,Technical Support,Customer Service,161
+Logistic Regression,Technical Support,Billing and Payments,24
+Logistic Regression,Technical Support,Customer Service,158
 Logistic Regression,Technical Support,General Inquiry,2
 Logistic Regression,Technical Support,Human Resources,5
-Logistic Regression,Technical Support,IT Support,158
-Logistic Regression,Technical Support,Product Support,199
+Logistic Regression,Technical Support,IT Support,157
+Logistic Regression,Technical Support,Product Support,200
 Logistic Regression,Technical Support,Returns and Exchanges,30
 Logistic Regression,Technical Support,Sales and Pre-Sales,15
 Logistic Regression,Technical Support,Service Outages and Maintenance,25
-Logistic Regression,Technical Support,Technical Support,519
+Logistic Regression,Technical Support,Technical Support,524
 Linear SVM,Billing and Payments,Billing and Payments,258
 Linear SVM,Billing and Payments,Customer Service,30
 Linear SVM,Billing and Payments,General Inquiry,0

@@ -3,10 +3,10 @@
 ## Project information
 
 - Task owner: Hadeel
-- Generated: 2026-12-17 15:11:56
-- Python: 3.13.15; scikit-learn: 1.9.1; scipy: 1.18.1; numpy: 2.5.4; pandas: 3.1.1
-- Train input: `Data/Processed/train_Hadeel_english_corrected.csv.gz`
-- Test input: `Data/Processed/test_Hadeel_model_ready.csv`
+- Generated: 2026-12-20 13:09:24
+- Python: 3.13.18; scikit-learn: 1.9.1; scipy: 1.18.1; numpy: 2.5.3; pandas: 3.0.5
+- Train input: `Rerun_Results/Data/Processed/train_Hadeel_english_corrected.csv.gz`
+- Test input: `Rerun_Results/Data/Processed/test_Hadeel_model_ready.csv`
 
 ## Objective and methodology
 
@@ -55,7 +55,7 @@ No target labels, answer text, or metadata are used as TF-IDF features. No featu
 | Test nonzero elements | 130650 | 250579 |
 | Train sparsity (%) | 98.90620300171776 | 99.85835864790823 |
 | Test sparsity (%) | 98.89723635529398 | 99.86439976235177 |
-| Time (seconds) | 0.5170578999986901 | 0.7730453000003763 |
+| Time (seconds) | 0.2162536319992796 | 0.5373440429993934 |
 | Train sparse memory (MB) | 4.015098571777344 | 8.049446105957031 |
 | Test sparse memory (MB) | 1.0115585327148438 | 1.926544189453125 |
 
@@ -145,12 +145,12 @@ No target labels, answer text, or metadata are used as TF-IDF features. No featu
 
 | File | Purpose |
 |---|---|
-| `Features/Hadeel/tfidf_unigram_train.npz` | Unigrams train |
-| `Features/Hadeel/tfidf_unigram_test.npz` | Unigrams test |
-| `Features/Hadeel/unigram_vectorizer.joblib` | Unigrams vectorizer |
-| `Features/Hadeel/tfidf_bigram_train.npz` | Unigrams + Bigrams train |
-| `Features/Hadeel/tfidf_bigram_test.npz` | Unigrams + Bigrams test |
-| `Features/Hadeel/bigram_vectorizer.joblib` | Unigrams + Bigrams vectorizer |
+| `Rerun_Results/Features/Hadeel/tfidf_unigram_train.npz` | Unigrams train |
+| `Rerun_Results/Features/Hadeel/tfidf_unigram_test.npz` | Unigrams test |
+| `Rerun_Results/Features/Hadeel/unigram_vectorizer.joblib` | Unigrams vectorizer |
+| `Rerun_Results/Features/Hadeel/tfidf_bigram_train.npz` | Unigrams + Bigrams train |
+| `Rerun_Results/Features/Hadeel/tfidf_bigram_test.npz` | Unigrams + Bigrams test |
+| `Rerun_Results/Features/Hadeel/bigram_vectorizer.joblib` | Unigrams + Bigrams vectorizer |
 
 ## Limitations and next steps
 

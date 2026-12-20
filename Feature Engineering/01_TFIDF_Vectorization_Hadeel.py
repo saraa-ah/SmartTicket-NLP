@@ -1,6 +1,6 @@
 """SmartTicket-NLP | Task 1: TF-IDF vectorization (Hadeel).
 
-Run: python "Feature Engineering/01_TFIDF_Vectorization_Hadeel.py"
+Run: python "Feature Engineering/TFIDF_Vectorization_Hadeel.py"
 Reads the FINAL corrected train and model-ready test datasets.
 Fits vocabulary/IDF on training data only; does not alter input CSVs.
 """
@@ -18,11 +18,11 @@ import sklearn
 from scipy import sparse
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-ROOT = Path(__file__).resolve().parent.parent
-TRAIN_PATH = ROOT / "Data" / "Processed" / "train_Hadeel_english_corrected.csv.gz"
-TEST_PATH = ROOT / "Data" / "Processed" / "test_Hadeel_model_ready.csv"
-OUT_DIR = ROOT / "Features" / "Hadeel"
-REPORT_PATH = ROOT / "Reports" / "FeatureEngineering" / "TFIDF_Vectorization_Hadeel_Report.md"
+ROOT = Path(__file__).resolve().parents[1]
+TRAIN_PATH = ROOT / "Rerun_Results" / "Data" / "Processed" / "train_Hadeel_english_corrected.csv.gz"
+TEST_PATH = ROOT / "Rerun_Results" / "Data" / "Processed" / "test_Hadeel_model_ready.csv"
+OUT_DIR = ROOT / "Rerun_Results" / "Features" / "Hadeel"
+REPORT_PATH = ROOT / "Rerun_Results" / "Reports" / "Feature_Engineering" / "TFIDF_Vectorization_Hadeel_Report.md"
 TEXT_COL = "processed_text"
 ID_COL = "source_row_id"
 GROUP_COL = "group_id"

@@ -9,9 +9,9 @@ import matplotlib.pyplot as plt
 # Paths (relative to this file, so it runs from the main project folder)
 # ---------------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "Data" / "Processed"
-FIG_DIR = BASE_DIR / "EDA" / "Figures_Raneem"
-REPORT_DIR = BASE_DIR / "Reports"
+DATA_DIR = BASE_DIR / "Rerun_Results" / "Data" / "Processed"
+FIG_DIR = BASE_DIR / "Rerun_Results" / "EDA" / "Figures_Raneem"
+REPORT_DIR = BASE_DIR / "Rerun_Results" / "Reports" / "EDA"
 
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
@@ -39,6 +39,18 @@ hash_before = {p.name: file_hash(p) for p in (TRAIN_PATH, TEST_PATH)}
 READ_KW = dict(encoding="utf-8-sig", keep_default_na=False)
 train = pd.read_csv(TRAIN_PATH, **READ_KW)
 test = pd.read_csv(TEST_PATH, **READ_KW)
+
+required_columns = {
+    "subject", "body", "processed_text", "queue", "priority",
+    "source_row_id", "group_id", "label_conflict_group",
+}
+for split_name, split_df in (("train", train), ("test", test)):
+    missing_columns = required_columns - set(split_df.columns)
+    if missing_columns:
+        raise ValueError(
+            f"{split_name} dataset is missing required columns: "
+            f"{sorted(missing_columns)}"
+        )
 
 print("Train shape:", train.shape)
 print("Test shape:", test.shape)
@@ -274,7 +286,7 @@ for text in train["processed_text"].fillna(""):
 
 before_size = len(before_vocab)
 after_size = len(after_vocab)
-reduction = (before_size - after_size) / before_size * 100
+reduction = ((before_size - after_size) / before_size * 100) if before_size else 0.0
 
 print("\n--- Vocabulary Analysis (train only) ---")
 print("Vocabulary Before:", before_size)
@@ -483,7 +495,7 @@ def table(df_):
     return "```\n" + df_.to_string() + "\n```"
 
 
-fig_rel = "../EDA%26Visualizations/Figures_Raneem/"
+fig_rel = "../../EDA/Figures_Raneem/"
 imb_q = imbalance["queue"]
 imb_p = imbalance["priority"]
 
@@ -540,12 +552,24 @@ add("")
 add(table(report["dept_priority_share"]))
 add("")
 _sh = report["dept_priority_share"]
-_top_high = _sh["high"].sort_values(ascending=False)
-_top_low = _sh["low"].sort_values(ascending=False)
+priority_lookup = {str(label).strip().casefold(): label for label in _sh.columns}
 add("Observations (computed from the table above):")
-add(f"- Highest share of **high** priority: {_top_high.index[0]} ({_top_high.iloc[0]}%) and {_top_high.index[1]} ({_top_high.iloc[1]}%).")
-add(f"- Highest share of **low** priority: {_top_low.index[0]} ({_top_low.iloc[0]}%) and {_top_low.index[1]} ({_top_low.iloc[1]}%).")
-add(f"- Overall priority mix is {priority_percentages.get('medium', 0):.1f}% medium / {priority_percentages.get('high', 0):.1f}% high / {priority_percentages.get('low', 0):.1f}% low. Department priority shares differ descriptively; a formal statistical test would be needed for an inferential claim of dependence.")
+for canonical in ("high", "low"):
+    actual_label = priority_lookup.get(canonical)
+    if actual_label is not None:
+        ranked = _sh[actual_label].sort_values(ascending=False)
+        leaders = ", ".join(
+            f"{dept} ({share:.1f}%)" for dept, share in ranked.head(2).items()
+        )
+        add(f"- Highest share of **{actual_label}** priority: {leaders}.")
+    else:
+        add(f"- No priority class named '{canonical}' was found; see the observed labels in the table above.")
+priority_mix = " / ".join(
+    f"{label}: {float(priority_percentages.loc[actual]):.1f}%"
+    for label in ("medium", "high", "low")
+    if (actual := priority_lookup.get(label)) is not None
+)
+add(f"- Overall priority mix: {priority_mix or 'see the priority distribution table'}. Department priority shares differ descriptively; a formal statistical test would be needed for an inferential claim of dependence.")
 _stack = department_priority.stack()
 add(f"- Smallest department-priority cell: {_stack.idxmin()[0]} / {_stack.idxmin()[1]} with {int(_stack.min())} tickets (across train + test), so per-cell metrics for rare combinations will be unstable.")
 add("")
@@ -641,7 +665,7 @@ validation_lines = [
     "Input: train_Hadeel_english_corrected.csv.gz and test_Hadeel_model_ready.csv. EDA is read-only; no upstream files or labels were modified.", "",
     "## Critical checks", "",
 ] + [f"- **PASS** — {check}: {count}" for check, count in validation.items()] + [
-    "- **PASS** — Input SHA/MD5 checksums unchanged during execution.",
+    "- **PASS** — Input MD5 checksums unchanged during execution.",
     "- **PASS** — All six requested figure paths exist.",
     f"- **INFO** — Historical Stage-4 conflict count match: {conflict_matches_stage4}; the discrepancy requires reconciliation with the historical grouping method.",
     "- **PASS** — Text length, word frequency and vocabulary analyses use the training set only.",

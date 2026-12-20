@@ -6,12 +6,12 @@ import pandas as pd
 import numpy as np
 
 # Project paths
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[1]
 
-TRAIN_PATH = ROOT / "Data/Processed/train_Hadeel_english_corrected.csv.gz"
-TEST_PATH = ROOT / "Data/Processed/test_Hadeel_model_ready.csv"
+TRAIN_PATH = ROOT / "Rerun_Results/Data/Processed/train_Hadeel_english_corrected.csv.gz"
+TEST_PATH = ROOT / "Rerun_Results/Data/Processed/test_Hadeel_model_ready.csv"
 
-OUTPUT_DIR = ROOT / "Features/Safa"
+OUTPUT_DIR = ROOT / "Rerun_Results/Features/Safa"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Load datasets
@@ -57,7 +57,7 @@ print("Non-empty processed text: PASS")
 print("Train/Test ID overlap: PASS")
 print("Train/Test group overlap: PASS")
 # Load previous numerical features
-REMAS_DIR = ROOT / "Features/Remas"
+REMAS_DIR = ROOT / "Rerun_Results/Features/Remas"
 
 train_extra = pd.read_csv(
     REMAS_DIR / "extra_features_train.csv"
@@ -250,7 +250,7 @@ import sys
 sys.path.insert(0, str(ROOT / "Feature Engineering"))
 
 task4 = importlib.import_module(
-    "04_Feature_Integration_Raneem"
+    "04_Feature_Integration"
 )
 
 build_reusable_feature_pipeline = (

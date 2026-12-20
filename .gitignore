@@ -1,0 +1,8 @@
+.venv/
+.venv-environments/
+__pycache__/
+*.py[cod]
+Archive/*_backups/
+Archive/Rerun_Results_before_full_run_*/
+# Runtime logs
+*.log

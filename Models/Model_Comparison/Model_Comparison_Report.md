@@ -23,13 +23,13 @@ The audit checks saved results and training scripts; it does not independently r
 | model | selected_config | mean_accuracy | mean_macro_precision | mean_macro_recall | mean_macro_f1 | std_macro_f1 |
 |---|---|---|---|---|---|---|
 | Linear SVM | C=1.0 | 0.3805 | 0.3598 | 0.3252 | 0.3355 | 0.0112 |
-| Logistic Regression | C=10.0 | 0.3902 | 0.3877 | 0.3190 | 0.3345 | 0.0097 |
+| Logistic Regression | C=10.0 | 0.3896 | 0.3877 | 0.3184 | 0.3338 | 0.0089 |
 | Random Forest | config_id=2, n_estimators=100, max_depth=None, min_samples_leaf=1 | 0.4011 | 0.4166 | 0.3102 | 0.3229 | 0.0005 |
 | Multinomial Naive Bayes | alpha=0.01, prior_mode=uniform | 0.3781 | 0.3181 | 0.3116 | 0.3074 | 0.0040 |
 
 **Best CV model:** Linear SVM. Mean Macro F1: 0.3355. Standard deviation: 0.0112.
 
-Runner-up: Logistic Regression, 0.3345.
+Runner-up: Logistic Regression, 0.3338.
 
 **Most stable model:** Random Forest, Macro F1 SD: 0.0005.
 

@@ -1,18 +1,18 @@
 {
   "task": "Task 4 - Feature Scaling, Integration & Verification",
-  "generated_at": "2026-12-17T15:20:22",
+  "generated_at": "2026-12-20T13:09:56",
   "environment": {
-    "python": "3.13.15",
+    "python": "3.13.18",
     "scikit_learn": "1.9.1",
     "scipy": "1.18.1",
-    "numpy": "2.5.4",
-    "pandas": "3.1.1"
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
   },
   "inputs": {
-    "train": "Data\\Processed\\train_Hadeel_english_corrected.csv.gz",
-    "test": "Data\\Processed\\test_Hadeel_model_ready.csv",
-    "task3_train_features": "Features\\Remas\\extra_features_train.csv",
-    "task3_test_features": "Features\\Remas\\extra_features_test.csv"
+    "train": "Rerun_Results/Data/Processed/train_Hadeel_english_corrected.csv.gz",
+    "test": "Rerun_Results/Data/Processed/test_Hadeel_model_ready.csv",
+    "task3_train_features": "Rerun_Results/Features/Remas/extra_features_train.csv",
+    "task3_test_features": "Rerun_Results/Features/Remas/extra_features_test.csv"
   },
   "numeric_feature_order": [
     "word_count",

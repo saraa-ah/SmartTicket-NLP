@@ -224,8 +224,8 @@ saved with a UTF-8 BOM; read it with `encoding="utf-8-sig"`.
 
 | File | SHA-256 |
 |---|---|
-| Input CSV | `1883d143f349aa52bed147d1d32ca05d5b59169ce0c370bb7ae3b17d18c78b28` |
-| Output (compressed) | `8c6a84f96abb97f32524b3424ee4311f7f57ed039c0d43abbdb335c9da949f9c` |
+| Input CSV | `35f3d077a2e4ced48ab249d17173a2e0879a9ccf99c42b273e7104fbfb477c74` |
+| Output (compressed) | `48f0e271e295701d0bdb369e60c93fe264eeee16de7e3dde54940bbe62c4402b` |
 
 ## Modeling Notes
 

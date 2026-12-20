@@ -18,17 +18,17 @@ Record order, feature vocabulary and numerical feature order were verified. Naiv
 
 ## Compatibility
 
-Main scikit-learn version: 1.9.1. Logistic Regression uses a separate scikit-learn 1.8.0 environment.
+All models, including Logistic Regression, use the same scikit-learn 1.9.1 environment.
 
-Version mismatches are marked as provisional and must be resolved before final submission.
+Serialized model versions are checked against the runtime environment. Any version mismatch is reported in the evaluation audit.
 
 | target | model | serialized_sklearn_version | runtime_sklearn_version | status |
 |---|---|---|---|---|
-| queue | Logistic Regression | 1.8.0 | 1.8.0 | MATCHED_VERSION |
+| queue | Logistic Regression | 1.9.1 | 1.9.1 | MATCHED_VERSION |
 | queue | Linear SVM | 1.9.1 | 1.9.1 | MATCHED_VERSION |
 | queue | Multinomial Naive Bayes | 1.9.1 | 1.9.1 | MATCHED_VERSION |
 | queue | Random Forest | 1.9.1 | 1.9.1 | MATCHED_VERSION |
-| priority | Logistic Regression | 1.8.0 | 1.8.0 | MATCHED_VERSION |
+| priority | Logistic Regression | 1.9.1 | 1.9.1 | MATCHED_VERSION |
 | priority | Linear SVM | 1.9.1 | 1.9.1 | MATCHED_VERSION |
 | priority | Multinomial Naive Bayes | 1.9.1 | 1.9.1 | MATCHED_VERSION |
 | priority | Random Forest | 1.9.1 | 1.9.1 | MATCHED_VERSION |
@@ -43,7 +43,7 @@ Failed evaluations: 0.
 |---|---|---|---|---|---|---|---|---|
 | Linear SVM | 0.3938 | 0.3718 | 0.3453 | 0.3538 | 0.3930 | 0.3355 | 0.0183 | MATCHED_VERSION |
 | Random Forest | 0.4183 | 0.5264 | 0.3321 | 0.3512 | 0.4040 | 0.3229 | 0.0283 | MATCHED_VERSION |
-| Logistic Regression | 0.3930 | 0.3870 | 0.3329 | 0.3466 | 0.3912 | 0.3345 | 0.0121 | MATCHED_VERSION |
+| Logistic Regression | 0.3961 | 0.3946 | 0.3353 | 0.3499 | 0.3944 | 0.3338 | 0.0161 | MATCHED_VERSION |
 | Multinomial Naive Bayes | 0.3834 | 0.3437 | 0.3288 | 0.3282 | 0.3837 | 0.3074 | 0.0209 | MATCHED_VERSION |
 
 Highest observed test Macro F1: **Linear SVM (0.3538)**.
@@ -58,22 +58,22 @@ Selected model test Macro F1: 0.3538; change from CV: +0.0183.
 
 - Linear SVM: weakest class Sales and Pre-Sales (F1=0.168, recall=0.155, support=116); strongest class Billing and Payments (F1=0.700). Most frequent error: Product Support (25 records).
 - Random Forest: weakest class Sales and Pre-Sales (F1=0.120, recall=0.069, support=116); strongest class Billing and Payments (F1=0.664). Most frequent error: Customer Service (37 records).
-- Logistic Regression: weakest class Sales and Pre-Sales (F1=0.157, recall=0.129, support=116); strongest class Billing and Payments (F1=0.714). Most frequent error: Product Support (32 records).
+- Logistic Regression: weakest class Sales and Pre-Sales (F1=0.166, recall=0.138, support=116); strongest class Billing and Payments (F1=0.714). Most frequent error: Product Support (34 records).
 - Multinomial Naive Bayes: weakest class General Inquiry (F1=0.105, recall=0.111, support=54); strongest class Billing and Payments (F1=0.708). Most frequent error: Product Support (14 records).
 
 Mean class F1 across evaluated models:
 
 | class | support | mean_f1 |
 |---|---|---|
-| Sales and Pre-Sales | 116.0000 | 0.1432 |
-| General Inquiry | 54.0000 | 0.1760 |
-| Human Resources | 80.0000 | 0.1836 |
-| IT Support | 464.0000 | 0.2670 |
-| Returns and Exchanges | 200.0000 | 0.2721 |
-| Product Support | 716.0000 | 0.3118 |
-| Customer Service | 567.0000 | 0.3366 |
-| Technical Support | 1140.0000 | 0.4658 |
-| Service Outages and Maintenance | 157.0000 | 0.5969 |
+| Sales and Pre-Sales | 116.0000 | 0.1454 |
+| General Inquiry | 54.0000 | 0.1767 |
+| Human Resources | 80.0000 | 0.1839 |
+| IT Support | 464.0000 | 0.2673 |
+| Returns and Exchanges | 200.0000 | 0.2735 |
+| Product Support | 716.0000 | 0.3127 |
+| Customer Service | 567.0000 | 0.3373 |
+| Technical Support | 1140.0000 | 0.4668 |
+| Service Outages and Maintenance | 157.0000 | 0.5974 |
 | Billing and Payments | 379.0000 | 0.6967 |
 
 ## Priority Results
@@ -118,7 +118,7 @@ Macro F1 gives equal importance to each class. Accuracy and weighted F1 can favo
 
 The leakage checks cover recorded groups, source IDs and exact processed text, but do not establish that all semantic near-duplicates are absent.
 
-Successful loading and deterministic predictions do not guarantee cross-version equivalence. Provisional results require matching scikit-learn versions.
+Successful loading and deterministic predictions do not guarantee cross-version equivalence. This evaluation uses one runtime scikit-learn version for all models.
 
 No model configuration or hyperparameter was changed using test results.
 
@@ -126,6 +126,6 @@ No model configuration or hyperparameter was changed using test results.
 
 Run from the project root:
 
-`python Evaluation/evaluate_models.py`
+`.venv-linux/bin/python Evaluation/evaluate_models.py`
 
 Input hashes, artifact hashes, record order and compatibility information are recorded in evaluation_manifest.json.

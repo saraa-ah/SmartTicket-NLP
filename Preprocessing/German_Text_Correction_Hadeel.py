@@ -78,7 +78,7 @@ import pandas as pd
 # ==================================================
 
 ROOT = Path(__file__).resolve().parent.parent
-PROCESSED = ROOT / "Data" / "Processed"
+PROCESSED = ROOT / "Rerun_Results" / "Data" / "Processed"
 
 def resolve_dataset(stem):
     candidates = [
@@ -105,7 +105,7 @@ TRAIN_IN = resolve_dataset("train_Hadeel")
 TEST_IN = resolve_dataset("test_Hadeel")
 TRAIN_OUT = PROCESSED / "train_Hadeel_english_corrected.csv.gz"
 TEST_OUT = PROCESSED / "test_Hadeel_english_corrected.csv"
-REPORT = ROOT / "Reports" /"Preprocessing"/ "German_Text_Correction_Hadeel.md"
+REPORT = ROOT / "Rerun_Results" / "Reports" /"Preprocessing"/ "German_Text_Correction_Hadeel.md"
 
 CLEANING_SCRIPT = ROOT / "Preprocessing" / "Text_Cleaning_Safa.py"
 PREPARATION_SCRIPT = ROOT / "Preprocessing" / "Dataset_Preparation_Hadeel.py"
@@ -1353,7 +1353,7 @@ def jaccard_scan(originals, corrected, changed):
     return rows
 
 
-def run_validation(originals, corrected, changed, log, failures, cleaning, validation,
+def run_validation(originals, corrected, changed, log, failures, cleaning, validation, preparation,
                    nlp_done, guard):
     checks = Checks()
     ids_all = {s: set(map(int, f[ID])) for s, f in corrected.items()}
@@ -1376,8 +1376,8 @@ def run_validation(originals, corrected, changed, log, failures, cleaning, valid
     checks.add("Train and test share no group_id", not shared_groups, f"{len(shared_groups)} shared")
     for s in ("train", "test"):
         v = corrected[s]
-        checks.add(f"{s}: queue values valid", v["queue"].isin(validation.EXPECTED_QUEUES).all())
-        checks.add(f"{s}: priority values valid", v["priority"].isin(validation.EXPECTED_PRIORITIES).all())
+        checks.add(f"{s}: queue values valid", v["queue"].isin(preparation.EXPECTED_QUEUES).all())
+        checks.add(f"{s}: priority values valid", v["priority"].isin(preparation.EXPECTED_PRIORITIES).all())
 
     # ---- B. corrections ----
     checks.add("All correction entries applied without failure", not failures,
@@ -2072,7 +2072,7 @@ def main(argv=None):
             nlp_done = True
 
     checks, residual = run_validation(originals, corrected, changed, log, failures, cleaning, validation,
-                                      nlp_done, guard)
+                                      preparation, nlp_done, guard)
 
     if nlp_done:
         for s in ("train", "test"):
@@ -2145,4 +2145,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if TRAIN_OUT.exists() or TEST_OUT.exists() or REPORT.exists():
+        raise FileExistsError("Refusing to overwrite existing Rerun_Results outputs.")
     sys.exit(main())
