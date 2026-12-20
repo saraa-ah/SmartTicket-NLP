@@ -1,8 +1,8 @@
 # Final EDA Report — Hadeel
 
 ## 1. Data Description
-- Train: 15497 tickets (`train_Hadeel_english_corrected.csv.gz`); Test: 3873 tickets (`test_Hadeel_model_ready.csv`); total: 19370.
-- Train and test were combined temporarily in memory for descriptive analysis only. The combined file was not saved and the original files were not modified.
+- Dataset lineage: `Data/rowdata.csv` starts with 28,587 raw records and 16 original columns; Stage 1 language filtering yields 19,371 English candidates with 23 columns (+7 traceability/language-detection columns); after Stage 4 grouping/splitting, German correction, and manual exclusion of test `source_row_id = 9697`, the final modeling dataset contains 19,370 records (Train: 15,497 tickets in `train_Hadeel_english_corrected.csv.gz`; Test: 3,873 tickets in `test_Hadeel_model_ready.csv`; 31 stored columns plus temporary in-memory `dataset_split`). Original dataset source URL, title, and license are not recorded in the repository and remain unverified.
+- Train and test were combined temporarily in memory for descriptive analysis only. The combined file was not saved and the original files were not modified. The held-out test set was excluded from classifier training, transformation fitting, hyperparameter tuning, and model selection, while participating in documented preprocessing and descriptive validation activities.
 - Columns: subject, body, answer, type, queue, priority, language, version, tag_1, tag_2, tag_3, tag_4, tag_5, tag_6, tag_7, tag_8, source_row_id, predicted_language, detection_confidence, english_confidence, language_filter_category, filter_reason, detection_evidence, cleaned_subject, cleaned_body, cleaned_text, tokens, lemmatized_text, processed_text, group_id, label_conflict_group, dataset_split.
 - Missing/blank cells (all columns): 69111; exact duplicate rows including IDs: 0; empty processed texts: 0.
 - Missing/blank-cell counts by column (blank values are preserved by `keep_default_na=False`, so `isna()` alone would undercount them):
@@ -199,7 +199,7 @@ Potential impact on models: with imbalanced targets, accuracy can look high whil
   - Department conflict only: 30
   - Priority conflict only: 18
   - Both department and priority: 95
-- These counts summarize Stage-4 `group_id` and `label_conflict_group` fields, not new similarity discovery. Historical Stage-4 reference (before final test filtering): 29 queue-only, 18 priority-only, 98 both, 145 groups and 1,170 tickets; differences are reported and require investigation; their cause has not been established.
+- These counts summarize Stage-4 `group_id` and `label_conflict_group` fields, not new similarity discovery. Current preprocessing (`Reports/Preprocessing/Dataset_Preparation_Hadeel.md`) and EDA reports agree on 143 groups and 1,188 tickets (30 queue-only, 18 priority-only, 95 both). Historical Stage-4 reference (`Archive/Dataset_Preparation_Hadeel.md`): 29 queue-only, 18 priority-only, 98 both, 145 groups and 1,170 tickets; this historical discrepancy remains unresolved and its cause has not been established.
 - Conflict-type subtotal matches flagged group total: True.
 - **Why the original labels were kept unchanged:** we do not have the original labelling criteria or any reliable reference that determines which label is correct for a conflicting group. Changing or removing labels would introduce our own assumptions. The conflicts are documented here and should be considered when interpreting model errors.
 

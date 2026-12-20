@@ -18,10 +18,10 @@
 
 | Metric | Value |
 |---|---:|
-| Initial Records | 19,371 |
-| Initial Features | 23 |
+| Initial Records (Stage 1 English candidates) | 19,371 |
+| Stage 1 Input Columns (16 original raw + 7 language-filtering) | 23 |
 | Final Records | 19,371 |
-| Final Features | 23 |
+| Final Columns | 23 |
 ---
 
 ## 2. Exact Duplicate Analysis

@@ -23,7 +23,7 @@ The following existing project files were used:
 - `Models/Shared/queue_cv_splits.npz`
 - `Models/Shared/priority_cv_splits.npz`
 
-The held-out test dataset contains 3,873 tickets and was not used during model training, hyperparameter selection, or cross-validation.
+The held-out test dataset contains 3,873 tickets (final modeling total: 19,370 tickets). It was excluded from classifier training, transformation fitting, hyperparameter tuning, and model selection, while participating in documented preprocessing and descriptive validation activities prior to final held-out evaluation.
 
 ## 3. Data Validation
 
@@ -81,7 +81,7 @@ The Priority classifier additionally uses five numerical features:
 - `body_length`
 - `has_subject`
 
-StandardScaler was used to maintain consistency with the existing feature engineering configuration.
+`StandardScaler` was fitted locally within each training fold to maintain consistency with the existing feature engineering configuration (whereas Multinomial Naive Bayes uses clipped `MinMaxScaler` to keep Priority inputs non-negative).
 
 ## 5. Random Forest Classifier
 
@@ -116,7 +116,7 @@ The search was limited to these three configurations and does not represent exha
 
 ## 7. Cross-Validation Methodology
 
-The existing shared three-fold Stratified Group Cross-Validation splits were used for both classification targets.
+Separate target-specific three-fold Stratified Group Cross-Validation splits (`Models/Shared/queue_cv_splits.npz` and `Models/Shared/priority_cv_splits.npz`) were reused across all four model families within each classification target.
 
 No new cross-validation splits were generated.
 
@@ -154,7 +154,7 @@ Precomputed full-training TF-IDF matrices and previously fitted full-training sc
 
 Group separation was verified to prevent related tickets from appearing in both training and validation partitions.
 
-The held-out test dataset remained excluded throughout this stage.
+The held-out test dataset was excluded from classifier training, transformation fitting, hyperparameter tuning, and CV model selection throughout this stage (having been involved only in documented preprocessing and descriptive validation activities).
 
 ## 9. Experimental Results
 
@@ -248,7 +248,7 @@ This verification confirms serialization consistency and is not a measure of gen
 
 The implementation uses Python, NumPy, pandas, scikit-learn, and joblib.
 
-Install the project dependencies from the repository root:
+Select **Python 3.13** (`3.13.18` validated runtime) before creating a virtual environment, then install the authoritative root dependencies from the repository root:
 
 `python -m pip install -r requirements.txt`
 
@@ -287,12 +287,14 @@ loaded and tested in the following local environment:
 
 | Dependency | Version |
 |---|---|
-| Python | 3.12.4 |
+| Python | 3.13.18 |
 | scikit-learn | 1.9.1 |
 | joblib | 1.6.0 |
 | NumPy | 2.5.3 |
 | pandas | 3.0.5 |
 | SciPy | 1.18.1 |
+
+*(Note: An earlier local smoke test used Python 3.12.4; the authoritative final pipeline runtime recorded in `Evaluation/evaluation_manifest.json` and `Reports/Model_Pipeline/model_pipeline.log` is Python 3.13.18 with the package versions above.)*
 
 Both saved models passed independent loading and
 prediction smoke tests.
