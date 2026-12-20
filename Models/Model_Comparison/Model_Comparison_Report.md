@@ -2,13 +2,13 @@
 
 ## Methodology
 
-The four models were compared using their existing cross-validation results. No retraining was performed and no test data was accessed.
+The four models were compared using their existing cross-validation results across separate target-specific three-fold stratified group-aware CV splits (`Models/Shared/queue_cv_splits.npz` and `Models/Shared/priority_cv_splits.npz`), reused by all four model families within each target. No retraining was performed and the held-out test set was excluded from training, transformation fitting, hyperparameter tuning, and model selection (while participating in documented preprocessing and descriptive validation).
 
-Macro F1 was the primary selection metric. All means and population standard deviations (ddof=0) were recalculated from the three saved folds.
+Macro F1 was the primary selection metric. All means and population standard deviations (ddof=0) were recalculated from the three saved folds per target.
 
 Queue uses unigram and bigram TF-IDF. Priority uses the same text representation with five numerical features.
 
-The original training scripts use fold-local TF-IDF and scaling. Logistic Regression, Linear SVM and Random Forest use balanced class weights. Naive Bayes uses non-negative MinMax features and uniform class priors.
+The original training scripts fit TF-IDF and numerical scalers locally inside each training fold. Logistic Regression, Linear SVM and Random Forest use balanced class weights and `StandardScaler` for Priority numerical features. Multinomial Naive Bayes uses clipped `MinMaxScaler(feature_range=(0, 1), clip=True)` to preserve non-negative Priority features and uniform class priors.
 
 ## Validation Audit
 

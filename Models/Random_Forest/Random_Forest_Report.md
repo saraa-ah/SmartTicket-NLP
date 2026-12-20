@@ -29,9 +29,11 @@ The following existing project files were used:
 -   `Models/Shared/queue_cv_splits.npz`
 -   `Models/Shared/priority_cv_splits.npz`
 
-The held-out test dataset contains 3,873 tickets. It was kept separate
-from model training, hyperparameter selection, and cross-validation, and
-was used only for final evaluation.
+The held-out test dataset contains 3,873 tickets (final modeling total:
+19,370 tickets). It was excluded from classifier training,
+transformation fitting, hyperparameter tuning, and model selection,
+while participating in documented preprocessing and descriptive
+validation activities prior to final held-out evaluation.
 
 ## 3. Data Validation
 
@@ -91,8 +93,10 @@ The Priority classifier additionally uses five numerical features:
 -   `body_length`
 -   `has_subject`
 
-StandardScaler was used to maintain consistency with the existing
-feature engineering configuration.
+`StandardScaler` was fitted locally within each training fold to
+maintain consistency with the existing feature engineering configuration
+(whereas Multinomial Naive Bayes uses clipped `MinMaxScaler` to keep
+Priority inputs non-negative).
 
 ## 5. Random Forest Classifier
 
@@ -136,11 +140,10 @@ represent exhaustive hyperparameter optimization.
 
 ## 7. Cross-Validation Methodology
 
-The existing shared three-fold Stratified Group Cross-Validation splits
-were used for both classification targets.
-
-The shared group-aware cross-validation splits were generated once by
-the model pipeline and reused consistently across the classifiers.
+Separate target-specific three-fold Stratified Group Cross-Validation
+splits (`Models/Shared/queue_cv_splits.npz` and
+`Models/Shared/priority_cv_splits.npz`) were generated once per target
+and reused across all four model families within each target.
 
 Each configuration was evaluated across three folds for each target.
 
@@ -185,9 +188,10 @@ full-training scalers were not used during cross-validation.
 Group separation was verified to prevent related tickets from appearing
 in both training and validation partitions.
 
-The held-out test dataset was excluded from cross-validation, feature
-fitting, and hyperparameter selection. It was used only for the final
-held-out evaluation after model training.
+The held-out test dataset was excluded from classifier training,
+transformation fitting, hyperparameter tuning, and CV model selection
+(having been involved only in documented preprocessing and descriptive
+validation prior to final held-out evaluation).
 
 ## 9. Experimental Results
 
@@ -317,7 +321,9 @@ measure of generalization performance.
 
 The implementation uses Python, NumPy, pandas, scikit-learn, and joblib.
 
-Install the project dependencies from the repository root:
+Select **Python 3.13** (`3.13.18` validated runtime) before creating a
+virtual environment, then install the authoritative root dependencies
+from the repository root:
 
 `python -m pip install -r requirements.txt`
 

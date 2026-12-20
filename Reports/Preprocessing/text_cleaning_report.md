@@ -4,9 +4,9 @@
 
 **Stage:** 3 — Text Cleaning
 
-**Input:** `Data/Processed/duplicates_missing_processed.csv`
+**Input:** `Rerun_Results/Data/Processed/duplicates_missing_processed_Remas.csv` (canonical copy: `Data/Processed/duplicates_missing_processed_Remas.csv`)
 
-**Output:** `Data/Processed/text_cleaning_processed.csv.gz`
+**Output:** `Rerun_Results/Data/Processed/text_cleaning_processed_Safa.csv.gz` (differently named canonical file under `Data/Processed/`: `Data/Processed/text_cleaning_processed.csv_Safa.gz`)
 
 ## Dataset Overview
 
@@ -14,7 +14,7 @@
 |---|---:|
 | Input Rows | 19,371 |
 | Output Rows | 19,371 |
-| Original Columns | 23 |
+| Input Columns (16 original raw + 7 Stage 1 columns) | 23 |
 | Output Columns | 26 |
 | Added Columns | 3 |
 | Removed Rows | 0 |
