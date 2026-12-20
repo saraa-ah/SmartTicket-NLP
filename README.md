@@ -16,13 +16,44 @@ SmartTicket-NLP implements and evaluates a reproducible NLP classification workf
 
 The project covers data preprocessing, exploratory data analysis (EDA), feature engineering, group-aware cross-validation, four-model comparison, and final held-out test evaluation.
 
+### End-to-End Project Workflow
+
+The project follows this sequence:
+
+1. **Raw Dataset** — Load the original multilingual support-ticket dataset.
+2. **Language Filtering (Sara)** — Detect languages and retain English candidates.
+3. **Duplicate and Missing-Value Handling (Remas)** — Inspect duplicates and standardize missing values.
+4. **Text Cleaning (Safa)** — Clean and normalize ticket subjects and bodies.
+5. **NLP Data Preparation (Hadeel)** — Perform tokenization, stop-word handling, and lemmatization to prepare NLP-ready text.
+6. **Additional Preprocessing and Validation (Hadeel)** — Perform German text correction, approved manual test-ticket exclusion, and final preprocessing validation.
+7. **Exploratory Data Analysis (Raneem)** — Analyze the prepared dataset, target distributions, text characteristics, and label-conflict groups.
+8. **Feature Engineering** — Build and evaluate TF-IDF and numerical features, then integrate the selected representations.
+9. **Modeling** — Train and compare Logistic Regression, Linear SVM, Multinomial Naive Bayes, and Random Forest using group-aware cross-validation.
+10. **Final Evaluation** — Evaluate the selected models on the held-out test set.
+
+Pipeline integration and orchestration were coordinated by Hadeel. The application was developed collaboratively by all five team members, followed by final project documentation and presentation.
+
+---
+
 ## 2. Dataset
 
 The project starts from a multilingual support-ticket CSV dataset ([`Data/rowdata.csv`](Data/rowdata.csv)).
 
-### Dataset Source and License
+### Dataset Source
 
-Internal preprocessing documentation ([`Reports/Preprocessing/Dataset_Preparation_Hadeel.md`](Reports/Preprocessing/Dataset_Preparation_Hadeel.md)) notes that the dataset was obtained from an external source and that original annotation guidelines and ground-truth decision rules are unavailable. No original dataset title, source URL, author, or license is recorded in the repository metadata or documentation; accordingly, the dataset source and license could not be verified from repository files.
+The original multilingual support-ticket dataset is **Customer IT Support - Ticket Dataset**, published on Kaggle by **Tobias Bueck**.
+
+- **Platform:** Kaggle
+- **Publisher:** Tobias Bueck
+- **Dataset URL:** https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets
+- **Original file:** `aa_dataset-tickets-multi-lang-5-2-50-version.csv`
+- **Original dataset size:** 28,587 records and 16 columns.
+
+The repository's `Data/rowdata.csv` is the raw dataset used as the starting point for this project.
+
+The original dataset source is identified above. However, the original annotation guidelines and ground-truth decision rules are not available in the project materials. Therefore, the project preserves the supplied `queue` and `priority` labels rather than attempting to reinterpret them.
+
+For licensing and reuse conditions, refer to the license information displayed on the original Kaggle dataset page. This README does not make an independent license claim.
 
 ### Dataset Dimensions
 
@@ -47,7 +78,7 @@ Post-resolution and audit-only columns (such as `answer`, `type`, `tag_1`–`tag
 
 ### Dataset Preparation and Holdout Test Set Usage
 
-The preprocessing workflow runs seven sequential stages:
+The preprocessing portion of the overall project workflow runs seven sequential stages:
 
 1. Language detection and English-language filtering using Lingua.
 2. Duplicate and missing-value inspection and handling.
@@ -67,6 +98,8 @@ The held-out test set was excluded from:
 - Cross-validation-based model selection.
 
 To maintain methodological transparency, the held-out test set was not completely untouched across every non-modeling stage. Documented activities involving the test set include: reviewed dictionary-based German text correction (60 test tickets updated alongside 240 training tickets), descriptive EDA summaries of label distributions and conflict counts (whereas text-length, vocabulary, and frequent-word analyses used training data only), cross-split similarity validation, transform-only application of training-fitted feature pipelines, and the approved manual exclusion of `source_row_id = 9697`. These documented preprocessing, audit, and transform-only steps are distinct from direct classifier training or hyperparameter-selection leakage. Final test scoring was executed only after cross-validation-based model selection was frozen in [`Models/Model_Comparison/cv_selection.json`](Models/Model_Comparison/cv_selection.json).
+
+---
 
 ## 3. Project Structure
 
@@ -162,6 +195,8 @@ SmartTicket-NLP/
 - **`Evaluation/`:** Canonical final held-out test evaluation script, comparison tables, per-class classification reports, confusion matrices, compatibility audit, and SHA-256 manifest.
 - **`Archive/`:** Historical backups of earlier runs and archived preprocessing files.
 
+---
+
 ## 4. Technologies and Libraries
 
 Verified active runtime libraries used across repository Python scripts and pinned in [`requirements.txt`](requirements.txt):
@@ -189,6 +224,8 @@ Verified active runtime libraries used across repository Python scripts and pinn
 - Target-specific stratified group-aware cross-validation
 - Supervised multi-class classification and held-out evaluation
 
+---
+
 ## 5. Preprocessing
 
 The preprocessing stage prepares [`Data/rowdata.csv`](Data/rowdata.csv) for English-only NLP modeling while preserving traceability via `source_row_id`.
@@ -202,6 +239,8 @@ The preprocessing stage prepares [`Data/rowdata.csv`](Data/rowdata.csv) for Engl
 - **German Text Correction (`German_Text_Correction_Hadeel.py`):** Applies 421 reviewed token-exact dictionary replacements across 106 distinct German/hybrid expressions affecting 300 tickets (240 training, 60 test) and resynchronizes derived spaCy columns without changing labels, groups, or split membership.
 - **Manual Test Exclusion (`Exclude_Manual_Test_Ticket.py`):** Removes the approved manual exception `source_row_id = 9697` from the corrected test set (3,874 → 3,873 test rows), leaving the training set unchanged (15,497 rows).
 - **Final Validation (`Validate_Preprocessing_Hadeel.py`):** Performs read-only integrity, schema, alignment, German-correction, and cross-split similarity checks (`42 PASS`, `1 WARNING`, `0 FAIL`).
+
+---
 
 ## 6. Exploratory Data Analysis (EDA)
 
@@ -232,6 +271,8 @@ Current preprocessing ([`Reports/Preprocessing/Dataset_Preparation_Hadeel.md`](R
 - Exact identical texts carrying different labels: `0`.
 - Original labels were kept unchanged because the dataset's original annotation guidelines are unavailable.
 - The historical Stage 4 reference (`145` groups and `1,170` tickets, recorded in `Archive/Dataset_Preparation_Hadeel.md`) differs from the current observed preprocessing and EDA results (`143` groups and `1,188` tickets). This discrepancy remains unreconciled and its cause has not been established.
+
+---
 
 ## 7. Feature Engineering
 
@@ -277,6 +318,8 @@ During final model training:
 
 Final model training scripts do **not** run cross-validation on pre-fitted full-training matrices from `Features/Safa/`; instead, they load `processed_text`, aligned numerical features from `Features/Remas/extra_features_train.csv` (for Priority), target labels, and the saved target-specific CV splits, fitting TF-IDF and numerical scalers independently inside each training fold.
 
+---
+
 ## 8. Model Training and Selection
 
 The modeling stage evaluates four supervised machine learning model families for both targets using the feature configurations selected in Task 5:
@@ -316,6 +359,8 @@ Model selection is based strictly on mean cross-validation Macro F1 across the t
 | Queue | Linear SVM | 0.335497 | 0.011190 |
 | Priority | Logistic Regression | 0.424202 | 0.002203 |
 
+---
+
 ## 9. Model Evaluation
 
 In the recorded final pipeline run, after CV-based model selection was frozen, all eight saved final models (fitted on the full 15,497-record training set) were evaluated on the 3,873 held-out test records by [`Evaluation/evaluate_models.py`](Evaluation/evaluate_models.py). Outputs are saved in [`Evaluation/test_comparison.csv`](Evaluation/test_comparison.csv), [`Evaluation/evaluation_manifest.json`](Evaluation/evaluation_manifest.json), and [`Evaluation/Evaluation_Report.md`](Evaluation/Evaluation_Report.md).
@@ -350,6 +395,8 @@ The CV-selected models (also achieving the highest observed test Macro F1 for th
 
 Held-out test results are reported strictly for final descriptive evaluation and were not used to select models or tune hyperparameters.
 
+---
+
 ## 10. Class Imbalance
 
 The dataset exhibits strong class imbalance for Queue classification and mild imbalance for Priority classification (computed on the final 19,370-record modeling dataset in [`Reports/EDA/Final_EDA_Report_Hadeel.md`](Reports/EDA/Final_EDA_Report_Hadeel.md)):
@@ -360,6 +407,8 @@ The dataset exhibits strong class imbalance for Queue classification and mild im
 | Priority | 3 | medium (7,849; 40.52%) | low (3,996; 20.63%) | 1.96:1 |
 
 Macro F1 is used as the primary model-selection and evaluation metric because it weights every class equally, whereas Accuracy and Weighted F1 can be dominated by majority classes. Logistic Regression, Linear SVM, and Random Forest use `class_weight='balanced'`; Multinomial Naive Bayes uses uniform class priors (`fit_prior=False`) in its selected configurations.
+
+---
 
 ## 11. Reproducibility and Runtime Environment
 
@@ -436,6 +485,8 @@ python run_unified_pipeline.py
 - [`Reports/Model_Pipeline/model_pipeline.log`](Reports/Model_Pipeline/model_pipeline.log) records a completed model-training, CV comparison, and held-out test evaluation run (Python `3.13.18` in WSL/Linux, 8/8 `MATCHED_VERSION` evaluations, exit code `0`).
 - Preprocessing, EDA, and feature-engineering reports under `Reports/` and `Rerun_Results/Reports/` document completed stage runs with matching schemas and metrics. (No `unified_pipeline.log` is committed in `Reports/Model_Pipeline/`.)
 
+---
+
 ## 12. Validation and Data Integrity
 
 ### Evidence Recorded in Project Reports and Manifests
@@ -455,6 +506,8 @@ Read-only verification checks executed directly against repository files (withou
 - Verified `Models/Shared/queue_cv_splits.npz` and `Models/Shared/priority_cv_splits.npz`: Queue and Priority fold indices are distinct, and all 6 target/fold partitions have `0` group overlap and `0` row overlap.
 - Verified SHA-256 digests against saved manifests: `Data/rowdata.csv`, `Data/Processed/train_Hadeel_english_corrected.csv.gz`, and all 8 serialized `.joblib` model artifacts matched exact raw-byte SHA-256 digests; `test_id_order_sha256` matched; all text CSV/JSON inputs tracked in `evaluation_manifest.json` (4 files) and `cv_selection.json` (13 files) matched their recorded SHA-256 digests only after LF line-ending normalization on this Windows CRLF checkout (reflecting the WSL/Linux LF environment used when manifests were generated). **Line-ending limitation:** [`Evaluation/evaluate_models.py`](Evaluation/evaluate_models.py) (`sha()` and `frozen_inputs()`, lines 72–73 and 419–428) compares raw-byte SHA-256 digests without line-ending normalization; therefore, LF-normalized text matches during this documentation audit do **not** guarantee that `evaluate_models.py` will accept a Windows CRLF checkout.
 
+---
+
 ## 13. Scientific Limitations
 
 SmartTicket-NLP is an academic NLP classification study with experimentally evaluated baseline and classical ML models, and its results must be interpreted in light of the following limitations:
@@ -465,9 +518,17 @@ SmartTicket-NLP is an academic NLP classification study with experimentally eval
 - **Logistic Regression overfitting:** Diagnostic train-vs-validation fold checks in [`Models/Model_One/reports/Model_One_Report.md`](Models/Model_One/reports/Model_One_Report.md) documented large Macro F1 overfitting gaps for the selected Logistic Regression settings: **66.11 percentage points** for Queue (`C=10.0`: `99.49%` training vs. `33.38%` validation) and **49.71 percentage points** for Priority (`C=1.0`: `92.13%` training vs. `42.42%` validation).
 - **Residual near-duplicate similarity warning:** While exact cross-split duplicates and frozen Stage 4 grouping links (`>= 0.70`) were prevented from crossing train/test, independent `cleaned_body` `(1, 2)`-gram screening flagged 2 of 3,873 test tickets at cosine `>= 0.90`. This remains an open heuristic review warning (not confirmed leakage), and lexical checks cannot rule out semantic paraphrases.
 - **Unreconciled historical label-conflict discrepancy:** Current preprocessing and EDA reports agree on `143` conflicting-label groups (`1,188` tickets), whereas an archived Stage 4 reference reported `145` groups (`1,170` tickets). The cause of this historical discrepancy has not been established, and unresolved label disagreements within similar-ticket groups may introduce ambiguity into both training and evaluation.
-- **Unverified dataset provenance and license:** Original dataset source metadata and license terms are not documented in the repository.
 
-## 14. Project Status
+---
+
+## 14. Dataset Reference
+
+Bueck, T. *Customer IT Support - Ticket Dataset*. Kaggle.  
+https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets
+
+---
+
+## 15. Project Status
 
 The following academic project stages have been completed and archived in the repository:
 
