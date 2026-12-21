@@ -1,6 +1,6 @@
-SmartTicket-NLP model pipeline started: 2026-12-19T18:08:52.863043+03:00
-Project root: /mnt/c/Users/hadee/SmartTicket-NLP-Test
-Python: /mnt/c/Users/hadee/SmartTicket-NLP-Test/.venv-linux/bin/python (3.13.18)
+SmartTicket-NLP model pipeline started: 2026-12-21T22:02:20.699124+03:00
+Project root: C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed
+Python: C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed\.venv\Scripts\python.exe (3.13.15)
 Input validation PASS: train=15497, test=3873; IDs, numeric features, and feature-matrix rows align.
 
 ============================================================================
@@ -19,7 +19,7 @@ priority split validation: PASS
 
 All CV splits generated successfully.
 
-Exit code: 0 | elapsed: 10.7s
+Exit code: 0 | elapsed: 8.5s
 
 ============================================================================
 Model One - Logistic Regression
@@ -34,72 +34,72 @@ priority fold 3: 10332 training / 5165 validation, no overlap
 queue fold 1 C=0.01 iterations=4 macro F1=0.208815
 queue fold 1 C=0.1 iterations=16 macro F1=0.265392
 queue fold 1 C=1 iterations=87 macro F1=0.321835
-queue fold 1 C=10 iterations=155 macro F1=0.335160
+queue fold 1 C=10 iterations=152 macro F1=0.336280
 queue fold 2 C=0.01 iterations=4 macro F1=0.233764
 queue fold 2 C=0.1 iterations=17 macro F1=0.283060
-queue fold 2 C=1 iterations=63 macro F1=0.345057
-queue fold 2 C=10 iterations=128 macro F1=0.343994
+queue fold 2 C=1 iterations=66 macro F1=0.344244
+queue fold 2 C=10 iterations=151 macro F1=0.344454
 queue fold 3 C=0.01 iterations=4 macro F1=0.221564
 queue fold 3 C=0.1 iterations=17 macro F1=0.266670
-queue fold 3 C=1 iterations=81 macro F1=0.324896
-queue fold 3 C=10 iterations=159 macro F1=0.322234
+queue fold 3 C=1 iterations=73 macro F1=0.323238
+queue fold 3 C=10 iterations=144 macro F1=0.321478
 priority fold 1 C=0.01 iterations=14 macro F1=0.407525
 priority fold 1 C=0.1 iterations=46 macro F1=0.427913
-priority fold 1 C=1 iterations=181 macro F1=0.426718
-priority fold 1 C=10 iterations=288 macro F1=0.425495
-priority fold 2 C=0.01 iterations=15 macro F1=0.371531
-priority fold 2 C=0.1 iterations=63 macro F1=0.406432
-priority fold 2 C=1 iterations=148 macro F1=0.424534
-priority fold 2 C=10 iterations=248 macro F1=0.418715
-priority fold 3 C=0.01 iterations=15 macro F1=0.365018
-priority fold 3 C=0.1 iterations=57 macro F1=0.419871
-priority fold 3 C=1 iterations=189 macro F1=0.421352
-priority fold 3 C=10 iterations=333 macro F1=0.425257
-Verified best_queue_logistic_regression.joblib: (15497, 47713), max feature difference 0
-Verified best_priority_logistic_regression.joblib: (15497, 47718), max feature difference 0
+priority fold 1 C=1 iterations=167 macro F1=0.427124
+priority fold 1 C=10 iterations=253 macro F1=0.423584
+priority fold 2 C=0.01 iterations=15 macro F1=0.371537
+priority fold 2 C=0.1 iterations=63 macro F1=0.406563
+priority fold 2 C=1 iterations=176 macro F1=0.425146
+priority fold 2 C=10 iterations=313 macro F1=0.418825
+priority fold 3 C=0.01 iterations=15 macro F1=0.365069
+priority fold 3 C=0.1 iterations=60 macro F1=0.419843
+priority fold 3 C=1 iterations=201 macro F1=0.421874
+priority fold 3 C=10 iterations=283 macro F1=0.425299
+Verified best_queue_logistic_regression.joblib: (15497, 47712), max feature difference 0
+Verified best_priority_logistic_regression.joblib: (15497, 47717), max feature difference 0
   target     C  accuracy_mean  accuracy_std  macro_precision_mean  macro_precision_std  macro_recall_mean  macro_recall_std  macro_f1_mean  macro_f1_std
-priority  0.01       0.396140      0.021365              0.388940             0.015428           0.395469          0.015695       0.381358      0.018693
-priority  0.10       0.430600      0.010947              0.419008             0.009343           0.426917          0.008790       0.418072      0.008861
-priority  1.00       0.444731      0.004812              0.423971             0.002708           0.424866          0.001480       0.424202      0.002203
-priority 10.00       0.450926      0.006336              0.425450             0.003292           0.422353          0.003437       0.423156      0.003142
+priority  0.01       0.396140      0.021365              0.388927             0.015439           0.395467          0.015696       0.381377      0.018677
+priority  0.10       0.430600      0.010947              0.419022             0.009301           0.426911          0.008687       0.418106      0.008802
+priority  1.00       0.445183      0.004753              0.424466             0.002636           0.425398          0.001489       0.424714      0.002165
+priority 10.00       0.450281      0.004824              0.424788             0.002345           0.421758          0.003089       0.422569      0.002739
    queue  0.01       0.265793      0.014541              0.260065             0.009911           0.309565          0.013633       0.221381      0.010186
    queue  0.10       0.310318      0.009246              0.282669             0.006687           0.329372          0.010661       0.271707      0.008045
-   queue  1.00       0.374975      0.005305              0.330697             0.013087           0.339083          0.007256       0.330596      0.010302
-   queue 10.00       0.389559      0.008315              0.387721             0.011511           0.318435          0.004462       0.333796      0.008936
-Selected settings: {'queue': {'C': 10.0, 'mean_macro_f1': 0.3337960582405255, 'std_macro_f1': 0.008935973694973636}, 'priority': {'C': 1.0, 'mean_macro_f1': 0.42420163712299375, 'std_macro_f1': 0.002203188563362596}}
+   queue  1.00       0.374395      0.005853              0.329484             0.012460           0.338508          0.007549       0.329773      0.010249
+   queue 10.00       0.389107      0.009107              0.388027             0.012249           0.318474          0.005088       0.334070      0.009509
+Selected settings: {'queue': {'C': 10.0, 'mean_macro_f1': 0.33407043774846606, 'std_macro_f1': 0.009509131182822761}, 'priority': {'C': 1.0, 'mean_macro_f1': 0.4247144138815307, 'std_macro_f1': 0.0021648876961551477}}
 
-Exit code: 0 | elapsed: 56.7s
+Exit code: 0 | elapsed: 119.0s
 
 ============================================================================
 Model Two - Linear SVM
 ============================================================================
-Project root: /mnt/c/Users/hadee/SmartTicket-NLP-Test
-Training data: /mnt/c/Users/hadee/SmartTicket-NLP-Test/Data/Processed/train_Hadeel_english_corrected.csv.gz
-Numerical features: /mnt/c/Users/hadee/SmartTicket-NLP-Test/Features/Remas/extra_features_train.csv
+Project root: C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed
+Training data: C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed\Data\Processed\train_Hadeel_english_corrected.csv.gz
+Numerical features: C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed\Features\Remas\extra_features_train.csv
 Loading training-only inputs...
 queue: completed 3 folds x 4 C values
 priority: completed 3 folds x 4 C values
 
 Cross-validation summary:
   target     C  accuracy_mean  accuracy_std  macro_precision_mean  macro_precision_std  macro_recall_mean  macro_recall_std  macro_f1_mean  macro_f1_std
-priority  0.01       0.455443      0.007249              0.405064             0.004917           0.394201          0.007672       0.375518      0.012560
-priority  0.10       0.452539      0.005252              0.424397             0.002669           0.418777          0.001418       0.419359      0.000731
-priority  1.00       0.451636      0.003670              0.423644             0.001171           0.419757          0.001864       0.420362      0.001646
-priority 10.00       0.446538      0.002817              0.418230             0.003561           0.414042          0.004218       0.414635      0.004386
+priority  0.01       0.455443      0.007345              0.405066             0.004986           0.394199          0.007803       0.375516      0.012676
+priority  0.10       0.452539      0.005252              0.424336             0.002650           0.418728          0.001474       0.419302      0.000779
+priority  1.00       0.451700      0.003659              0.423715             0.001200           0.419810          0.001925       0.420419      0.001713
+priority 10.00       0.446732      0.002569              0.418483             0.003492           0.414304          0.004146       0.414905      0.004332
    queue  0.01       0.370523      0.004182              0.314053             0.008563           0.324172          0.007169       0.286284      0.006143
-   queue  0.10       0.378653      0.004836              0.314142             0.009534           0.346971          0.011258       0.323984      0.010582
-   queue  1.00       0.380525      0.007748              0.359823             0.019762           0.325156          0.006165       0.335497      0.011190
-   queue 10.00       0.376847      0.004211              0.376171             0.028490           0.305924          0.006002       0.325988      0.011972
+   queue  0.10       0.378783      0.004806              0.314328             0.009374           0.347223          0.011083       0.324183      0.010421
+   queue  1.00       0.380589      0.007801              0.359972             0.019667           0.325282          0.006132       0.335636      0.011126
+   queue 10.00       0.376911      0.003974              0.376261             0.028480           0.305981          0.005967       0.326060      0.011929
 
-SUCCESS: all output files were created in /mnt/c/Users/hadee/SmartTicket-NLP-Test/Models/Model_Two
+SUCCESS: all output files were created in C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed\Models\Model_Two
 
-Exit code: 0 | elapsed: 63.4s
+Exit code: 0 | elapsed: 153.9s
 
 ============================================================================
 Model Three - Multinomial Naive Bayes
 ============================================================================
-Project root: /mnt/c/Users/hadee/SmartTicket-NLP-Test
-Model requirements written to: /mnt/c/Users/hadee/SmartTicket-NLP-Test/Models/Model_Three/requirements.txt
+Project root: C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed
+Model requirements written to: C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed\Models\Model_Three\requirements.txt
 queue | fold 1/3: 21 configurations evaluated.
 queue | fold 2/3: 21 configurations evaluated.
 queue | fold 3/3: 21 configurations evaluated.
@@ -113,35 +113,35 @@ Best configurations:
     "alpha": 0.01,
     "prior_mode": "uniform",
     "fit_prior": false,
-    "mean_accuracy": 0.3780727788377778,
-    "std_accuracy": 0.005374103430330958,
-    "mean_macro_precision": 0.31810400270317385,
-    "std_macro_precision": 0.0077396142620094225,
-    "mean_macro_recall": 0.3116060401638393,
-    "std_macro_recall": 0.0007891605576739337,
-    "mean_macro_f1": 0.30735714201254954,
-    "std_macro_f1": 0.003998031339246044,
+    "mean_accuracy": 0.37813730329254613,
+    "std_accuracy": 0.005365286180923707,
+    "mean_macro_precision": 0.318179923784594,
+    "std_macro_precision": 0.007839391671570878,
+    "mean_macro_recall": 0.3116409441778009,
+    "std_macro_recall": 0.0008202438828409235,
+    "mean_macro_f1": 0.30740358970343834,
+    "std_macro_f1": 0.004051729628684973,
     "alpha_at_search_boundary": false
   },
   "priority": {
     "alpha": 0.01,
     "prior_mode": "uniform",
     "fit_prior": false,
-    "mean_accuracy": 0.44911950041456805,
-    "std_accuracy": 0.004152946934794802,
-    "mean_macro_precision": 0.42287629928442844,
-    "std_macro_precision": 0.002195342784023039,
-    "mean_macro_recall": 0.42157688384614506,
-    "std_macro_recall": 0.004363196255057632,
-    "mean_macro_f1": 0.42154874202935394,
-    "std_macro_f1": 0.0032598776193558795,
+    "mean_accuracy": 0.4492485493241048,
+    "std_accuracy": 0.003990460016829889,
+    "mean_macro_precision": 0.42298525689915895,
+    "std_macro_precision": 0.0020827891132272525,
+    "mean_macro_recall": 0.42168310861776176,
+    "std_macro_recall": 0.004264897178264855,
+    "mean_macro_f1": 0.4216569304804872,
+    "std_macro_f1": 0.0031573125927154776,
     "alpha_at_search_boundary": false
   }
 }
 
-SUCCESS. Outputs saved under /mnt/c/Users/hadee/SmartTicket-NLP-Test/Models/Model_Three (12.29 seconds).
+SUCCESS. Outputs saved under C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed\Models\Model_Three (34.42 seconds).
 
-Exit code: 0 | elapsed: 21.2s
+Exit code: 0 | elapsed: 37.5s
 
 ============================================================================
 Model Four - Random Forest
@@ -159,17 +159,17 @@ Macro F1: 0.3234
 queue | Fold 1 | Config 3
 Macro F1: 0.2905
 queue | Fold 2 | Config 1
-Macro F1: 0.3273
+Macro F1: 0.3241
 queue | Fold 2 | Config 2
-Macro F1: 0.3231
+Macro F1: 0.3245
 queue | Fold 2 | Config 3
-Macro F1: 0.2885
+Macro F1: 0.2869
 queue | Fold 3 | Config 1
-Macro F1: 0.3148
+Macro F1: 0.3132
 queue | Fold 3 | Config 2
-Macro F1: 0.3222
+Macro F1: 0.3269
 queue | Fold 3 | Config 3
-Macro F1: 0.2907
+Macro F1: 0.2900
 
 Training target: priority
 priority | Fold 1 | Config 1
@@ -179,17 +179,17 @@ Macro F1: 0.4073
 priority | Fold 1 | Config 3
 Macro F1: 0.4186
 priority | Fold 2 | Config 1
-Macro F1: 0.4086
+Macro F1: 0.4139
 priority | Fold 2 | Config 2
-Macro F1: 0.4118
+Macro F1: 0.4115
 priority | Fold 2 | Config 3
-Macro F1: 0.4049
+Macro F1: 0.4073
 priority | Fold 3 | Config 1
-Macro F1: 0.4207
+Macro F1: 0.4171
 priority | Fold 3 | Config 2
-Macro F1: 0.4277
+Macro F1: 0.4141
 priority | Fold 3 | Config 3
-Macro F1: 0.4221
+Macro F1: 0.4153
 
 Cross-validation completed.
 
@@ -207,29 +207,29 @@ Model reload verification: PASS
 
 Cross-validation summary:
   target  config_id  mean_accuracy  mean_macro_precision  mean_macro_recall  mean_macro_f1  std_macro_f1  mean_training_time
-priority          1       0.464283              0.433484           0.419416       0.417083      0.005992            3.863812
-priority          2       0.466607              0.434362           0.419189       0.415576      0.008757            6.142178
-priority          3       0.438408              0.414967           0.416028       0.415189      0.007438            1.391942
-   queue          1       0.389817              0.399228           0.307093       0.319050      0.005802            3.679222
-   queue          2       0.401110              0.416575           0.310197       0.322917      0.000518            5.862333
-   queue          3       0.336000              0.287672           0.323307       0.289897      0.000997            1.345074
+priority          1       0.465703              0.433031           0.420427       0.417653      0.003258            9.258937
+priority          2       0.462799              0.429950           0.414890       0.410958      0.002814           14.770716
+priority          3       0.435375              0.413281           0.415114       0.413739      0.004724            3.327165
+   queue          1       0.389946              0.395087           0.306330       0.317487      0.004739            8.739170
+   queue          2       0.400529              0.424976           0.311378       0.324966      0.001449           13.685814
+   queue          3       0.335097              0.287789           0.322528       0.289109      0.001589            2.741800
 
 Random Forest training completed successfully.
 
-Exit code: 0 | elapsed: 97.8s
+Exit code: 0 | elapsed: 224.6s
 
 ============================================================================
 Cross-validation model comparison
 ============================================================================
   target                   model                                                   selected_config  n_folds  mean_accuracy  std_accuracy  mean_macro_precision  std_macro_precision  mean_macro_recall  std_macro_recall  mean_macro_f1  std_macro_f1  cv_rank  selected_by_cv
-priority     Logistic Regression                                                             C=1.0        3       0.444731      0.004812              0.423971             0.002708           0.424866          0.001480       0.424202      0.002203        1            True
-priority Multinomial Naive Bayes                                    alpha=0.01, prior_mode=uniform        3       0.449120      0.004153              0.422876             0.002195           0.421577          0.004363       0.421549      0.003260        2           False
-priority              Linear SVM                                                             C=1.0        3       0.451636      0.003670              0.423644             0.001171           0.419757          0.001864       0.420362      0.001646        3           False
-priority           Random Forest  config_id=1, n_estimators=60, max_depth=None, min_samples_leaf=1        3       0.464283      0.009092              0.433484             0.009071           0.419416          0.006796       0.417083      0.005992        4           False
-   queue              Linear SVM                                                             C=1.0        3       0.380525      0.007748              0.359823             0.019762           0.325156          0.006165       0.335497      0.011190        1            True
-   queue     Logistic Regression                                                            C=10.0        3       0.389559      0.008315              0.387721             0.011511           0.318435          0.004462       0.333796      0.008936        2           False
-   queue           Random Forest config_id=2, n_estimators=100, max_depth=None, min_samples_leaf=1        3       0.401110      0.007503              0.416575             0.004335           0.310197          0.004283       0.322917      0.000518        3           False
-   queue Multinomial Naive Bayes                                    alpha=0.01, prior_mode=uniform        3       0.378073      0.005374              0.318104             0.007740           0.311606          0.000789       0.307357      0.003998        4           False
+priority     Logistic Regression                                                             C=1.0        3       0.445183      0.004753              0.424466             0.002636           0.425398          0.001489       0.424714      0.002165        1            True
+priority Multinomial Naive Bayes                                    alpha=0.01, prior_mode=uniform        3       0.449249      0.003990              0.422985             0.002083           0.421683          0.004265       0.421657      0.003157        2           False
+priority              Linear SVM                                                             C=1.0        3       0.451700      0.003659              0.423715             0.001200           0.419810          0.001925       0.420419      0.001713        3           False
+priority           Random Forest  config_id=1, n_estimators=60, max_depth=None, min_samples_leaf=1        3       0.465703      0.007452              0.433031             0.007950           0.420427          0.004502       0.417653      0.003258        4           False
+   queue              Linear SVM                                                             C=1.0        3       0.380589      0.007801              0.359972             0.019667           0.325282          0.006132       0.335636      0.011126        1            True
+   queue     Logistic Regression                                                            C=10.0        3       0.389107      0.009107              0.388027             0.012249           0.318474          0.005088       0.334070      0.009509        2           False
+   queue           Random Forest config_id=2, n_estimators=100, max_depth=None, min_samples_leaf=1        3       0.400529      0.007486              0.424976             0.011966           0.311378          0.004167       0.324966      0.001449        3           False
+   queue Multinomial Naive Bayes                                    alpha=0.01, prior_mode=uniform        3       0.378137      0.005365              0.318180             0.007839           0.311641          0.000820       0.307404      0.004052        4           False
 
 CV WINNERS:
 {
@@ -239,32 +239,32 @@ CV WINNERS:
 
 Model comparison completed successfully.
 
-Exit code: 0 | elapsed: 7.4s
+Exit code: 0 | elapsed: 4.3s
 
 ============================================================================
 Final held-out test evaluation
 ============================================================================
-queue Logistic Regression Macro F1 0.34992892089080324 MATCHED_VERSION
-queue Linear SVM Macro F1 0.35376402227491166 MATCHED_VERSION
+queue Logistic Regression Macro F1 0.3475306875547325 MATCHED_VERSION
+queue Linear SVM Macro F1 0.35385364265599034 MATCHED_VERSION
 queue Multinomial Naive Bayes Macro F1 0.3282334570949802 MATCHED_VERSION
-queue Random Forest Macro F1 0.351212095267029 MATCHED_VERSION
-priority Logistic Regression Macro F1 0.4337172549869384 MATCHED_VERSION
+queue Random Forest Macro F1 0.34718484711418657 MATCHED_VERSION
+priority Logistic Regression Macro F1 0.4324384861091355 MATCHED_VERSION
 priority Linear SVM Macro F1 0.4263878662093111 MATCHED_VERSION
-priority Multinomial Naive Bayes Macro F1 0.42057561240081487 MATCHED_VERSION
-priority Random Forest Macro F1 0.43149968936309707 MATCHED_VERSION
+priority Multinomial Naive Bayes Macro F1 0.42078368794869697 MATCHED_VERSION
+priority Random Forest Macro F1 0.4300046806009961 MATCHED_VERSION
   target                   model  n_test  accuracy  macro_precision  macro_recall  macro_f1  weighted_f1 compatibility_status  mean_macro_f1  std_macro_f1  cv_rank  selected_by_cv  test_minus_cv_macro_f1  observed_test_rank
-priority     Logistic Regression    3873  0.451846         0.433631      0.435488  0.433717     0.454918      MATCHED_VERSION       0.424202      0.002203        1            True                0.009516                   1
-priority           Random Forest    3873  0.475084         0.450007      0.431416  0.431500     0.463668      MATCHED_VERSION       0.417083      0.005992        4           False                0.014417                   2
-priority              Linear SVM    3873  0.455719         0.427536      0.426024  0.426388     0.453237      MATCHED_VERSION       0.420362      0.001646        3           False                0.006026                   3
-priority Multinomial Naive Bayes    3873  0.444875         0.420658      0.421055  0.420576     0.443464      MATCHED_VERSION       0.421549      0.003260        2           False               -0.000973                   4
-   queue              Linear SVM    3873  0.393752         0.371787      0.345277  0.353764     0.392957      MATCHED_VERSION       0.335497      0.011190        1            True                0.018267                   1
-   queue           Random Forest    3873  0.418280         0.526364      0.332075  0.351212     0.404033      MATCHED_VERSION       0.322917      0.000518        3           False                0.028295                   2
-   queue     Logistic Regression    3873  0.396075         0.394617      0.335337  0.349929     0.394410      MATCHED_VERSION       0.333796      0.008936        2           False                0.016133                   3
-   queue Multinomial Naive Bayes    3873  0.383424         0.343689      0.328771  0.328233     0.383688      MATCHED_VERSION       0.307357      0.003998        4           False                0.020876                   4
+priority     Logistic Regression    3873  0.450555         0.432316      0.434193  0.432438     0.453560      MATCHED_VERSION       0.424714      0.002165        1            True                0.007724                   1
+priority           Random Forest    3873  0.472502         0.450916      0.429487  0.430005     0.460990      MATCHED_VERSION       0.417653      0.003258        4           False                0.012351                   2
+priority              Linear SVM    3873  0.455719         0.427536      0.426024  0.426388     0.453237      MATCHED_VERSION       0.420419      0.001713        3           False                0.005969                   3
+priority Multinomial Naive Bayes    3873  0.445133         0.420864      0.421276  0.420784     0.443709      MATCHED_VERSION       0.421657      0.003157        2           False               -0.000873                   4
+   queue              Linear SVM    3873  0.394010         0.371879      0.345365  0.353854     0.393196      MATCHED_VERSION       0.335636      0.011126        1            True                0.018218                   1
+   queue     Logistic Regression    3873  0.394010         0.391854      0.333343  0.347531     0.392318      MATCHED_VERSION       0.334070      0.009509        2           False                0.013460                   2
+   queue           Random Forest    3873  0.418539         0.464076      0.330444  0.347185     0.401893      MATCHED_VERSION       0.324966      0.001449        3           False                0.022219                   3
+   queue Multinomial Naive Bayes    3873  0.383424         0.343689      0.328771  0.328233     0.383688      MATCHED_VERSION       0.307404      0.004052        4           False                0.020830                   4
 FINAL EVALUATION COMPLETED: 8 matched-version evaluations.
 
-Exit code: 0 | elapsed: 42.0s
+Exit code: 0 | elapsed: 25.5s
 
 SUCCESS: all four models trained; CV comparison completed; held-out test evaluation completed.
-Backup: /mnt/c/Users/hadee/SmartTicket-NLP-Test/Archive/model_pipeline_backups/20261219_180852
-Log: /mnt/c/Users/hadee/SmartTicket-NLP-Test/Reports/Model_Pipeline/model_pipeline.log
+Backup: C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed\Archive\model_pipeline_backups\20261221_220220
+Log: C:\Users\hadee\OneDrive\Desktop\nlp-project-all-fixed\SmartTicket-NLP-Final\SmartTicket-NLP-Fixed\Reports\Model_Pipeline\model_pipeline.log

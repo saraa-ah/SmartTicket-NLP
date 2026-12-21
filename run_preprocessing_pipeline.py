@@ -3,7 +3,7 @@
 
 This runner does not delete or overwrite existing outputs. Each stage retains
 its own overwrite protection. All required scripts are checked before stage 1.
-Run from the project root with the project's activated WSL/Linux environment.
+Run from the project root with the project's root .venv (Windows, Linux or macOS).
 """
 from __future__ import annotations
 
@@ -44,8 +44,6 @@ def main() -> int:
     )
 
     try:
-        if os.name != "posix":
-            raise RuntimeError("Run this pipeline in WSL/Linux, not Windows PowerShell.")
         if sys.prefix == sys.base_prefix:
             raise RuntimeError(
                 "No active virtual environment detected. Activate the project "
@@ -76,7 +74,7 @@ def main() -> int:
             completed = subprocess.run(
                 [sys.executable, "-u", str(script)],
                 cwd=ROOT,
-                env={**os.environ, "PYTHONUNBUFFERED": "1"},
+                env={**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
                 check=False,
             )
             write_log(f"EXIT CODE: {completed.returncode}")

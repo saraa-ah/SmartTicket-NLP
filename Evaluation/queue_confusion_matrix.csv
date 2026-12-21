@@ -1,21 +1,21 @@
 model,actual,predicted,count
-Logistic Regression,Billing and Payments,Billing and Payments,260
-Logistic Regression,Billing and Payments,Customer Service,32
+Logistic Regression,Billing and Payments,Billing and Payments,261
+Logistic Regression,Billing and Payments,Customer Service,31
 Logistic Regression,Billing and Payments,General Inquiry,0
 Logistic Regression,Billing and Payments,Human Resources,2
-Logistic Regression,Billing and Payments,IT Support,14
+Logistic Regression,Billing and Payments,IT Support,15
 Logistic Regression,Billing and Payments,Product Support,24
 Logistic Regression,Billing and Payments,Returns and Exchanges,5
-Logistic Regression,Billing and Payments,Sales and Pre-Sales,5
+Logistic Regression,Billing and Payments,Sales and Pre-Sales,4
 Logistic Regression,Billing and Payments,Service Outages and Maintenance,1
 Logistic Regression,Billing and Payments,Technical Support,36
-Logistic Regression,Customer Service,Billing and Payments,27
-Logistic Regression,Customer Service,Customer Service,202
+Logistic Regression,Customer Service,Billing and Payments,28
+Logistic Regression,Customer Service,Customer Service,200
 Logistic Regression,Customer Service,General Inquiry,1
 Logistic Regression,Customer Service,Human Resources,5
-Logistic Regression,Customer Service,IT Support,48
-Logistic Regression,Customer Service,Product Support,116
-Logistic Regression,Customer Service,Returns and Exchanges,22
+Logistic Regression,Customer Service,IT Support,49
+Logistic Regression,Customer Service,Product Support,115
+Logistic Regression,Customer Service,Returns and Exchanges,23
 Logistic Regression,Customer Service,Sales and Pre-Sales,17
 Logistic Regression,Customer Service,Service Outages and Maintenance,1
 Logistic Regression,Customer Service,Technical Support,128
@@ -40,47 +40,47 @@ Logistic Regression,Human Resources,Sales and Pre-Sales,1
 Logistic Regression,Human Resources,Service Outages and Maintenance,0
 Logistic Regression,Human Resources,Technical Support,27
 Logistic Regression,IT Support,Billing and Payments,5
-Logistic Regression,IT Support,Customer Service,49
+Logistic Regression,IT Support,Customer Service,50
 Logistic Regression,IT Support,General Inquiry,1
 Logistic Regression,IT Support,Human Resources,7
 Logistic Regression,IT Support,IT Support,122
 Logistic Regression,IT Support,Product Support,64
-Logistic Regression,IT Support,Returns and Exchanges,10
+Logistic Regression,IT Support,Returns and Exchanges,11
 Logistic Regression,IT Support,Sales and Pre-Sales,6
-Logistic Regression,IT Support,Service Outages and Maintenance,14
-Logistic Regression,IT Support,Technical Support,186
+Logistic Regression,IT Support,Service Outages and Maintenance,15
+Logistic Regression,IT Support,Technical Support,183
 Logistic Regression,Product Support,Billing and Payments,14
-Logistic Regression,Product Support,Customer Service,124
+Logistic Regression,Product Support,Customer Service,125
 Logistic Regression,Product Support,General Inquiry,1
 Logistic Regression,Product Support,Human Resources,13
-Logistic Regression,Product Support,IT Support,62
-Logistic Regression,Product Support,Product Support,249
+Logistic Regression,Product Support,IT Support,60
+Logistic Regression,Product Support,Product Support,247
 Logistic Regression,Product Support,Returns and Exchanges,31
 Logistic Regression,Product Support,Sales and Pre-Sales,8
 Logistic Regression,Product Support,Service Outages and Maintenance,14
-Logistic Regression,Product Support,Technical Support,200
+Logistic Regression,Product Support,Technical Support,203
 Logistic Regression,Returns and Exchanges,Billing and Payments,13
-Logistic Regression,Returns and Exchanges,Customer Service,37
+Logistic Regression,Returns and Exchanges,Customer Service,40
 Logistic Regression,Returns and Exchanges,General Inquiry,0
 Logistic Regression,Returns and Exchanges,Human Resources,1
 Logistic Regression,Returns and Exchanges,IT Support,10
-Logistic Regression,Returns and Exchanges,Product Support,56
-Logistic Regression,Returns and Exchanges,Returns and Exchanges,46
+Logistic Regression,Returns and Exchanges,Product Support,54
+Logistic Regression,Returns and Exchanges,Returns and Exchanges,45
 Logistic Regression,Returns and Exchanges,Sales and Pre-Sales,7
 Logistic Regression,Returns and Exchanges,Service Outages and Maintenance,2
 Logistic Regression,Returns and Exchanges,Technical Support,28
 Logistic Regression,Sales and Pre-Sales,Billing and Payments,6
-Logistic Regression,Sales and Pre-Sales,Customer Service,24
+Logistic Regression,Sales and Pre-Sales,Customer Service,23
 Logistic Regression,Sales and Pre-Sales,General Inquiry,1
 Logistic Regression,Sales and Pre-Sales,Human Resources,1
-Logistic Regression,Sales and Pre-Sales,IT Support,10
-Logistic Regression,Sales and Pre-Sales,Product Support,34
+Logistic Regression,Sales and Pre-Sales,IT Support,12
+Logistic Regression,Sales and Pre-Sales,Product Support,35
 Logistic Regression,Sales and Pre-Sales,Returns and Exchanges,4
-Logistic Regression,Sales and Pre-Sales,Sales and Pre-Sales,16
+Logistic Regression,Sales and Pre-Sales,Sales and Pre-Sales,15
 Logistic Regression,Sales and Pre-Sales,Service Outages and Maintenance,0
-Logistic Regression,Sales and Pre-Sales,Technical Support,20
+Logistic Regression,Sales and Pre-Sales,Technical Support,19
 Logistic Regression,Service Outages and Maintenance,Billing and Payments,0
-Logistic Regression,Service Outages and Maintenance,Customer Service,13
+Logistic Regression,Service Outages and Maintenance,Customer Service,14
 Logistic Regression,Service Outages and Maintenance,General Inquiry,0
 Logistic Regression,Service Outages and Maintenance,Human Resources,3
 Logistic Regression,Service Outages and Maintenance,IT Support,16
@@ -88,17 +88,17 @@ Logistic Regression,Service Outages and Maintenance,Product Support,10
 Logistic Regression,Service Outages and Maintenance,Returns and Exchanges,2
 Logistic Regression,Service Outages and Maintenance,Sales and Pre-Sales,0
 Logistic Regression,Service Outages and Maintenance,Service Outages and Maintenance,98
-Logistic Regression,Service Outages and Maintenance,Technical Support,15
-Logistic Regression,Technical Support,Billing and Payments,24
-Logistic Regression,Technical Support,Customer Service,158
+Logistic Regression,Service Outages and Maintenance,Technical Support,14
+Logistic Regression,Technical Support,Billing and Payments,23
+Logistic Regression,Technical Support,Customer Service,160
 Logistic Regression,Technical Support,General Inquiry,2
 Logistic Regression,Technical Support,Human Resources,5
-Logistic Regression,Technical Support,IT Support,157
-Logistic Regression,Technical Support,Product Support,200
+Logistic Regression,Technical Support,IT Support,156
+Logistic Regression,Technical Support,Product Support,203
 Logistic Regression,Technical Support,Returns and Exchanges,30
 Logistic Regression,Technical Support,Sales and Pre-Sales,15
 Logistic Regression,Technical Support,Service Outages and Maintenance,25
-Logistic Regression,Technical Support,Technical Support,524
+Logistic Regression,Technical Support,Technical Support,521
 Linear SVM,Billing and Payments,Billing and Payments,258
 Linear SVM,Billing and Payments,Customer Service,30
 Linear SVM,Billing and Payments,General Inquiry,0
@@ -194,11 +194,11 @@ Linear SVM,Technical Support,Customer Service,160
 Linear SVM,Technical Support,General Inquiry,4
 Linear SVM,Technical Support,Human Resources,8
 Linear SVM,Technical Support,IT Support,143
-Linear SVM,Technical Support,Product Support,193
+Linear SVM,Technical Support,Product Support,192
 Linear SVM,Technical Support,Returns and Exchanges,40
 Linear SVM,Technical Support,Sales and Pre-Sales,20
 Linear SVM,Technical Support,Service Outages and Maintenance,24
-Linear SVM,Technical Support,Technical Support,522
+Linear SVM,Technical Support,Technical Support,523
 Multinomial Naive Bayes,Billing and Payments,Billing and Payments,243
 Multinomial Naive Bayes,Billing and Payments,Customer Service,52
 Multinomial Naive Bayes,Billing and Payments,General Inquiry,1
@@ -299,103 +299,103 @@ Multinomial Naive Bayes,Technical Support,Returns and Exchanges,24
 Multinomial Naive Bayes,Technical Support,Sales and Pre-Sales,82
 Multinomial Naive Bayes,Technical Support,Service Outages and Maintenance,33
 Multinomial Naive Bayes,Technical Support,Technical Support,579
-Random Forest,Billing and Payments,Billing and Payments,244
-Random Forest,Billing and Payments,Customer Service,86
+Random Forest,Billing and Payments,Billing and Payments,249
+Random Forest,Billing and Payments,Customer Service,75
 Random Forest,Billing and Payments,General Inquiry,0
 Random Forest,Billing and Payments,Human Resources,0
-Random Forest,Billing and Payments,IT Support,4
-Random Forest,Billing and Payments,Product Support,7
-Random Forest,Billing and Payments,Returns and Exchanges,0
-Random Forest,Billing and Payments,Sales and Pre-Sales,0
-Random Forest,Billing and Payments,Service Outages and Maintenance,1
-Random Forest,Billing and Payments,Technical Support,37
-Random Forest,Customer Service,Billing and Payments,35
-Random Forest,Customer Service,Customer Service,261
-Random Forest,Customer Service,General Inquiry,0
+Random Forest,Billing and Payments,IT Support,1
+Random Forest,Billing and Payments,Product Support,12
+Random Forest,Billing and Payments,Returns and Exchanges,2
+Random Forest,Billing and Payments,Sales and Pre-Sales,1
+Random Forest,Billing and Payments,Service Outages and Maintenance,0
+Random Forest,Billing and Payments,Technical Support,39
+Random Forest,Customer Service,Billing and Payments,25
+Random Forest,Customer Service,Customer Service,248
+Random Forest,Customer Service,General Inquiry,1
 Random Forest,Customer Service,Human Resources,1
-Random Forest,Customer Service,IT Support,20
-Random Forest,Customer Service,Product Support,92
-Random Forest,Customer Service,Returns and Exchanges,2
-Random Forest,Customer Service,Sales and Pre-Sales,3
-Random Forest,Customer Service,Service Outages and Maintenance,6
-Random Forest,Customer Service,Technical Support,147
-Random Forest,General Inquiry,Billing and Payments,2
-Random Forest,General Inquiry,Customer Service,8
-Random Forest,General Inquiry,General Inquiry,5
+Random Forest,Customer Service,IT Support,22
+Random Forest,Customer Service,Product Support,90
+Random Forest,Customer Service,Returns and Exchanges,6
+Random Forest,Customer Service,Sales and Pre-Sales,5
+Random Forest,Customer Service,Service Outages and Maintenance,3
+Random Forest,Customer Service,Technical Support,166
+Random Forest,General Inquiry,Billing and Payments,0
+Random Forest,General Inquiry,Customer Service,15
+Random Forest,General Inquiry,General Inquiry,4
 Random Forest,General Inquiry,Human Resources,0
-Random Forest,General Inquiry,IT Support,5
-Random Forest,General Inquiry,Product Support,19
+Random Forest,General Inquiry,IT Support,3
+Random Forest,General Inquiry,Product Support,18
 Random Forest,General Inquiry,Returns and Exchanges,1
 Random Forest,General Inquiry,Sales and Pre-Sales,0
 Random Forest,General Inquiry,Service Outages and Maintenance,0
-Random Forest,General Inquiry,Technical Support,14
+Random Forest,General Inquiry,Technical Support,13
 Random Forest,Human Resources,Billing and Payments,2
-Random Forest,Human Resources,Customer Service,16
+Random Forest,Human Resources,Customer Service,11
 Random Forest,Human Resources,General Inquiry,0
-Random Forest,Human Resources,Human Resources,11
-Random Forest,Human Resources,IT Support,2
-Random Forest,Human Resources,Product Support,17
+Random Forest,Human Resources,Human Resources,13
+Random Forest,Human Resources,IT Support,10
+Random Forest,Human Resources,Product Support,9
 Random Forest,Human Resources,Returns and Exchanges,0
-Random Forest,Human Resources,Sales and Pre-Sales,0
+Random Forest,Human Resources,Sales and Pre-Sales,2
 Random Forest,Human Resources,Service Outages and Maintenance,0
-Random Forest,Human Resources,Technical Support,32
-Random Forest,IT Support,Billing and Payments,4
-Random Forest,IT Support,Customer Service,75
+Random Forest,Human Resources,Technical Support,33
+Random Forest,IT Support,Billing and Payments,5
+Random Forest,IT Support,Customer Service,71
 Random Forest,IT Support,General Inquiry,0
-Random Forest,IT Support,Human Resources,2
-Random Forest,IT Support,IT Support,106
-Random Forest,IT Support,Product Support,39
-Random Forest,IT Support,Returns and Exchanges,2
-Random Forest,IT Support,Sales and Pre-Sales,4
-Random Forest,IT Support,Service Outages and Maintenance,13
-Random Forest,IT Support,Technical Support,219
-Random Forest,Product Support,Billing and Payments,11
-Random Forest,Product Support,Customer Service,156
+Random Forest,IT Support,Human Resources,0
+Random Forest,IT Support,IT Support,84
+Random Forest,IT Support,Product Support,58
+Random Forest,IT Support,Returns and Exchanges,3
+Random Forest,IT Support,Sales and Pre-Sales,0
+Random Forest,IT Support,Service Outages and Maintenance,14
+Random Forest,IT Support,Technical Support,229
+Random Forest,Product Support,Billing and Payments,17
+Random Forest,Product Support,Customer Service,142
 Random Forest,Product Support,General Inquiry,0
-Random Forest,Product Support,Human Resources,1
-Random Forest,Product Support,IT Support,30
-Random Forest,Product Support,Product Support,211
-Random Forest,Product Support,Returns and Exchanges,7
-Random Forest,Product Support,Sales and Pre-Sales,0
+Random Forest,Product Support,Human Resources,3
+Random Forest,Product Support,IT Support,46
+Random Forest,Product Support,Product Support,207
+Random Forest,Product Support,Returns and Exchanges,8
+Random Forest,Product Support,Sales and Pre-Sales,3
 Random Forest,Product Support,Service Outages and Maintenance,19
-Random Forest,Product Support,Technical Support,281
-Random Forest,Returns and Exchanges,Billing and Payments,12
-Random Forest,Returns and Exchanges,Customer Service,51
-Random Forest,Returns and Exchanges,General Inquiry,0
-Random Forest,Returns and Exchanges,Human Resources,0
-Random Forest,Returns and Exchanges,IT Support,3
-Random Forest,Returns and Exchanges,Product Support,47
-Random Forest,Returns and Exchanges,Returns and Exchanges,35
-Random Forest,Returns and Exchanges,Sales and Pre-Sales,1
-Random Forest,Returns and Exchanges,Service Outages and Maintenance,3
-Random Forest,Returns and Exchanges,Technical Support,48
-Random Forest,Sales and Pre-Sales,Billing and Payments,14
+Random Forest,Product Support,Technical Support,271
+Random Forest,Returns and Exchanges,Billing and Payments,9
+Random Forest,Returns and Exchanges,Customer Service,46
+Random Forest,Returns and Exchanges,General Inquiry,2
+Random Forest,Returns and Exchanges,Human Resources,1
+Random Forest,Returns and Exchanges,IT Support,10
+Random Forest,Returns and Exchanges,Product Support,40
+Random Forest,Returns and Exchanges,Returns and Exchanges,38
+Random Forest,Returns and Exchanges,Sales and Pre-Sales,5
+Random Forest,Returns and Exchanges,Service Outages and Maintenance,4
+Random Forest,Returns and Exchanges,Technical Support,45
+Random Forest,Sales and Pre-Sales,Billing and Payments,10
 Random Forest,Sales and Pre-Sales,Customer Service,37
 Random Forest,Sales and Pre-Sales,General Inquiry,0
 Random Forest,Sales and Pre-Sales,Human Resources,0
 Random Forest,Sales and Pre-Sales,IT Support,8
-Random Forest,Sales and Pre-Sales,Product Support,20
-Random Forest,Sales and Pre-Sales,Returns and Exchanges,2
-Random Forest,Sales and Pre-Sales,Sales and Pre-Sales,8
+Random Forest,Sales and Pre-Sales,Product Support,24
+Random Forest,Sales and Pre-Sales,Returns and Exchanges,4
+Random Forest,Sales and Pre-Sales,Sales and Pre-Sales,7
 Random Forest,Sales and Pre-Sales,Service Outages and Maintenance,0
-Random Forest,Sales and Pre-Sales,Technical Support,27
+Random Forest,Sales and Pre-Sales,Technical Support,26
 Random Forest,Service Outages and Maintenance,Billing and Payments,4
-Random Forest,Service Outages and Maintenance,Customer Service,18
+Random Forest,Service Outages and Maintenance,Customer Service,16
 Random Forest,Service Outages and Maintenance,General Inquiry,0
 Random Forest,Service Outages and Maintenance,Human Resources,0
-Random Forest,Service Outages and Maintenance,IT Support,8
-Random Forest,Service Outages and Maintenance,Product Support,9
+Random Forest,Service Outages and Maintenance,IT Support,5
+Random Forest,Service Outages and Maintenance,Product Support,4
 Random Forest,Service Outages and Maintenance,Returns and Exchanges,1
-Random Forest,Service Outages and Maintenance,Sales and Pre-Sales,0
-Random Forest,Service Outages and Maintenance,Service Outages and Maintenance,104
-Random Forest,Service Outages and Maintenance,Technical Support,13
-Random Forest,Technical Support,Billing and Payments,28
-Random Forest,Technical Support,Customer Service,199
+Random Forest,Service Outages and Maintenance,Sales and Pre-Sales,2
+Random Forest,Service Outages and Maintenance,Service Outages and Maintenance,105
+Random Forest,Service Outages and Maintenance,Technical Support,20
+Random Forest,Technical Support,Billing and Payments,30
+Random Forest,Technical Support,Customer Service,173
 Random Forest,Technical Support,General Inquiry,1
-Random Forest,Technical Support,Human Resources,3
-Random Forest,Technical Support,IT Support,91
-Random Forest,Technical Support,Product Support,140
-Random Forest,Technical Support,Returns and Exchanges,5
-Random Forest,Technical Support,Sales and Pre-Sales,1
+Random Forest,Technical Support,Human Resources,2
+Random Forest,Technical Support,IT Support,76
+Random Forest,Technical Support,Product Support,147
+Random Forest,Technical Support,Returns and Exchanges,4
+Random Forest,Technical Support,Sales and Pre-Sales,4
 Random Forest,Technical Support,Service Outages and Maintenance,37
-Random Forest,Technical Support,Technical Support,635
+Random Forest,Technical Support,Technical Support,666

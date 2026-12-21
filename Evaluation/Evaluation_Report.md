@@ -41,72 +41,72 @@ Failed evaluations: 0.
 
 | model | accuracy | macro_precision | macro_recall | macro_f1 | weighted_f1 | mean_macro_f1 | test_minus_cv_macro_f1 | compatibility_status |
 |---|---|---|---|---|---|---|---|---|
-| Linear SVM | 0.3938 | 0.3718 | 0.3453 | 0.3538 | 0.3930 | 0.3355 | 0.0183 | MATCHED_VERSION |
-| Random Forest | 0.4183 | 0.5264 | 0.3321 | 0.3512 | 0.4040 | 0.3229 | 0.0283 | MATCHED_VERSION |
-| Logistic Regression | 0.3961 | 0.3946 | 0.3353 | 0.3499 | 0.3944 | 0.3338 | 0.0161 | MATCHED_VERSION |
-| Multinomial Naive Bayes | 0.3834 | 0.3437 | 0.3288 | 0.3282 | 0.3837 | 0.3074 | 0.0209 | MATCHED_VERSION |
+| Linear SVM | 0.3940 | 0.3719 | 0.3454 | 0.3539 | 0.3932 | 0.3356 | 0.0182 | MATCHED_VERSION |
+| Logistic Regression | 0.3940 | 0.3919 | 0.3333 | 0.3475 | 0.3923 | 0.3341 | 0.0135 | MATCHED_VERSION |
+| Random Forest | 0.4185 | 0.4641 | 0.3304 | 0.3472 | 0.4019 | 0.3250 | 0.0222 | MATCHED_VERSION |
+| Multinomial Naive Bayes | 0.3834 | 0.3437 | 0.3288 | 0.3282 | 0.3837 | 0.3074 | 0.0208 | MATCHED_VERSION |
 
-Highest observed test Macro F1: **Linear SVM (0.3538)**.
+Highest observed test Macro F1: **Linear SVM (0.3539)**.
 Compatibility status: MATCHED_VERSION.
 
 Frozen CV choice: **Linear SVM**.
 
 Observed test performance is descriptive and does not change model selection.
-Selected model test Macro F1: 0.3538; change from CV: +0.0183.
+Selected model test Macro F1: 0.3539; change from CV: +0.0182.
 
 ### Per-class Performance
 
 - Linear SVM: weakest class Sales and Pre-Sales (F1=0.168, recall=0.155, support=116); strongest class Billing and Payments (F1=0.700). Most frequent error: Product Support (25 records).
-- Random Forest: weakest class Sales and Pre-Sales (F1=0.120, recall=0.069, support=116); strongest class Billing and Payments (F1=0.664). Most frequent error: Customer Service (37 records).
-- Logistic Regression: weakest class Sales and Pre-Sales (F1=0.166, recall=0.138, support=116); strongest class Billing and Payments (F1=0.714). Most frequent error: Product Support (34 records).
+- Logistic Regression: weakest class Sales and Pre-Sales (F1=0.157, recall=0.129, support=116); strongest class Billing and Payments (F1=0.716). Most frequent error: Product Support (35 records).
+- Random Forest: weakest class Sales and Pre-Sales (F1=0.097, recall=0.060, support=116); strongest class Billing and Payments (F1=0.682). Most frequent error: Customer Service (37 records).
 - Multinomial Naive Bayes: weakest class General Inquiry (F1=0.105, recall=0.111, support=54); strongest class Billing and Payments (F1=0.708). Most frequent error: Product Support (14 records).
 
 Mean class F1 across evaluated models:
 
 | class | support | mean_f1 |
 |---|---|---|
-| Sales and Pre-Sales | 116.0000 | 0.1454 |
-| General Inquiry | 54.0000 | 0.1767 |
-| Human Resources | 80.0000 | 0.1839 |
-| IT Support | 464.0000 | 0.2673 |
-| Returns and Exchanges | 200.0000 | 0.2735 |
-| Product Support | 716.0000 | 0.3127 |
-| Customer Service | 567.0000 | 0.3373 |
-| Technical Support | 1140.0000 | 0.4668 |
-| Service Outages and Maintenance | 157.0000 | 0.5974 |
-| Billing and Payments | 379.0000 | 0.6967 |
+| Sales and Pre-Sales | 116.0000 | 0.1372 |
+| General Inquiry | 54.0000 | 0.1673 |
+| Human Resources | 80.0000 | 0.1928 |
+| IT Support | 464.0000 | 0.2534 |
+| Returns and Exchanges | 200.0000 | 0.2745 |
+| Product Support | 716.0000 | 0.3102 |
+| Customer Service | 567.0000 | 0.3362 |
+| Technical Support | 1140.0000 | 0.4699 |
+| Service Outages and Maintenance | 157.0000 | 0.5988 |
+| Billing and Payments | 379.0000 | 0.7017 |
 
 ## Priority Results
 
 | model | accuracy | macro_precision | macro_recall | macro_f1 | weighted_f1 | mean_macro_f1 | test_minus_cv_macro_f1 | compatibility_status |
 |---|---|---|---|---|---|---|---|---|
-| Logistic Regression | 0.4518 | 0.4336 | 0.4355 | 0.4337 | 0.4549 | 0.4242 | 0.0095 | MATCHED_VERSION |
-| Random Forest | 0.4751 | 0.4500 | 0.4314 | 0.4315 | 0.4637 | 0.4171 | 0.0144 | MATCHED_VERSION |
+| Logistic Regression | 0.4506 | 0.4323 | 0.4342 | 0.4324 | 0.4536 | 0.4247 | 0.0077 | MATCHED_VERSION |
+| Random Forest | 0.4725 | 0.4509 | 0.4295 | 0.4300 | 0.4610 | 0.4177 | 0.0124 | MATCHED_VERSION |
 | Linear SVM | 0.4557 | 0.4275 | 0.4260 | 0.4264 | 0.4532 | 0.4204 | 0.0060 | MATCHED_VERSION |
-| Multinomial Naive Bayes | 0.4449 | 0.4207 | 0.4211 | 0.4206 | 0.4435 | 0.4215 | -0.0010 | MATCHED_VERSION |
+| Multinomial Naive Bayes | 0.4451 | 0.4209 | 0.4213 | 0.4208 | 0.4437 | 0.4217 | -0.0009 | MATCHED_VERSION |
 
-Highest observed test Macro F1: **Logistic Regression (0.4337)**.
+Highest observed test Macro F1: **Logistic Regression (0.4324)**.
 Compatibility status: MATCHED_VERSION.
 
 Frozen CV choice: **Logistic Regression**.
 
 Observed test performance is descriptive and does not change model selection.
-Selected model test Macro F1: 0.4337; change from CV: +0.0095.
+Selected model test Macro F1: 0.4324; change from CV: +0.0077.
 
 ### Per-class Performance
 
-- Logistic Regression: weakest class low (F1=0.320, recall=0.348, support=797); strongest class high (F1=0.520). Most frequent error: medium (333 records).
-- Random Forest: weakest class low (F1=0.262, recall=0.203, support=797); strongest class high (F1=0.530). Most frequent error: medium (406 records).
+- Logistic Regression: weakest class low (F1=0.319, recall=0.346, support=797); strongest class high (F1=0.517). Most frequent error: medium (332 records).
+- Random Forest: weakest class low (F1=0.268, recall=0.206, support=797); strongest class high (F1=0.514). Most frequent error: medium (387 records).
 - Linear SVM: weakest class low (F1=0.284, recall=0.269, support=797); strongest class high (F1=0.520). Most frequent error: medium (350 records).
-- Multinomial Naive Bayes: weakest class low (F1=0.298, recall=0.292, support=797); strongest class high (F1=0.514). Most frequent error: medium (321 records).
+- Multinomial Naive Bayes: weakest class low (F1=0.298, recall=0.292, support=797); strongest class high (F1=0.515). Most frequent error: medium (321 records).
 
 Mean class F1 across evaluated models:
 
 | class | support | mean_f1 |
 |---|---|---|
-| low | 797.0000 | 0.2911 |
-| medium | 1572.0000 | 0.4722 |
-| high | 1504.0000 | 0.5209 |
+| low | 797.0000 | 0.2923 |
+| medium | 1572.0000 | 0.4733 |
+| high | 1504.0000 | 0.5166 |
 
 ## Generalization and Limitations
 

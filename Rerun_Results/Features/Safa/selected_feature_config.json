@@ -7,13 +7,13 @@
         ],
         "chi2_k": null,
         "use_numeric": false,
-        "mean_macro_f1": 0.3209288009098488,
-        "std_macro_f1": 0.005462437651442385,
-        "mean_n_features": 36670.0,
-        "mean_accuracy": 0.3936241343697722,
-        "mean_training_time": 0.44474441066692333,
+        "mean_macro_f1": 0.3206795860795267,
+        "std_macro_f1": 0.004855698652750972,
+        "mean_n_features": 36669.666666666664,
+        "mean_accuracy": 0.39349507296760144,
+        "mean_training_time": 1.3432249666669425,
         "mean_memory_mb": 5.324049631754558,
-        "mean_sparsity": 0.9981716417893653,
+        "mean_sparsity": 0.9981716251570304,
         "selection_scope": "SGD hinge baseline experiments",
         "selection_rule": "Macro F1 first; stability and memory as tie-breakers",
         "feature_names": [
@@ -11927,7 +11927,6 @@
             "determine root",
             "determine solution",
             "determine source",
-            "determine underlie",
             "determine underlying",
             "determine whether",
             "determine which",
@@ -47733,11 +47732,11 @@
         ],
         "final_train_shape": [
             15497,
-            47713
+            47712
         ],
         "final_test_shape": [
             3873,
-            47713
+            47712
         ]
     },
     "priority": {
@@ -47748,13 +47747,13 @@
         ],
         "chi2_k": null,
         "use_numeric": true,
-        "mean_macro_f1": 0.40750413070307573,
-        "std_macro_f1": 0.0010683690318405465,
-        "mean_n_features": 36723.0,
-        "mean_accuracy": 0.45763680339979534,
-        "mean_training_time": 0.6511146186667247,
-        "mean_memory_mb": 8.55873998006185,
-        "mean_sparsity": 0.9980378627962146,
+        "mean_macro_f1": 0.40568082510040177,
+        "std_macro_f1": 0.0022701597744011304,
+        "mean_n_features": 36722.333333333336,
+        "mean_accuracy": 0.45576534435883237,
+        "mean_training_time": 1.3349845666671172,
+        "mean_memory_mb": 8.558732350667318,
+        "mean_sparsity": 0.9980378290112363,
         "selection_scope": "SGD hinge baseline experiments",
         "selection_rule": "Macro F1 first; stability and memory as tie-breakers",
         "feature_names": [
@@ -59668,7 +59667,6 @@
             "determine root",
             "determine solution",
             "determine source",
-            "determine underlie",
             "determine underlying",
             "determine whether",
             "determine which",
@@ -95479,11 +95477,11 @@
         ],
         "final_train_shape": [
             15497,
-            47718
+            47717
         ],
         "final_test_shape": [
             3873,
-            47718
+            47717
         ]
     }
 }

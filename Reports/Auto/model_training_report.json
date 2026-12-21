@@ -1,0 +1,20 @@
+{
+  "winners": {
+    "queue": "Linear SVM",
+    "priority": "Logistic Regression"
+  },
+  "cv_folds": 3,
+  "n_models": 4,
+  "all_artifacts_exist": true,
+  "best_cv": {
+    "queue": {
+      "model": "Linear SVM",
+      "mean_macro_f1": 0.3356359838658222
+    },
+    "priority": {
+      "model": "Logistic Regression",
+      "mean_macro_f1": 0.4247144138815306
+    }
+  },
+  "status": "PASS"
+}

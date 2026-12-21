@@ -1,0 +1,58 @@
+{
+  "generated": "2026-12-21T18:08:42.344133+03:00",
+  "models": {
+    "queue": {
+      "model": "Linear SVM",
+      "artifact": "Models/Model_Two/best_queue_linear_svc.joblib",
+      "sha256": "bf94308732eba43f4b6bfdda196fdcf22b1333ff04e493f5082f1f14f99f8d44",
+      "classes": [
+        "Billing and Payments",
+        "Customer Service",
+        "General Inquiry",
+        "Human Resources",
+        "IT Support",
+        "Product Support",
+        "Returns and Exchanges",
+        "Sales and Pre-Sales",
+        "Service Outages and Maintenance",
+        "Technical Support"
+      ],
+      "n_features": 47713,
+      "numeric_columns": [],
+      "tfidf_vocabulary_size": 47713
+    },
+    "priority": {
+      "model": "Logistic Regression",
+      "artifact": "Models/Model_One/artifacts/best_priority_logistic_regression.joblib",
+      "sha256": "03eb54c7045022c52dc093603cc61e85179ff4abf6a966fadfe09dc09a85f1ef",
+      "classes": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "n_features": 47718,
+      "numeric_columns": [
+        "word_count",
+        "char_count",
+        "subject_length",
+        "body_length",
+        "has_subject"
+      ],
+      "tfidf_vocabulary_size": 47713
+    }
+  },
+  "numeric_feature_order": [
+    "word_count",
+    "char_count",
+    "subject_length",
+    "body_length",
+    "has_subject"
+  ],
+  "parity_self_test": {
+    "rows_checked": 300,
+    "processed_text_mismatches": 0,
+    "numeric_feature_mismatches": 0,
+    "prediction_mismatches": 0,
+    "status": "PASS"
+  }
+}

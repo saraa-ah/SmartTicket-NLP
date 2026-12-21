@@ -2,7 +2,7 @@
 
 ## 1. Project Information
 
-- Generated: 2026-12-20T13:09:56
+- Generated: 2026-12-21T18:03:19
 - Task owner output folder: `Rerun_Results/Features/Remas`
 - Python: 3.13.18; scikit-learn: 1.9.1; SciPy: 1.18.1; NumPy: 2.5.3; pandas: 3.0.5
 
@@ -182,9 +182,9 @@ All integrated outputs remain CSR sparse matrices. No full TF-IDF matrix was con
 | Input | Train/test source_row_id do not overlap | PASS | overlap=0 |
 | Input | Train/test group_id do not overlap | PASS | overlap=0 |
 | Input | Ticket 9697 is absent from final test | PASS |  |
-| Task 1 | unigram: vectorizer artifact exists | PASS | /mnt/c/Users/hadee/SmartTicket-NLP/Rerun_Results/Features/Hadeel/unigram_vectorizer.joblib |
-| Task 1 | unigram: train artifact exists | PASS | /mnt/c/Users/hadee/SmartTicket-NLP/Rerun_Results/Features/Hadeel/tfidf_unigram_train.npz |
-| Task 1 | unigram: test artifact exists | PASS | /mnt/c/Users/hadee/SmartTicket-NLP/Rerun_Results/Features/Hadeel/tfidf_unigram_test.npz |
+| Task 1 | unigram: vectorizer artifact exists | PASS | /home/claude/work/SmartTicket-NLP-Fixed/Rerun_Results/Features/Hadeel/unigram_vectorizer.joblib |
+| Task 1 | unigram: train artifact exists | PASS | /home/claude/work/SmartTicket-NLP-Fixed/Rerun_Results/Features/Hadeel/tfidf_unigram_train.npz |
+| Task 1 | unigram: test artifact exists | PASS | /home/claude/work/SmartTicket-NLP-Fixed/Rerun_Results/Features/Hadeel/tfidf_unigram_test.npz |
 | Task 1 | unigram: vocabulary feature count matches expected | PASS | actual=3059, expected=3059 |
 | Task 1 | unigram: train matrix has correct rows | PASS | shape=(15497, 3059) |
 | Task 1 | unigram: test matrix has correct rows | PASS | shape=(3873, 3059) |
@@ -195,9 +195,9 @@ All integrated outputs remain CSR sparse matrices. No full TF-IDF matrix was con
 | Task 1 | unigram: saved test matrix matches saved vectorizer | PASS |  |
 | Task 1 | unigram: matrices contain finite values | PASS |  |
 | Task 1 | unigram: matrices contain no negative TF-IDF values | PASS |  |
-| Task 1 | bigram: vectorizer artifact exists | PASS | /mnt/c/Users/hadee/SmartTicket-NLP/Rerun_Results/Features/Hadeel/bigram_vectorizer.joblib |
-| Task 1 | bigram: train artifact exists | PASS | /mnt/c/Users/hadee/SmartTicket-NLP/Rerun_Results/Features/Hadeel/tfidf_bigram_train.npz |
-| Task 1 | bigram: test artifact exists | PASS | /mnt/c/Users/hadee/SmartTicket-NLP/Rerun_Results/Features/Hadeel/tfidf_bigram_test.npz |
+| Task 1 | bigram: vectorizer artifact exists | PASS | /home/claude/work/SmartTicket-NLP-Fixed/Rerun_Results/Features/Hadeel/bigram_vectorizer.joblib |
+| Task 1 | bigram: train artifact exists | PASS | /home/claude/work/SmartTicket-NLP-Fixed/Rerun_Results/Features/Hadeel/tfidf_bigram_train.npz |
+| Task 1 | bigram: test artifact exists | PASS | /home/claude/work/SmartTicket-NLP-Fixed/Rerun_Results/Features/Hadeel/tfidf_bigram_test.npz |
 | Task 1 | bigram: vocabulary feature count matches expected | PASS | actual=47713, expected=47713 |
 | Task 1 | bigram: train matrix has correct rows | PASS | shape=(15497, 47713) |
 | Task 1 | bigram: test matrix has correct rows | PASS | shape=(3873, 47713) |

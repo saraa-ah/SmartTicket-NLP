@@ -3,18 +3,18 @@
 ## Methodology
 - Separate MultinomialNB classifiers for Queue and Priority.
 - Training rows: 15,497.
-- Separate target-specific 3-fold stratified group-aware CV splits (`Models/Shared/queue_cv_splits.npz` and `Models/Shared/priority_cv_splits.npz`) were reused unchanged across all four model families within each target.
-- TF-IDF and numerical scaling were fitted locally inside each training fold.
-- Priority uses five numeric features scaled with clipped `MinMaxScaler(feature_range=(0, 1), clip=True)` to preserve non-negative inputs (whereas Logistic Regression, Linear SVM, and Random Forest use `StandardScaler`).
-- The held-out test set was excluded from classifier training, transformation fitting, hyperparameter tuning, and model selection (while involved in documented preprocessing and descriptive validation).
+- Existing shared group-aware 3-fold splits were reused unchanged.
+- TF-IDF was fitted on each training fold only.
+- Priority uses five numeric features scaled with MinMaxScaler(clip=True).
+- The test set was not loaded or used.
 - Hyperparameters were selected using mean Macro F1.
 
 ## Best cross-validation results
 
 | Target | Alpha | Prior | Accuracy | Macro F1 | Macro F1 std |
 |---|---:|---|---:|---:|---:|
-| queue | 0.01 | uniform | 0.3781 | 0.3074 | 0.0040 |
-| priority | 0.01 | uniform | 0.4491 | 0.4215 | 0.0033 |
+| queue | 0.01 | uniform | 0.3781 | 0.3074 | 0.0041 |
+| priority | 0.01 | uniform | 0.4492 | 0.4217 | 0.0032 |
 
 ## Per-class results
 
@@ -37,7 +37,7 @@
 
 | Class | Precision | Recall | F1 | Validation support |
 |---|---:|---:|---:|---:|
-| medium | 0.456 | 0.453 | 0.454 | 6277 |
+| medium | 0.456 | 0.454 | 0.454 | 6277 |
 | high | 0.505 | 0.538 | 0.521 | 6021 |
 | low | 0.308 | 0.273 | 0.289 | 3199 |
 
@@ -47,7 +47,7 @@
 - Appending scaled numeric features changes their contribution to the likelihood; their relative weight has not been separately optimized.
 - Only three folds are available, so standard deviation is descriptive, not a confidence interval.
 - Hyperparameters are selected and summarized on the same folds; the selected CV score may be mildly optimistic.
-- The held-out test set is excluded from training, transformation fitting, hyperparameter tuning, and CV model selection until final held-out evaluation.
+- The test set must remain untouched until model selection is finalized.
 
 ## Generated outputs
 - results/cv_fold_results_all.csv

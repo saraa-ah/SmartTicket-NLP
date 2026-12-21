@@ -1,31 +1,37 @@
 #!/usr/bin/env python3
 """
-SmartTicket-NLP | Unified End-to-End Pipeline
+SmartTicket-NLP | Unified End-to-End Pipeline (cross-platform: Windows / Linux / macOS)
 
-Execution order:
-1. Preprocessing
-2. EDA
-3. Feature Engineering
-4. Model training + CV/model comparison
-5. Final held-out Evaluation (the existing model runner invokes this last)
+Execution order
+    0. Environment validation            (validate_environment.py)
+    1. Preprocessing                     (run_preprocessing_pipeline.py, 7 team scripts)
+    2. Exploratory Data Analysis         (EDA/EDA_Raneem.py)
+    3. Feature Engineering               (run_feature_engineering_pipeline.py, 6 team scripts)
+    4. CV preparation, model training, CV comparison and final held-out evaluation
+                                         (run_models_pipeline.py)
+    5. Inference-artifact export         (Application/export_inference_bundle.py)
+    6. Automatic report generation       (generate_reports.py)
+    7. Output validation                 (validate_outputs.py)
 
-Run from the project root in WSL/Linux:
-    source /home/hadee/.venvs/smartticket-nlp/bin/activate
-    python run_unified_pipeline.py
+Run from the project root with the root .venv:
+    .venv\\Scripts\\python.exe run_unified_pipeline.py        (Windows)
+    .venv/bin/python run_unified_pipeline.py                 (Linux / macOS)
+or simply:  .\\run_pipeline_windows.ps1
 
-Safety:
-- Does not delete Rerun_Results.
-- Stops immediately if any stage fails.
-- Promotes reports from Rerun_Results/Reports into the project Reports folder.
-- Keeps existing reports that are not regenerated.
-- Archives any existing report/figure file before replacing it.
-- The existing model runner promotes approved data/features into Data/Processed
-  and Features, and writes model/evaluation outputs to Models and Evaluation.
+Safety
+    * Nothing is ever deleted. If a previous Rerun_Results/ folder exists it is MOVED
+      to Archive/Rerun_Results_before_full_run_<timestamp>/ before the new run starts
+      (the individual team scripts refuse to overwrite existing outputs).
+    * Reports/figures replaced by promotion are copied to Archive/unified_pipeline_backups/<timestamp>/.
+    * The run stops at the first failing required stage.
+    * Execution evidence is written to Reports/Execution_Logs/ (text log + JSON metadata).
 """
-
 from __future__ import annotations
 
+import argparse
+import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -39,17 +45,11 @@ RERUN = ROOT / "Rerun_Results"
 
 STAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
 ARCHIVE = ROOT / "Archive" / "unified_pipeline_backups" / STAMP
-
-LOG_DIR = ROOT / "Reports" / "Model_Pipeline"
-LOG_PATH = LOG_DIR / "unified_pipeline.log"
-
-PREPROCESSING_RUNNER = ROOT / "run_preprocessing_pipeline.py"
-EDA_SCRIPT = ROOT / "EDA" / "EDA_Raneem.py"
-FEATURE_RUNNER = ROOT / "run_feature_engineering_pipeline.py"
-MODEL_RUNNER = ROOT / "run_models_pipeline.py"
+LOG_DIR = ROOT / "Reports" / "Execution_Logs"
+LOG_PATH = LOG_DIR / f"unified_pipeline_{STAMP}.log"
+META_PATH = LOG_DIR / f"unified_pipeline_{STAMP}.json"
 
 # Rerun report folder -> canonical project report folder.
-# Feature_Engineering is mapped to the existing project convention FeatureEngineering.
 REPORT_MAPPINGS = {
     "Preprocessing": "Preprocessing",
     "EDA": "EDA",
@@ -57,48 +57,42 @@ REPORT_MAPPINGS = {
     "ClassImbalance": "ClassImbalance",
 }
 
+STAGES: list[dict] = []          # filled while running (stage evidence)
 
-def log(message: str) -> None:
+
+def log(message: str = "") -> None:
     print(message, flush=True)
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     with LOG_PATH.open("a", encoding="utf-8") as handle:
         handle.write(message + "\n")
 
 
-def run_stage(label: str, script: Path) -> None:
+def child_env() -> dict:
+    env = os.environ.copy()
+    env.update({"PYTHONUNBUFFERED": "1", "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
+    return env
+
+
+def run_stage(label: str, script: Path, *, required: bool = True, args: list[str] | None = None) -> dict:
     if not script.is_file():
         raise FileNotFoundError(f"Required script is missing: {script}")
-
+    cmd = [sys.executable, "-u", str(script), *(args or [])]
     log("\n" + "=" * 80)
     log(f"STAGE: {label}")
-    log(f"SCRIPT: {script.relative_to(ROOT)}")
+    log(f"COMMAND: {' '.join(cmd)}")
     log("=" * 80)
-
+    start_wall = datetime.now().astimezone().isoformat()
     started = time.perf_counter()
-    child_env = os.environ.copy()
-    child_env["PYTHONUNBUFFERED"] = "1"
-
-    # Stream child output live. subprocess.run(..., stdout=PIPE) waits for the
-    # entire stage to finish before displaying anything, which looked like a hang.
     process = subprocess.Popen(
-        [sys.executable, "-u", str(script)],
-        cwd=ROOT,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        bufsize=1,
-        env=child_env,
+        cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, encoding="utf-8", errors="replace", bufsize=1, env=child_env(),
     )
-
     assert process.stdout is not None
     try:
         with LOG_PATH.open("a", encoding="utf-8") as handle:
             for line in process.stdout:
                 print(line, end="", flush=True)
                 handle.write(line)
-                handle.flush()
         return_code = process.wait()
     except KeyboardInterrupt:
         log("\nINTERRUPTED: stopping the active child process...")
@@ -107,219 +101,175 @@ def run_stage(label: str, script: Path) -> None:
             process.wait(timeout=10)
         except subprocess.TimeoutExpired:
             process.kill()
-            process.wait()
         raise
     finally:
         process.stdout.close()
-
     elapsed = time.perf_counter() - started
-    log(f"EXIT CODE: {return_code} | ELAPSED: {elapsed:.1f} seconds")
-
-    if return_code != 0:
-        raise RuntimeError(
-            f"Stage failed: {label}. Fix the error before continuing. "
-            f"See log: {LOG_PATH}"
-        )
+    status = "PASS" if return_code == 0 else ("FAIL" if required else "WARNING")
+    record = {
+        "stage": label, "script": str(script.relative_to(ROOT)), "command": " ".join(cmd),
+        "started": start_wall, "elapsed_seconds": round(elapsed, 1),
+        "exit_code": return_code, "status": status, "required": required,
+    }
+    STAGES.append(record)
+    log(f"EXIT CODE: {return_code} | ELAPSED: {elapsed:.1f} s | STATUS: {status}")
+    if return_code != 0 and required:
+        write_metadata("FAIL")
+        raise RuntimeError(f"Stage failed: {label}. See log: {LOG_PATH}")
+    return record
 
 
 def archive_existing_file(destination: Path) -> None:
-    """Back up a destination file before replacing it."""
     if not destination.is_file():
         return
-
     try:
         relative = destination.relative_to(ROOT)
     except ValueError:
         relative = Path(destination.name)
-
     backup = ARCHIVE / relative
     backup.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(destination, backup)
 
 
 def copy_tree_contents(source: Path, destination: Path) -> int:
-    """
-    Copy files recursively, overwriting same-name files only.
-    Files in destination that are absent from source are preserved.
-    """
+    """Copy files recursively; same-name destination files are archived first."""
     if not source.is_dir():
         return 0
-
     copied = 0
     for source_file in source.rglob("*"):
         if not source_file.is_file():
             continue
-
-        relative = source_file.relative_to(source)
-        target_file = destination / relative
+        target_file = destination / source_file.relative_to(source)
         target_file.parent.mkdir(parents=True, exist_ok=True)
-
         if target_file.exists():
             archive_existing_file(target_file)
-
         shutil.copy2(source_file, target_file)
         copied += 1
-
     return copied
 
 
 def sync_rerun_reports(stage_name: str) -> None:
-    """Promote reports from Rerun_Results/Reports into root Reports."""
     source_root = RERUN / "Reports"
     if not source_root.is_dir():
         log(f"REPORT SYNC: no Rerun report directory found after {stage_name}.")
         return
-
     total = 0
     for source_name, destination_name in REPORT_MAPPINGS.items():
         source = source_root / source_name
-        if not source.is_dir():
-            continue
-
-        destination = ROOT / "Reports" / destination_name
-        copied = copy_tree_contents(source, destination)
-        total += copied
-        log(
-            f"REPORT SYNC: {source.relative_to(ROOT)} -> "
-            f"{destination.relative_to(ROOT)} ({copied} files)"
-        )
-
+        if source.is_dir():
+            copied = copy_tree_contents(source, ROOT / "Reports" / destination_name)
+            total += copied
+            log(f"REPORT SYNC: {source.relative_to(ROOT).as_posix()} -> Reports/{destination_name} ({copied} files)")
     log(f"REPORT SYNC COMPLETE after {stage_name}: {total} files copied.")
 
 
 def sync_eda_figures() -> None:
-    """Promote generated EDA figures while preserving unrelated existing figures."""
     source = RERUN / "EDA" / "Figures_Raneem"
     destination = ROOT / "EDA" / "Figures_Raneem"
-
-    if not source.is_dir():
+    if source.is_dir():
+        copied = copy_tree_contents(source, destination)
+        log(f"EDA FIGURE SYNC: {source.relative_to(ROOT).as_posix()} -> EDA/Figures_Raneem ({copied} files)")
+    else:
         log("EDA FIGURE SYNC: no Rerun_Results/EDA/Figures_Raneem folder found.")
-        return
 
-    copied = copy_tree_contents(source, destination)
-    log(
-        f"EDA FIGURE SYNC: {source.relative_to(ROOT)} -> "
-        f"{destination.relative_to(ROOT)} ({copied} files)"
-    )
+
+def archive_previous_rerun() -> Path | None:
+    """Move an existing Rerun_Results/ to Archive/ (never deletes)."""
+    if not RERUN.exists() or not any(RERUN.iterdir()):
+        return None
+    destination = ROOT / "Archive" / f"Rerun_Results_before_full_run_{STAMP}"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(RERUN), str(destination))
+    log(f"ARCHIVED previous Rerun_Results -> {destination.relative_to(ROOT).as_posix()}")
+    return destination
 
 
 def validate_setup() -> None:
-    if os.name != "posix":
-        raise RuntimeError(
-            "Run the unified pipeline in WSL/Linux, not Windows PowerShell."
-        )
-
     if sys.prefix == sys.base_prefix:
         raise RuntimeError(
-            "No active virtual environment detected. Activate the project "
-            "environment first:\nsource /home/hadee/.venvs/smartticket-nlp/bin/activate"
+            "No active virtual environment detected. Use the root .venv "
+            "(run setup_windows.ps1 first, then run_pipeline_windows.ps1)."
         )
-
     required = [
-        PREPROCESSING_RUNNER,
-        EDA_SCRIPT,
-        FEATURE_RUNNER,
-        MODEL_RUNNER,
+        "validate_environment.py", "run_preprocessing_pipeline.py", "EDA/EDA_Raneem.py",
+        "run_feature_engineering_pipeline.py", "run_models_pipeline.py",
+        "generate_reports.py", "validate_outputs.py", "Application/export_inference_bundle.py",
     ]
-    missing = [str(path) for path in required if not path.is_file()]
+    missing = [r for r in required if not (ROOT / r).is_file()]
     if missing:
-        raise FileNotFoundError(
-            "Required pipeline files are missing:\n- " + "\n- ".join(missing)
-        )
-
-    # Avoid silently reusing outputs from a previous run. Existing outputs
-    # are not deleted automatically; the user must archive/clean them intentionally.
-    expected_fresh_outputs = [
-        RERUN / "Data" / "Processed" / "english_candidates_Sara.csv",
-        RERUN / "Data" / "Processed" / "duplicates_missing_processed_Remas.csv",
-        RERUN / "Data" / "Processed" / "text_cleaning_processed_Safa.csv.gz",
-        RERUN / "Data" / "Processed" / "train_Hadeel_english_corrected.csv.gz",
-        RERUN / "Data" / "Processed" / "test_Hadeel_model_ready.csv",
-    ]
-    existing = [str(path.relative_to(ROOT)) for path in expected_fresh_outputs if path.exists()]
-    if existing:
-        raise FileExistsError(
-            "Rerun_Results already contains outputs from an earlier run. "
-            "The pipeline will not delete or overwrite them automatically.\n"
-            "Archive the previous run or clear only the intended Rerun_Results "
-            "outputs after confirming they are no longer needed.\nExisting files:\n- "
-            + "\n- ".join(existing)
-        )
-
+        raise FileNotFoundError("Required pipeline files are missing:\n- " + "\n- ".join(missing))
+    raw = ROOT / "Data" / "rowdata.csv"
+    if not raw.is_file():
+        raise FileNotFoundError(f"Raw dataset missing: {raw}")
     log(f"Project root: {ROOT}")
     log(f"Python executable: {sys.executable}")
-    log(f"Python version: {sys.version.split()[0]}")
-    log(f"Rerun workspace: {RERUN}")
+    log(f"Python version: {sys.version.split()[0]} | OS: {platform.platform()}")
+
+
+def write_metadata(final_status: str, extra: dict | None = None) -> None:
+    meta = {
+        "project": "SmartTicket-NLP",
+        "run_id": STAMP,
+        "finished": datetime.now().astimezone().isoformat(),
+        "python": sys.version.split()[0],
+        "executable": sys.executable,
+        "platform": platform.platform(),
+        "final_status": final_status,
+        "stages": STAGES,
+        "log": LOG_PATH.relative_to(ROOT).as_posix(),
+    }
+    if extra:
+        meta.update(extra)
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    META_PATH.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="SmartTicket-NLP unified pipeline")
+    parser.add_argument("--skip-archive", action="store_true",
+                        help="Do not archive an existing Rerun_Results (the run will then stop if outputs exist).")
+    args = parser.parse_args()
+
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     LOG_PATH.write_text(
         "SmartTicket-NLP Unified Pipeline\n"
-        f"Started: {datetime.now().astimezone().isoformat()}\n",
-        encoding="utf-8",
-    )
-
+        f"Started: {datetime.now().astimezone().isoformat()}\n", encoding="utf-8")
     log("SMARTTICKET-NLP | UNIFIED END-TO-END PIPELINE")
-    log(f"Started: {datetime.now().astimezone().isoformat()}")
-
     try:
         validate_setup()
+        archived = None if args.skip_archive else archive_previous_rerun()
 
-        # 1. PREPROCESSING
-        run_stage("1/5 - Preprocessing", PREPROCESSING_RUNNER)
+        run_stage("0/7 - Environment validation", ROOT / "validate_environment.py")
+        run_stage("1/7 - Preprocessing (7 team stages)", ROOT / "run_preprocessing_pipeline.py")
         sync_rerun_reports("Preprocessing")
-
-        # 2. EDA
-        run_stage("2/5 - Exploratory Data Analysis", EDA_SCRIPT)
+        run_stage("2/7 - Exploratory Data Analysis", ROOT / "EDA" / "EDA_Raneem.py")
         sync_rerun_reports("EDA")
         sync_eda_figures()
-
-        # 3. FEATURE ENGINEERING
-        run_stage("3/5 - Feature Engineering", FEATURE_RUNNER)
+        run_stage("3/7 - Feature Engineering (6 team stages)", ROOT / "run_feature_engineering_pipeline.py")
         sync_rerun_reports("Feature Engineering")
-
-        # 4. MODEL TRAINING + CV COMPARISON
-        # The existing model runner promotes approved Rerun_Results data/features
-        # into the canonical Data/Processed and Features folders before training.
-        run_stage("4/5 - Model Training and Cross-Validation Comparison", MODEL_RUNNER)
-
-        # The existing model runner also executes Evaluation as its final internal
-        # step, after all models and the comparison outputs have been generated.
-        # Evaluation remains in its own project-level Evaluation/ directory.
+        run_stage("4/7 - CV splits, model training, CV comparison, final evaluation", ROOT / "run_models_pipeline.py")
         sync_rerun_reports("Model Training and Evaluation")
+        run_stage("5/7 - Inference artifact export", ROOT / "Application" / "export_inference_bundle.py")
+        run_stage("6/7 - Automatic report generation", ROOT / "generate_reports.py")
+        run_stage("7/7 - Output validation", ROOT / "validate_outputs.py")
 
-        required_outputs = [
-            ROOT / "Data" / "Processed" / "train_Hadeel_english_corrected.csv.gz",
-            ROOT / "Data" / "Processed" / "test_Hadeel_model_ready.csv",
-            ROOT / "Models" / "Model_Comparison" / "cv_comparison.csv",
-            ROOT / "Evaluation" / "test_comparison.csv",
-            ROOT / "Evaluation" / "evaluation_manifest.json",
-            ROOT / "Evaluation" / "Evaluation_Report.md",
-        ]
-        missing = [str(path.relative_to(ROOT)) for path in required_outputs if not path.is_file()]
-        if missing:
-            raise FileNotFoundError(
-                "Unified pipeline finished, but expected final outputs are missing:\n- "
-                + "\n- ".join(missing)
-            )
-
+        write_metadata("PASS", {"previous_rerun_archived_to": str(archived.relative_to(ROOT)) if archived else None})
         log("\n" + "=" * 80)
         log("UNIFIED PIPELINE COMPLETED SUCCESSFULLY.")
-        log("Order: Preprocessing -> EDA -> Feature Engineering -> Model Training -> Evaluation.")
-        log("Processed datasets/features were promoted by the model pipeline.")
-        log("Rerun reports were synchronized into the project Reports folder.")
-        log("Evaluation outputs remain in the separate Evaluation folder.")
         log(f"Backup of replaced reports/figures, if any: {ARCHIVE}")
         log(f"Run log: {LOG_PATH}")
+        log(f"Run metadata: {META_PATH}")
         log("=" * 80)
         return 0
-
-    except Exception as exc:
+    except KeyboardInterrupt:
+        write_metadata("INTERRUPTED")
+        log("\nINTERRUPTED by user.")
+        return 130
+    except Exception as exc:  # noqa: BLE001
         log("\nUNIFIED PIPELINE STOPPED.")
         log(f"ERROR: {exc}")
         log(traceback.format_exc())
-        log(f"See run log: {LOG_PATH}")
+        write_metadata("FAIL")
         return 1
 
 

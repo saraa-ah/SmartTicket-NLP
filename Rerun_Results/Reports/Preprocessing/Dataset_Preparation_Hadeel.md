@@ -1,6 +1,6 @@
 # NLP Processing & Dataset Preparation Report (Stage 4)
 
-*Generated automatically by `Preprocessing/Dataset_Preparation_Hadeel.py` on 2026-12-20 13:04:56. Every number below was computed by that execution.*
+*Generated automatically by `Preprocessing/Dataset_Preparation_Hadeel.py` on 2026-12-21 21:17:17. Every number below was computed by that execution.*
 
 ## 1. Project and Stage Information
 
@@ -18,7 +18,7 @@
 | Empty `cleaned_text` rows | 0 |
 | Unique `source_row_id` | 19,371 |
 | Loading | `pd.read_csv(path, encoding="utf-8-sig", keep_default_na=False)` |
-| Input SHA-256 | `48f0e271e295701d0bdb369e60c93fe264eeee16de7e3dde54940bbe62c4402b` |
+| Input SHA-256 | `641aebad66de191c28aacdf0bafeccf2b530f5846d9f62321e399efc9d45ca18` |
 
 ## 3. Operations Performed (in order)
 
@@ -511,14 +511,14 @@ Totals: 113 PASS, 1 WARNING, 0 FAIL.
 
 | File | Format | Rows | Columns | UTF-8 size (MiB) | File size (MiB) | SHA-256 |
 |---|---|---|---|---|---|---|
-| `Rerun_Results/Data/Processed/train_Hadeel.csv.gz` | .csv.gz | 15,497 | 31 | 47.14 | 7.84 | `dc9829efa9523e2b1cb93a0d7fd1bfa52c78eeb75402277bb9915666befa37ec` |
-| `Rerun_Results/Data/Processed/test_Hadeel.csv` | .csv | 3,874 | 31 | 11.83 | 11.83 | `1abd372b9c9dcb14e9d47659b9ecea2d7147854b82bc52f733169565a7894740` |
+| `Rerun_Results/Data/Processed/train_Hadeel.csv.gz` | .csv.gz | 15,497 | 31 | 47.14 | 7.84 | `19afd687438250d193ab705184ca8326e2ff3794835faeeba50e2e1cd48df236` |
+| `Rerun_Results/Data/Processed/test_Hadeel.csv` | .csv | 3,874 | 31 | 11.83 | 11.83 | `2cc65dfe9a733b9041e82a4ad8a232907446d754de3206f0203278cb1b6dade3` |
 
 Format rule: each dataset is saved as `.csv` when its UTF-8 size is <= 25 MiB and as `.csv.gz` otherwise; the rule is applied independently, and only one copy of each dataset exists. Read with `pd.read_csv(path, encoding="utf-8-sig", keep_default_na=False)`. Both files have the same 31 columns: the 26 Stage 3 columns, `tokens`, `lemmatized_text`, `processed_text`, `group_id`, `label_conflict_group`.
 
 ## 17. Execution Environment and Reproducibility Manifest
 
-- Python 3.13.18 on Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+- Python 3.13.15 on Windows-11-10.0.26300-SP0
 - Random seed: 42; folds: 5; test fold: 0
 
 ```json
@@ -540,7 +540,7 @@ Format rule: each dataset is saved as `.csv` when its UTF-8 size is <= 25 MiB an
   "input": {
     "file": "Rerun_Results/Data/Processed/text_cleaning_processed_Safa.csv.gz",
     "rows": 19371,
-    "sha256": "48f0e271e295701d0bdb369e60c93fe264eeee16de7e3dde54940bbe62c4402b"
+    "sha256": "641aebad66de191c28aacdf0bafeccf2b530f5846d9f62321e399efc9d45ca18"
   },
   "min_edge_similarity": 0.6,
   "n_folds": 5,
@@ -548,16 +548,16 @@ Format rule: each dataset is saved as `.csv` when its UTF-8 size is <= 25 MiB an
     "test": {
       "columns": 31,
       "file": "Rerun_Results/Data/Processed/test_Hadeel.csv",
-      "file_bytes": 12399500,
+      "file_bytes": 12399502,
       "rows": 3874,
-      "sha256": "1abd372b9c9dcb14e9d47659b9ecea2d7147854b82bc52f733169565a7894740"
+      "sha256": "2cc65dfe9a733b9041e82a4ad8a232907446d754de3206f0203278cb1b6dade3"
     },
     "train": {
       "columns": 31,
       "file": "Rerun_Results/Data/Processed/train_Hadeel.csv.gz",
-      "file_bytes": 8221628,
+      "file_bytes": 8221716,
       "rows": 15497,
-      "sha256": "dc9829efa9523e2b1cb93a0d7fd1bfa52c78eeb75402277bb9915666befa37ec"
+      "sha256": "19afd687438250d193ab705184ca8326e2ff3794835faeeba50e2e1cd48df236"
     }
   },
   "packages": {
@@ -568,7 +568,7 @@ Format rule: each dataset is saved as `.csv` when its UTF-8 size is <= 25 MiB an
     "scipy": "1.18.1",
     "spacy": "3.8.18"
   },
-  "python": "3.13.18",
+  "python": "3.13.15",
   "random_state": 42,
   "script": "Preprocessing/Dataset_Preparation_Hadeel.py",
   "size_limit_bytes": 26214400,
