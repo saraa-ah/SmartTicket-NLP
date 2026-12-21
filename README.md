@@ -1,129 +1,218 @@
-# SmartTicket-NLP
-## Smart Ticket Routing and Classification System
+# SmartTicket-NLP: Smart Support Ticket Routing and Classification System
 
-University NLP project that predicts the **queue** (department, 10 classes) and the **priority** (low / medium / high) of a customer-support ticket from its **subject** and **description**. The repository contains the complete, reproducible pipeline (preprocessing, EDA, feature engineering, four models, evaluation), the saved models and reports, a test suite, and a Streamlit application. It is an academic project, not a production system.
+A university NLP project that classifies customer-support tickets into the responsible **queue** (department, 10 classes) and a **priority** level (low, medium, high) from the ticket **subject** and **description**. The repository holds the complete pipeline (preprocessing, EDA, feature engineering, four models, evaluation), the saved models and reports, a test suite, Windows and Linux run scripts, and a Streamlit application.
 
-**Team:** Hadeel (team leader), Sara, Remas, Safa, Raneem. Contribution details: [`Reports/Team_Contribution_Verification.md`](Reports/Team_Contribution_Verification.md).
+## Table of contents
+1. [Problem statement and objectives](#1-problem-statement-and-objectives)
+2. [Dataset](#2-dataset)
+3. [Technologies](#3-technologies)
+4. [Architecture and folder structure](#4-architecture-and-folder-structure)
+5. [Pipeline overview](#5-pipeline-overview)
+6. [Preprocessing](#6-preprocessing)
+7. [Exploratory data analysis](#7-exploratory-data-analysis)
+8. [Feature engineering](#8-feature-engineering)
+9. [Models](#9-models)
+10. [Evaluation and verified results](#10-evaluation-and-verified-results)
+11. [Streamlit application](#11-streamlit-application)
+12. [Installation](#12-installation)
+13. [Running the project](#13-running-the-project)
+14. [Testing and validation](#14-testing-and-validation)
+15. [Reports and documentation](#15-reports-and-documentation)
+16. [Team contributions](#16-team-contributions)
+17. [Project summary](#17-project-summary)
 
-## 1. Results at a glance
+## 1. Problem statement and objectives
+Support teams receive tickets as free text. Routing each ticket to the right department and judging its urgency by hand is slow and inconsistent. SmartTicket-NLP trains classical machine-learning models to suggest both decisions.
 
-| Target | Selected model (by cross-validation) | Test macro-F1 | Test accuracy |
-|---|---|---:|---:|
-| Queue | Linear SVM | 0.3538 | 0.3938 |
-| Priority | Logistic Regression | 0.4331 | 0.4513 |
-
-Scores are modest by design of the data: classes overlap, the queue imbalance is 21.27:1, and 143 groups of near-identical tickets carry conflicting labels. Models were selected on cross-validation only; the test set was scored once. See `Deliverables/SmartTicket-NLP-Project-Documentation.docx` for the full report.
+Objectives: (1) build a reproducible text pipeline from raw data to saved models; (2) prevent data leakage (near-duplicate tickets stay on one side of the split; every fitted component uses training data only); (3) compare four model families fairly with shared group-aware cross-validation and select models by cross-validation only; (4) report held-out test results honestly; (5) provide a working application and an environment that runs on Windows and Linux.
 
 ## 2. Dataset
+The team searched for and selected an existing Kaggle dataset, **Customer IT Support - Ticket Dataset** by Tobias Bueck (original file `aa_dataset-tickets-multi-lang-5-2-50-version.csv`; 28,587 rows, 16 columns), stored unchanged as [`Data/rowdata.csv`](Data/rowdata.csv). The data was not collected by the team.
 
-The project uses the Kaggle dataset **Customer IT Support - Ticket Dataset** by Tobias Bueck (original file `aa_dataset-tickets-multi-lang-5-2-50-version.csv`, 28,587 rows, 16 columns), stored unchanged as `Data/rowdata.csv`.
+- URL recorded in the repository: https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets
+- **Dataset source:** the team-provided Kaggle link is: https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets. The dataset was selected from Kaggle and is credited to its publisher.
+- The original annotation guidelines are unavailable, so `queue` and `priority` labels are used as supplied.
 
-- **Dataset URL recorded by the team:** https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets
-- **Status: requires confirmation.** The URL appears only in the original README. The Kaggle page could not be opened while this documentation was prepared, and the project's own language-filtering report says that the URL and licence are not recorded in repository metadata. Please open the page, confirm the URL and note the licence shown there before submission. This README makes no licence claim.
-- The original annotation guidelines are not available, so the supplied labels are preserved as they are.
+| Stage | Records | Columns |
+|---|---:|---:|
+| Raw dataset (`Data/rowdata.csv`) | 28,587 | 16 |
+| English candidates (`Data/Processed/english_candidates_Sara.csv`) | 19,371 | 23 |
+| Training set (`Data/Processed/train_Hadeel_english_corrected.csv.gz`) | 15,497 | 31 |
+| Test set before manual exclusion | 3,874 | 31 |
+| Final test set (`Data/Processed/test_Hadeel_model_ready.csv`) | 3,873 | 31 |
+| Modelling data (train + final test) | 19,370 | 31 |
 
-### Dataset Dimensions
+Queue distribution is skewed (imbalance 21.27:1; priority 1.96:1). 143 groups of near-identical tickets (1,188 tickets) carry differing labels; labels were not altered.
 
-| Dataset Stage / Artifact | Records | Columns | Notes |
-|---|---:|---:|---|
-| Original raw dataset (`Data/rowdata.csv`) | 28,587 | 16 | Raw multilingual tickets |
-| English candidate dataset (`Data/Processed/english_candidates_Sara.csv`) | 19,371 | 23 | 16 original + 7 traceability and language-detection columns |
-| Training set (`Data/Processed/train_Hadeel_english_corrected.csv.gz`) | 15,497 | 31 | 80.00% group-aware split; German text corrected |
-| Test set before manual exclusion (`Rerun_Results/Data/Processed/test_Hadeel_english_corrected.csv`) | 3,874 | 31 | 20.00% group-aware split; German text corrected |
-| Manually excluded test record (`source_row_id = 9697`) | 1 | — | Approved manual exception after pair review |
-| Final test set (`Data/Processed/test_Hadeel_model_ready.csv`) | 3,873 | 31 | Held-out evaluation set after manual exclusion |
-| Final records used for modeling (Train + Final Test) | 19,370 | 31 | 15,497 training + 3,873 final test records |
+## 3. Technologies
+Python 3.13, pandas 3.0.5, NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1, spaCy 3.8.18 (`en_core_web_sm` 3.8.0), Lingua 2.2.0, matplotlib 3.11.2, Streamlit 1.68.0, pytest 9.2.0 (exact pins in [`requirements.txt`](requirements.txt)). One virtual environment (`.venv`) and one requirements file serve the whole repository.
 
-### Original vs. Preprocessing-Generated Columns
-
-- **Original dataset columns (16):** `subject`, `body`, `answer`, `type`, `queue`, `priority`, `language`, `version`, `tag_1`, `tag_2`, `tag_3`, `tag_4`, `tag_5`, `tag_6`, `tag_7`, `tag_8`.
-- **Stage 1 — Language Filtering (+7 columns → 23 total):** `source_row_id`, `predicted_language`, `detection_confidence`, `english_confidence`, `language_filter_category`, `filter_reason`, `detection_evidence`.
-- **Stage 3 — Text Cleaning (+3 columns → 26 total):** `cleaned_subject`, `cleaned_body`, `cleaned_text`.
-- **Stage 4 — Dataset Preparation & NLP Processing (+5 columns → 31 total):** `tokens`, `lemmatized_text`, `processed_text`, `group_id`, `label_conflict_group`.
-
-Post-resolution and audit-only columns (such as `answer`, `type`, `tag_1`–`tag_8`, `language`, `version`, identifiers, and grouping/conflict metadata) are excluded from model features.
-
-### Dataset Preparation and Holdout Test Set Usage
-
-The preprocessing portion of the overall project workflow runs seven sequential stages:
-
-1. Language detection and English-language filtering using Lingua.
-2. Duplicate and missing-value inspection and handling.
-3. Text cleaning.
-4. spaCy tokenization/lemmatization, near-duplicate grouping, and group-aware stratified 80/20 train/test splitting.
-5. Reviewed German-to-English text correction.
-6. Approved manual exclusion of one test record (`source_row_id = 9697`).
-7. Final read-only preprocessing validation.
-
-One test record (`source_row_id = 9697`) was manually excluded following review and approval ([`Reports/Preprocessing/Manual_Test_Exclusion_9697.md`](Reports/Preprocessing/Manual_Test_Exclusion_9697.md)). This was an explicitly documented manual exception rather than an automatic duplicate-removal rule or a change to the frozen Stage 4 grouping thresholds.
-
-The held-out test set was excluded from:
-
-- Classifier training.
-- Feature transformation fitting (TF-IDF vectorization, numerical scaling, and Chi-square feature selection).
-- Hyperparameter selection.
-- Cross-validation-based model selection.
-
-To maintain methodological transparency, the held-out test set was not completely untouched across every non-modeling stage. Documented activities involving the test set include: reviewed dictionary-based German text correction (60 test tickets updated alongside 240 training tickets), descriptive EDA summaries of label distributions and conflict counts (whereas text-length, vocabulary, and frequent-word analyses used training data only), cross-split similarity validation, transform-only application of training-fitted feature pipelines, and the approved manual exclusion of `source_row_id = 9697`. These documented preprocessing, audit, and transform-only steps are distinct from direct classifier training or hyperparameter-selection leakage. Final test scoring was executed only after cross-validation-based model selection was frozen in [`Models/Model_Comparison/cv_selection.json`](Models/Model_Comparison/cv_selection.json).
-
-
-## 3. Quick start (Windows 10/11, PowerShell)
-
-Requires Python 3.13 (64-bit) on the PATH. Nothing needs WSL or Docker. The scripts use a per-process execution-policy bypass only; no permanent policy change is made.
-
-```powershell
-cd path\to\SmartTicket-NLP
-powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_windows.ps1        # creates .venv, installs requirements.txt, validates
-powershell -NoProfile -ExecutionPolicy Bypass -File .\run_pipeline_windows.ps1 # full pipeline (about 15 minutes)
-powershell -NoProfile -ExecutionPolicy Bypass -File .\run_app_windows.ps1      # Streamlit app at http://localhost:8501
+## 4. Architecture and folder structure
+```text
+SmartTicket-NLP/
+├── Data/                     raw data (rowdata.csv) and model-ready train/test (Processed/)
+├── Preprocessing/            7 team scripts, one per preprocessing stage
+├── EDA/                      EDA_Raneem.py and figures (Figures_Raneem/)
+├── Feature Engineering/      tasks 01-05, 04_Imbalance_Validation.py, feature_transformers.py
+├── Features/                 saved vectorisers, scalers, sparse matrices, experiment results
+├── Models/                   Model_One (LR), Model_Two (SVM), Model_Three (NB), Random_Forest,
+│                             Shared (CV splits), Model_Comparison
+├── Evaluation/               evaluate_models.py, test metrics, confusion matrices, manifest
+├── Application/              app.py, inference.py, export_inference_bundle.py, inference_manifest.json
+├── tests/                    pytest suite (48 tests)
+├── Reports/                  stage reports, Auto/ (generated), Execution_Logs/
+├── Rerun_Results/            outputs of the latest preprocessing/EDA/feature run (regenerable)
+├── Archive/                  historical files; replaced results are moved here, never deleted
+├── run_unified_pipeline.py   whole pipeline (8 stages)
+├── run_preprocessing_pipeline.py, run_feature_engineering_pipeline.py, run_models_pipeline.py
+├── validate_environment.py, validate_outputs.py, generate_reports.py
+├── setup_windows.ps1, run_pipeline_windows.ps1, run_app_windows.ps1
+└── requirements.txt, WINDOWS_SETUP.md, PROJECT_STRUCTURE.md, METHODOLOGY.md, TESTING_REPORT.md, ...
 ```
 
-**Verification status:** these scripts were written and reviewed but have **not yet been executed on Windows**; the whole workflow was executed and tested on Linux (Python 3.13.18). If spaCy fails with an "Application Control policy" message on a managed PC, see [`WINDOWS_SETUP.md`](WINDOWS_SETUP.md).
+## 5. Pipeline overview
+Execution order of [`run_unified_pipeline.py`](run_unified_pipeline.py):
 
-## 4. Quick start (Linux / macOS)
+| # | Stage | Script |
+|---|---|---|
+| 0 | Environment validation | `validate_environment.py` |
+| 1 | Preprocessing (7 team stages) | `run_preprocessing_pipeline.py` |
+| 2 | EDA | `EDA/EDA_Raneem.py` |
+| 3 | Feature engineering (tasks 1-5) | `run_feature_engineering_pipeline.py` |
+| 4 | CV splits, four models, CV comparison, held-out evaluation | `run_models_pipeline.py` |
+| 5 | Inference manifest and parity self-test | `Application/export_inference_bundle.py` |
+| 6 | Automatic reports | `generate_reports.py` |
+| 7 | Output validation | `validate_outputs.py` |
 
+An existing `Rerun_Results/` is moved to `Archive/` before a full run; nothing is deleted. Logs and JSON metadata go to `Reports/Execution_Logs/`.
+
+## 6. Preprocessing
+Run order in the code (`run_preprocessing_pipeline.py`):
+1. **Language filtering** (Sara, `Preprocessing/language_filtering_sara.py`): Lingua detection; 19,371 English candidates, 8,883 non-English and 333 uncertain tickets excluded.
+2. **Duplicates and missing values** (Remas, `Duplicates_Missing_Remas.py`): exact-duplicate check (none found), missing/blank value standardisation.
+3. **Text cleaning** (Safa, `Text_Cleaning_Safa.py`): lower-casing, markup/URL/e-mail removal, whitespace normalisation; anonymisation placeholders kept. No tokenisation here.
+4. **Dataset preparation** (Hadeel, `Dataset_Preparation_Hadeel.py`): spaCy tokenisation, lemmatisation, stop-word handling with protected terms, near-duplicate grouping, group-aware stratified 80/20 split.
+5. **German text correction** (Hadeel, `German_Text_Correction_Hadeel.py`): reviewed token-exact dictionary; 300 tickets changed (240 train, 60 test); labels unchanged.
+6. **Manual exclusion** (Hadeel, `Exclude_Manual_Test_Ticket.py`): removes test ticket `source_row_id` 9697, a near-paraphrase of training ticket 8557 (documented in `Reports/Preprocessing/Manual_Test_Exclusion_9697.md`).
+7. **Validation** (Hadeel, `Validate_Preprocessing_Hadeel.py`): final checks cover schema, dimensions, identifiers, labels, derived-column alignment, and train/test separation.
+
+## 7. Exploratory data analysis
+`EDA/EDA_Raneem.py` (Raneem) produces queue and priority distributions, queue-by-priority view, text-length comparison, vocabulary and frequent-word analyses in `EDA/Figures_Raneem/`. Median ticket length falls from 59.0 to 40.0 tokens and vocabulary from 9,971 to 3,691 types (training set).
+
+## 8. Feature engineering
+| Task | Content | Owner | Script |
+|---|---|---|---|
+| 1 | TF-IDF unigram and bigram vectorisation, fitted on train only | Hadeel | `01_TFIDF_Vectorization_Hadeel.py` |
+| 2 | N-gram and chi-square feature selection study | Sara | `02_Ngrams_Feature_Selection_Sara.py` |
+| 3 | Five numerical features (`word_count`, `char_count`, `subject_length`, `body_length`, `has_subject`) | Remas | `03_Additional_Feature_Engineering_Remas.py` |
+| 4 | Feature integration, scaling, imbalance validation | Raneem | `04_Feature_Integration_Raneem.py`, `04_Imbalance_Validation.py` |
+| 5 | Feature evaluation (experiments A-I) | Safa | `05_Feature_Evaluation_Safa.py` |
+| - | Shared feature transformers | Hadeel | `feature_transformers.py` |
+
+Selected: queue = TF-IDF 1-2 grams (47,712 features); priority = same plus the five numeric features (47,717 features).
+
+## 9. Models
+All four use the same features, shared saved 3-fold `StratifiedGroupKFold` splits (`Models/Shared/`), class-balanced weights where supported, and cross-validated hyperparameters.
+
+| Model | Owner | Folder |
+|---|---|---|
+| Logistic Regression | Sara | `Models/Model_One/` |
+| Linear SVM | Hadeel | `Models/Model_Two/` |
+| Multinomial Naive Bayes | Remas | `Models/Model_Three/` |
+| Random Forest | Safa | `Models/Random_Forest/` |
+| Comparison and selection | Raneem | `Models/Model_Comparison/` |
+
+## 10. Evaluation and verified results
+Models are selected by mean cross-validation macro-F1 on training data (`Models/Model_Comparison/cv_selection.json`), then scored once on the held-out test set (3,873 tickets). Values below come from `Models/Model_Comparison/cv_comparison.csv` and `Evaluation/test_comparison.csv` of the Windows 11 run (Python 3.13.15).
+
+**Queue** (selected by CV: Linear SVM)
+
+| Model | CV macro-F1 | Test macro-F1 | Test accuracy | Test weighted-F1 |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 0.3341 | 0.3475 | 0.3940 | 0.3923 |
+| Linear SVM | 0.3356 | 0.3539 | 0.3940 | 0.3932 |
+| Multinomial Naive Bayes | 0.3074 | 0.3282 | 0.3834 | 0.3837 |
+| Random Forest | 0.3250 | 0.3472 | 0.4185 | 0.4019 |
+
+**Priority** (selected by CV: Logistic Regression)
+
+| Model | CV macro-F1 | Test macro-F1 | Test accuracy | Test weighted-F1 |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 0.4247 | 0.4324 | 0.4506 | 0.4536 |
+| Linear SVM | 0.4204 | 0.4264 | 0.4557 | 0.4532 |
+| Multinomial Naive Bayes | 0.4217 | 0.4208 | 0.4451 | 0.4437 |
+| Random Forest | 0.4177 | 0.4300 | 0.4725 | 0.4610 |
+
+Selected models on the held-out test set: queue **0.3539** macro-F1 (accuracy 0.3940); priority **0.4324** macro-F1 (accuracy 0.4506). Macro-F1 was used as the primary selection metric to account for class imbalance, while accuracy and weighted-F1 provide complementary views of performance. Confusion matrices: `Evaluation/queue_confusion_matrix.png`, `Evaluation/priority_confusion_matrix.png`.
+
+## 11. Streamlit application
+`Application/app.py` takes a **Ticket Subject** and **Ticket Description** and shows the **Predicted Queue** and **Predicted Priority** with the model name and top score, expandable ranked scores and the preprocessing applied, a button that loads a random real test ticket, and a sidebar with model information. It uses the real saved models frozen by cross-validation, the team's own cleaning and spaCy code, and the saved TF-IDF vectoriser and scaler. Nothing is fitted at prediction time. Linear SVM has no probabilities, so its numbers are relative scores. It is intended for English tickets.
+
+## 12. Installation
+Requires Python 3.13 (64-bit).
+
+**Windows 10/11 (PowerShell, no WSL or Docker):**
+```powershell
+cd path\to\SmartTicket-NLP
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_windows.ps1
+```
+`-ExecutionPolicy Bypass` applies to that one process only. The script creates `.venv`, installs `requirements.txt` and validates the environment (`-Recreate` rebuilds the venv, `-SkipValidation` skips the check). See [`WINDOWS_SETUP.md`](WINDOWS_SETUP.md).
+
+**Linux / macOS:**
 ```bash
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python validate_environment.py
-.venv/bin/python run_unified_pipeline.py        # all stages, with logs in Reports/Execution_Logs/
-.venv/bin/python -m pytest -q tests             # 48 tests
-.venv/bin/python -m streamlit run Application/app.py
 ```
 
-The unified pipeline never deletes earlier results: an existing `Rerun_Results/` and replaced reports are moved to `Archive/`. There is exactly one environment (`.venv`) and one dependency file (`requirements.txt`).
+## 13. Running the project
+Required order for a first run: setup, environment validation, pipeline (or the stages), output validation, tests, application. Individual stages are optional.
 
-## 5. Streamlit application
+| Step | Windows (PowerShell, from the project root) | Linux / macOS |
+|---|---|---|
+| Validate environment | `.\.venv\Scripts\python.exe validate_environment.py` | `.venv/bin/python validate_environment.py` |
+| **Full pipeline** (+ pytest) | `powershell -NoProfile -ExecutionPolicy Bypass -File .\run_pipeline_windows.ps1` (`-SkipTests` to skip pytest) | `.venv/bin/python run_unified_pipeline.py` |
+| Preprocessing only | `.\.venv\Scripts\python.exe run_preprocessing_pipeline.py` | `.venv/bin/python run_preprocessing_pipeline.py` |
+| EDA only | `.\.venv\Scripts\python.exe EDA\EDA_Raneem.py` | `.venv/bin/python EDA/EDA_Raneem.py` |
+| Feature engineering only | `.\.venv\Scripts\python.exe run_feature_engineering_pipeline.py` | `.venv/bin/python run_feature_engineering_pipeline.py` |
+| Models + evaluation only | `.\.venv\Scripts\python.exe run_models_pipeline.py` | `.venv/bin/python run_models_pipeline.py` |
+| Refresh inference manifest | `.\.venv\Scripts\python.exe Application\export_inference_bundle.py` | `.venv/bin/python Application/export_inference_bundle.py` |
+| Generate reports | `.\.venv\Scripts\python.exe generate_reports.py` | `.venv/bin/python generate_reports.py` |
+| Validate outputs | `.\.venv\Scripts\python.exe validate_outputs.py` | `.venv/bin/python validate_outputs.py` |
+| **Application** | `powershell -NoProfile -ExecutionPolicy Bypass -File .\run_app_windows.ps1` (`-Port`, `-NoBrowser`) | `.venv/bin/python -m streamlit run Application/app.py` |
 
-`Application/app.py` takes a **Subject** and a **Description** and returns the **Predicted Queue** and **Predicted Priority**, with ranked scores and the preprocessing trace. It uses the real saved models selected by cross-validation, the team's own cleaning and spaCy preprocessing code, and the saved TF-IDF vectoriser and scaler; nothing is fitted at prediction time. The Linear SVM has no probabilities, so its scores are labelled "relative score". The original repository did not contain an application; it was added during the final repair.
+The application opens at http://localhost:8501. The full pipeline took about 15 minutes on a 2-CPU Linux machine; on the team's Windows 11 machine the preprocessing stage alone took about 14.5 minutes.
 
-## 6. Workflow
+## 14. Testing and validation
+```bash
+.venv/bin/python -m pytest -q tests          # Windows: .\.venv\Scripts\python.exe -m pytest -q tests
+```
+48 automated tests covering data, preprocessing, features, models, inference, application behaviour, and pipeline integrity. Detailed results: [`TESTING_REPORT.md`](TESTING_REPORT.md), [`EXECUTION_AND_VALIDATION_REPORT.md`](EXECUTION_AND_VALIDATION_REPORT.md).
 
-1. Raw dataset. 2. Language filtering (Sara). 3. Duplicates and missing values (Remas). 4. Text cleaning (Safa). 5. spaCy dataset preparation, near-duplicate groups and group-aware 80/20 split (Hadeel). 6. German-term correction and one approved manual test-ticket exclusion (Hadeel). 7. Preprocessing validation (Hadeel). 8. EDA (Raneem). 9. Feature engineering tasks 1-5 (Hadeel, Sara, Remas, Raneem, Safa). 10. Four models with shared group-aware 3-fold CV (Sara: Logistic Regression, Hadeel: Linear SVM, Remas: Multinomial Naive Bayes, Safa: Random Forest). 11. CV comparison and held-out evaluation (Raneem). Details: [`METHODOLOGY.md`](METHODOLOGY.md).
+## 15. Reports and documentation
+[`WINDOWS_SETUP.md`](WINDOWS_SETUP.md), [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md), [`METHODOLOGY.md`](METHODOLOGY.md), [`TESTING_REPORT.md`](TESTING_REPORT.md), [`EXECUTION_AND_VALIDATION_REPORT.md`](EXECUTION_AND_VALIDATION_REPORT.md), [`CHANGELOG.md`](CHANGELOG.md), [`Reports/Team_Contribution_Verification.md`](Reports/Team_Contribution_Verification.md), `Reports/Preprocessing/`, `Reports/FeatureEngineering/`, `Reports/Auto/` (generated), [`Models/Model_Comparison/Model_Comparison_Report.md`](Models/Model_Comparison/Model_Comparison_Report.md), [`Evaluation/Evaluation_Report.md`](Evaluation/Evaluation_Report.md).
 
-## 7. Documentation map
+## 16. Team contributions
+| Area | Member | Contribution |
+|---|---|---|
+| Introduction, dataset selection | Hadeel (team leader) | Project introduction and objectives, selection of the Kaggle dataset, workflow overview |
+| Preprocessing | Sara | Language detection and English filtering |
+| | Remas | Duplicate and missing-value handling |
+| | Safa | Text cleaning |
+| | Hadeel | Tokenisation, lemmatisation, stop-words, German correction, ticket exclusion, final validation |
+| EDA | Raneem | Post-preprocessing analysis and visualisations |
+| Feature engineering | Hadeel / Sara / Remas / Raneem / Safa | TF-IDF / n-gram selection / numerical features / integration and imbalance validation / feature evaluation; shared transformers (Hadeel) |
+| Models | Sara / Hadeel / Remas / Safa | Logistic Regression / Linear SVM / Multinomial Naive Bayes / Random Forest; shared modelling components (Hadeel) |
+| Comparison and evaluation | Raneem | Model comparison, evaluation methodology, metrics, interpretation |
+| Integration and validation | Hadeel | Requirements and environment unification, pipeline integration, Windows and Linux execution, re-runs and validation |
+| Application | Hadeel | Streamlit application and inference integration |
+| Documentation | Hadeel; team | Technical documentation; the team reviewed the presentation |
 
-| File | Content |
-|---|---|
-| `Deliverables/SmartTicket-NLP-Project-Documentation.docx` | Full academic report |
-| `Deliverables/SmartTicket-NLP-Project-Presentation.pptx`, `Presentation-Speaker-Guide.docx` | 20-minute talk (5 speakers) |
-| `PROJECT_STRUCTURE.md`, `METHODOLOGY.md` | Layout and methods |
-| `WINDOWS_SETUP.md` | Windows installation and troubleshooting |
-| `EXECUTION_AND_VALIDATION_REPORT.md`, `TESTING_REPORT.md` | What was run and verified, and how |
-| `Reports/Preservation_Audit.md`, `Reports/Team_Contribution_Verification.md`, `CHANGELOG.md` | Preservation, contributions, changes |
-| `Reports/Auto/` | Reports generated by Python from the actual result files |
+The team contribution summary reflects the agreed division of work and the corresponding project stages. The name **Remas** is used consistently throughout this README.
 
-## 8. Known limitations and open items
+## 17. Project summary
 
-- Windows execution of the PowerShell scripts is unverified; the spaCy Application Control block on a policy-restricted PC could not be reproduced here and is not bypassed.
-- Dataset URL and licence need confirmation (section 2).
-- The German-correction mapping was self-derived (an earlier 233-ticket list was unavailable) and should be reviewed.
-- An archived report lists 145 conflict groups, the current reports 143; not reconciled.
-- Two test tickets have lexical cosine similarity of at least 0.90 to a training ticket (documented validation warning).
-- Logistic Regression results differ slightly from the first team run when regenerated (iterative solver); regenerated values are the current ones and the originals are archived.
+SmartTicket-NLP brings together the team's work across dataset selection, preprocessing, exploratory analysis, feature engineering, model development, evaluation, and application integration. The final system includes four trained model families, a reproducible end-to-end workflow, saved inference artifacts, automated tests, technical reports, and a Streamlit interface for predicting a ticket's queue and priority.
 
-## 9. Git history
+The selected models are Linear SVM for queue classification and Logistic Regression for priority classification. The final held-out evaluation, pipeline components, and application artifacts are documented in the linked project reports.
 
-The `.git` repository (branches Hadeel, Raneem-hlial, Remas12, safa, saraa) is unchanged. Because of a 499 MiB per-file delivery limit it is shipped as a second archive, `SmartTicket-NLP-git-history.zip`, next to `SmartTicket-NLP-Final.zip`. To restore it, extract that archive and copy the `.git` folder into the project root.
-
-The superseded trial run `Archive/Rerun_Results_before_full_run_20261221_175512/` (an intermediate rerun whose results are fully superseded by `Rerun_Results/`) is also delivered separately as `SmartTicket-NLP-superseded-trial-run.zip` because of the 400 MiB upload limit. To restore it, extract the archive into the project root (it contains the path `SmartTicket-NLP-Fixed/Archive/...`; copy the `Archive` content into place). The team's original rerun results are inside the main ZIP at `Archive/Rerun_Results_before_full_run_20261221_174554/`.
+The project was developed collaboratively by the five team members, with Hadeel leading dataset selection, several technical stages, final integration, and the Streamlit application.
