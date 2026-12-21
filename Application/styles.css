@@ -1,0 +1,890 @@
+/* ============================================================================
+   SmartTicket AI — Forced Light-Theme Stylesheet
+   Palette:
+     Main background:      #F5F7FB
+     Cards & inputs:       #FFFFFF
+     Header & sidebar:     #13264B
+     Primary buttons:      #2563EB
+     Main text:            #0F172A
+     Secondary text:       #475569
+     Borders:              #E2E8F0
+     High priority:        #DC2626
+     Medium priority:      #D97706
+     Low priority:         #16A34A
+   ============================================================================ */
+
+:root,
+html,
+body,
+.stApp {
+    color-scheme: light !important;
+    --primary-color: #2563EB !important;
+    --background-color: #F5F7FB !important;
+    --secondary-background-color: #FFFFFF !important;
+    --text-color: #0F172A !important;
+    --stai-bg: #F5F7FB;
+    --stai-surface: #FFFFFF;
+    --stai-navy: #13264B;
+    --stai-navy-hover: #1D3566;
+    --stai-primary: #2563EB;
+    --stai-primary-hover: #1D4ED8;
+    --stai-text: #0F172A;
+    --stai-muted: #475569;
+    --stai-border: #E2E8F0;
+    --stai-high: #DC2626;
+    --stai-medium: #D97706;
+    --stai-low: #16A34A;
+    font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+/* Force light surfaces regardless of OS/browser or Streamlit dark mode */
+html,
+body,
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stAppViewContainer"] > .main {
+    background-color: #F5F7FB !important;
+    color: #0F172A !important;
+}
+
+[data-testid="stMainBlockContainer"],
+.block-container {
+    padding-top: 4.5rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1320px !important;
+}
+
+/* ============================================================================
+   TOP HEADER BAR (#13264B)
+   ============================================================================ */
+
+header[data-testid="stHeader"] {
+    background-color: #13264B !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+header[data-testid="stHeader"] button,
+header[data-testid="stHeader"] span,
+header[data-testid="stHeader"] a,
+[data-testid="stToolbar"] button,
+[data-testid="stToolbar"] span,
+[data-testid="stExpandSidebarButton"] button {
+    color: #FFFFFF !important;
+}
+
+header[data-testid="stHeader"] svg,
+[data-testid="stToolbar"] svg,
+[data-testid="stExpandSidebarButton"] svg {
+    color: #FFFFFF !important;
+    fill: currentColor !important;
+}
+
+header[data-testid="stHeader"] svg rect[fill="none"],
+[data-testid="stToolbar"] svg rect[fill="none"] {
+    fill: none !important;
+}
+
+[data-testid="stDecoration"] {
+    background: #2563EB !important;
+    height: 3px !important;
+}
+
+/* ============================================================================
+   SIDEBAR (#13264B)
+   ============================================================================ */
+
+section[data-testid="stSidebar"],
+section[data-testid="stSidebar"] > div {
+    background-color: #13264B !important;
+    color: #F8FAFC !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] li,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] strong {
+    color: #F8FAFC !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {
+    color: #CBD5E1 !important;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    margin: 1rem 0 !important;
+}
+
+section[data-testid="stSidebar"] code {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 5px !important;
+    padding: 0.1rem 0.35rem !important;
+    font-size: 0.82rem !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+/* Sidebar Demo Ticket Buttons */
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"],
+section[data-testid="stSidebar"] .stButton > button {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 9px !important;
+    padding: 0.52rem 0.8rem !important;
+    font-weight: 500 !important;
+    font-size: 0.88rem !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease !important;
+}
+
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] *,
+section[data-testid="stSidebar"] .stButton > button * {
+    color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"]:hover,
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: #2563EB !important;
+    border-color: #2563EB !important;
+    color: #FFFFFF !important;
+}
+
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"]:focus,
+section[data-testid="stSidebar"] .stButton > button:focus {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45) !important;
+    outline: none !important;
+}
+
+.stai-sidebar-brand {
+    padding: 0.2rem 0 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    margin-bottom: 0.85rem;
+}
+
+.stai-sidebar-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.15rem 0;
+}
+
+.stai-sidebar-sub {
+    font-size: 0.8rem;
+    color: #CBD5E1 !important;
+    margin: 0;
+}
+
+.stai-sidebar-section {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #93C5FD !important;
+    margin: 0.6rem 0 0.45rem 0;
+}
+
+.stai-sidebar-card {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 0.75rem 0.85rem;
+    margin-top: 0.45rem;
+}
+
+.stai-sidebar-kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    padding: 0.24rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 0.5rem;
+}
+
+.stai-sidebar-kv:last-child {
+    border-bottom: none;
+}
+
+.stai-sidebar-k {
+    color: #CBD5E1 !important;
+}
+
+.stai-sidebar-v {
+    color: #FFFFFF !important;
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+}
+
+.stai-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.55rem;
+}
+
+.stai-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.stai-pill-ok {
+    background-color: #16A34A;
+    color: #FFFFFF !important;
+}
+
+.stai-pill-warn {
+    background-color: #D97706;
+    color: #FFFFFF !important;
+}
+
+.stai-pill-err {
+    background-color: #DC2626;
+    color: #FFFFFF !important;
+}
+
+/* ============================================================================
+   MAIN AREA TYPOGRAPHY & BASE ELEMENTS (#0F172A & #475569)
+   ============================================================================ */
+
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] h4,
+[data-testid="stMain"] p,
+[data-testid="stMain"] li,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] strong {
+    color: #0F172A !important;
+}
+
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3 {
+    letter-spacing: -0.015em;
+    font-weight: 700 !important;
+}
+
+[data-testid="stMain"] [data-testid="stCaptionContainer"],
+[data-testid="stMain"] [data-testid="stCaptionContainer"] * {
+    color: #475569 !important;
+    font-size: 0.85rem !important;
+}
+
+[data-testid="stMain"] hr {
+    border-color: #E2E8F0 !important;
+}
+
+[data-testid="stMain"] [data-testid="stWidgetLabel"],
+[data-testid="stMain"] [data-testid="stWidgetLabel"] * {
+    color: #0F172A !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+}
+
+[data-testid="stMain"] [data-testid="stTooltipIcon"] svg {
+    color: #475569 !important;
+    fill: #475569 !important;
+}
+
+[data-testid="stMain"] [data-testid="InputInstructions"],
+[data-testid="stMain"] [data-testid="InputInstructions"] * {
+    color: #475569 !important;
+}
+
+/* ============================================================================
+   HERO BANNER (#13264B)
+   ============================================================================ */
+
+.stai-hero {
+    background: linear-gradient(135deg, #13264B 0%, #1B3569 100%);
+    border: 1px solid #1E3A70;
+    border-radius: 14px;
+    padding: 1.45rem 1.75rem;
+    margin-bottom: 1.35rem;
+    box-shadow: 0 6px 20px rgba(19, 38, 75, 0.14);
+}
+
+.stai-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.stai-hero-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #FFFFFF !important;
+    margin: 0 0 0.25rem 0;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.stai-hero-subtitle {
+    font-size: 0.96rem;
+    color: #CBD5E1 !important;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.stai-hero-badge {
+    display: inline-block;
+    background-color: rgba(37, 99, 235, 0.26);
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    color: #FFFFFF !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* ============================================================================
+   INPUTS & FORM CONTROLS (#FFFFFF background, #0F172A text, #E2E8F0 border)
+   ============================================================================ */
+
+[data-testid="stMain"] [data-baseweb="input"],
+[data-testid="stMain"] [data-baseweb="textarea"] {
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+[data-testid="stMain"] [data-baseweb="base-input"] {
+    background-color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stMain"] [data-baseweb="input"]:focus-within,
+[data-testid="stMain"] [data-baseweb="textarea"]:focus-within {
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
+}
+
+[data-testid="stMain"] input[type="text"],
+[data-testid="stMain"] textarea {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    caret-color: #2563EB !important;
+    border: none !important;
+    font-size: 0.94rem !important;
+    line-height: 1.55 !important;
+}
+
+[data-testid="stMain"] input[type="text"]::placeholder,
+[data-testid="stMain"] textarea::placeholder {
+    color: #475569 !important;
+    -webkit-text-fill-color: #475569 !important;
+    opacity: 0.75 !important;
+}
+
+/* ============================================================================
+   MAIN ACTION BUTTONS (#2563EB primary, #FFFFFF secondary)
+   ============================================================================ */
+
+[data-testid="stMain"] button[data-testid="stBaseButton-primary"],
+[data-testid="stMain"] button[kind="primary"] {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    border: 1px solid #2563EB !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    padding: 0.56rem 0.7rem !important;
+    white-space: nowrap !important;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22) !important;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+[data-testid="stMain"] button[data-testid="stBaseButton-primary"] *,
+[data-testid="stMain"] button[kind="primary"] * {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stMain"] button[data-testid="stBaseButton-primary"]:hover,
+[data-testid="stMain"] button[kind="primary"]:hover {
+    background-color: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28) !important;
+}
+
+[data-testid="stMain"] button[data-testid="stBaseButton-secondary"],
+[data-testid="stMain"] button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    padding: 0.56rem 0.7rem !important;
+    white-space: nowrap !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+[data-testid="stMain"] button[data-testid="stBaseButton-secondary"] *,
+[data-testid="stMain"] button[kind="secondary"] * {
+    color: #0F172A !important;
+}
+
+[data-testid="stMain"] button[data-testid="stBaseButton-secondary"]:hover,
+[data-testid="stMain"] button[kind="secondary"]:hover {
+    background-color: #F1F5F9 !important;
+    border-color: #CBD5E1 !important;
+}
+
+/* ============================================================================
+   CARDS, PREDICTION DISPLAY & PROBABILITY BARS (#FFFFFF, #E2E8F0)
+   ============================================================================ */
+
+.stai-section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0F172A !important;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.015em;
+}
+
+.stai-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 1.2rem 1.35rem;
+    margin-bottom: 0.95rem;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+.stai-card-queue {
+    border-left: 4px solid #13264B;
+}
+
+.stai-card-priority-high {
+    border-left: 4px solid #DC2626;
+}
+
+.stai-card-priority-medium {
+    border-left: 4px solid #D97706;
+}
+
+.stai-card-priority-low {
+    border-left: 4px solid #16A34A;
+}
+
+.stai-card-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #475569 !important;
+    margin-bottom: 0.4rem;
+}
+
+.stai-card-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0F172A !important;
+    margin: 0 0 0.45rem 0;
+    line-height: 1.25;
+    word-break: break-word;
+}
+
+.stai-card-meta {
+    font-size: 0.85rem;
+    color: #475569 !important;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.stai-card-meta strong {
+    color: #0F172A !important;
+}
+
+.stai-card-meta code {
+    background-color: #F5F7FB !important;
+    color: #13264B !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 5px !important;
+    padding: 0.08rem 0.32rem !important;
+    font-size: 0.82rem !important;
+}
+
+.stai-empty-state {
+    background-color: #FFFFFF;
+    border: 1px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: #475569 !important;
+}
+
+.stai-empty-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0F172A !important;
+    margin: 0 0 0.4rem 0;
+}
+
+.stai-empty-text {
+    font-size: 0.9rem;
+    color: #475569 !important;
+    margin: 0;
+    line-height: 1.55;
+}
+
+/* Color-Coded Priority Badges */
+.stai-priority-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0.25rem 0 0.55rem 0;
+}
+
+.stai-priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.34rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.stai-priority-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.stai-priority-high {
+    background-color: #FEF2F2;
+    color: #DC2626 !important;
+    border: 1.5px solid #DC2626;
+}
+
+.stai-priority-high .stai-priority-dot {
+    background-color: #DC2626;
+}
+
+.stai-priority-medium {
+    background-color: #FFFBEB;
+    color: #B45309 !important;
+    border: 1.5px solid #D97706;
+}
+
+.stai-priority-medium .stai-priority-dot {
+    background-color: #D97706;
+}
+
+.stai-priority-low {
+    background-color: #F0FDF4;
+    color: #15803D !important;
+    border: 1.5px solid #16A34A;
+}
+
+.stai-priority-low .stai-priority-dot {
+    background-color: #16A34A;
+}
+
+.stai-prob-chip {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569 !important;
+    background-color: #F5F7FB;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.24rem 0.6rem;
+}
+
+/* Probability Distribution Card */
+.stai-prob-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0F172A !important;
+    margin: 0 0 0.7rem 0;
+}
+
+.stai-prob-row {
+    margin-bottom: 0.65rem;
+}
+
+.stai-prob-row:last-of-type {
+    margin-bottom: 0.35rem;
+}
+
+.stai-prob-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: #0F172A !important;
+    margin-bottom: 0.25rem;
+}
+
+.stai-prob-pct {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #475569 !important;
+    font-weight: 700;
+}
+
+.stai-prob-track {
+    width: 100%;
+    height: 11px;
+    background-color: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.stai-prob-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.stai-prob-caption {
+    font-size: 0.8rem;
+    color: #475569 !important;
+    margin: 0.55rem 0 0 0;
+    line-height: 1.45;
+}
+
+/* ============================================================================
+   RESPONSIVE DATA TABLES (immune to browser/Streamlit dark-mode canvas theme)
+   ============================================================================ */
+
+.stai-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    margin-bottom: 0.75rem;
+}
+
+.stai-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+    color: #0F172A !important;
+    background-color: #FFFFFF;
+}
+
+.stai-table thead th {
+    background-color: #F5F7FB !important;
+    color: #475569 !important;
+    font-weight: 700;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+    padding: 0.72rem 0.9rem;
+    border: none !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    white-space: nowrap;
+}
+
+.stai-table tbody td {
+    padding: 0.68rem 0.9rem;
+    border: none !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
+    background-color: #FFFFFF !important;
+    vertical-align: top;
+}
+
+.stai-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.stai-table tbody tr:hover td {
+    background-color: #F8FAFC !important;
+}
+
+.stai-table td.num,
+.stai-table th.num {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: nowrap;
+}
+
+.stai-badge-pass {
+    display: inline-block;
+    background-color: #F0FDF4;
+    color: #16A34A !important;
+    border: 1px solid #86EFAC;
+    border-radius: 6px;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+/* ============================================================================
+   TABS, EXPANDERS, CODE BLOCKS, ALERTS & SPINNER
+   ============================================================================ */
+
+[data-testid="stMain"] [data-testid="stTabs"] [role="tablist"] {
+    border-bottom: 1px solid #E2E8F0 !important;
+    gap: 0.4rem !important;
+}
+
+[data-testid="stMain"] [data-testid="stTabs"] button[role="tab"] {
+    color: #475569 !important;
+    background-color: transparent !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+    padding: 0.55rem 0.9rem !important;
+}
+
+[data-testid="stMain"] [data-testid="stTabs"] button[role="tab"] * {
+    color: #475569 !important;
+}
+
+[data-testid="stMain"] [data-testid="stTabs"] button[role="tab"][aria-selected="true"],
+[data-testid="stMain"] [data-testid="stTabs"] button[role="tab"][aria-selected="true"] * {
+    color: #2563EB !important;
+}
+
+[data-testid="stMain"] [data-testid="stTabs"] [data-baseweb="tab-highlight"],
+[data-testid="stMain"] [data-baseweb="tab-highlight"] {
+    background-color: #2563EB !important;
+}
+
+[data-testid="stMain"] [data-testid="stTabs"] [data-baseweb="tab-border"] {
+    background-color: #E2E8F0 !important;
+}
+
+/* Expander */
+[data-testid="stMain"] [data-testid="stExpander"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+[data-testid="stMain"] [data-testid="stExpander"] summary,
+[data-testid="stMain"] [data-testid="stExpander"] summary * {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stMain"] [data-testid="stExpander"] summary svg {
+    fill: #475569 !important;
+    color: #475569 !important;
+}
+
+[data-testid="stMain"] [data-testid="stExpanderDetails"] {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border-top: 1px solid #E2E8F0 !important;
+}
+
+/* Inline code & code blocks in main area */
+[data-testid="stMain"] code {
+    background-color: #F1F5F9 !important;
+    color: #13264B !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 5px !important;
+    padding: 0.1rem 0.35rem !important;
+}
+
+[data-testid="stMain"] [data-testid="stCode"],
+[data-testid="stMain"] pre {
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 9px !important;
+}
+
+[data-testid="stMain"] pre code {
+    background-color: transparent !important;
+    border: none !important;
+    color: #0F172A !important;
+    padding: 0 !important;
+}
+
+/* Alerts (Info, Warning, Error, Success) — always crisp light-mode contrast */
+[data-testid="stMain"] [data-testid="stAlert"] {
+    border-radius: 10px !important;
+    border-width: 1px !important;
+    border-style: solid !important;
+}
+
+[data-testid="stMain"] [data-testid="stAlert"] p,
+[data-testid="stMain"] [data-testid="stAlert"] div,
+[data-testid="stMain"] [data-testid="stAlert"] span {
+    color: #0F172A !important;
+}
+
+[data-testid="stMain"] [data-testid="stAlertContentInfo"] {
+    background-color: #EFF6FF !important;
+    border-color: #BFDBFE !important;
+}
+
+[data-testid="stMain"] [data-testid="stAlertContentWarning"] {
+    background-color: #FFFBEB !important;
+    border-color: #FDE68A !important;
+}
+
+[data-testid="stMain"] [data-testid="stAlertContentError"] {
+    background-color: #FEF2F2 !important;
+    border-color: #FECACA !important;
+}
+
+[data-testid="stMain"] [data-testid="stAlertContentSuccess"] {
+    background-color: #F0FDF4 !important;
+    border-color: #BBF7D0 !important;
+}
+
+/* Spinner */
+[data-testid="stMain"] [data-testid="stSpinner"] * {
+    color: #0F172A !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .stai-hero {
+        padding: 1.15rem 1.2rem;
+    }
+    .stai-hero-title {
+        font-size: 1.45rem;
+    }
+    .stai-card {
+        padding: 1rem 1.05rem;
+    }
+    .stai-card-value {
+        font-size: 1.25rem;
+    }
+}
+

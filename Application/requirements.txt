@@ -1,0 +1,15 @@
+# SmartTicket AI — Application Runtime Dependencies
+# Aligned with the repository's validated Python 3.13 / scikit-learn 1.9.1 runtime
+# Install from the repository root using Python 3.13:
+#   python -m pip install -r Application/requirements.txt
+
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.7.0
+spacy==3.8.18
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+streamlit==1.68.0
+
