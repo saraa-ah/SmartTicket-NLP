@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T18:08:52.811698+03:00",
+  "generated": "2026-12-22T01:01:24.855376+03:00",
   "pass": 33,
   "fail": 0,
   "checks": [
@@ -66,62 +66,62 @@
     {
       "check": "Feature matrix queue/train rows = dataset rows",
       "status": "PASS",
-      "detail": "shape (15497, 47713)"
+      "detail": "shape (15497, 47712)"
     },
     {
       "check": "Feature matrix queue/test rows = dataset rows",
       "status": "PASS",
-      "detail": "shape (3873, 47713)"
+      "detail": "shape (3873, 47712)"
     },
     {
       "check": "Feature matrix priority/train rows = dataset rows",
       "status": "PASS",
-      "detail": "shape (15497, 47718)"
+      "detail": "shape (15497, 47717)"
     },
     {
       "check": "Feature matrix priority/test rows = dataset rows",
       "status": "PASS",
-      "detail": "shape (3873, 47718)"
+      "detail": "shape (3873, 47717)"
     },
     {
       "check": "Model loads & compatible: Models/Model_One/artifacts/best_queue_logistic_regression.joblib",
       "status": "PASS",
-      "detail": "LogisticRegression, n_features_in_=47713"
+      "detail": "LogisticRegression, n_features_in_=47712"
     },
     {
       "check": "Model loads & compatible: Models/Model_One/artifacts/best_priority_logistic_regression.joblib",
       "status": "PASS",
-      "detail": "LogisticRegression, n_features_in_=47718"
+      "detail": "LogisticRegression, n_features_in_=47717"
     },
     {
       "check": "Model loads & compatible: Models/Model_Two/best_queue_linear_svc.joblib",
       "status": "PASS",
-      "detail": "LinearSVC, n_features_in_=47713"
+      "detail": "LinearSVC, n_features_in_=47712"
     },
     {
       "check": "Model loads & compatible: Models/Model_Two/best_priority_linear_svc.joblib",
       "status": "PASS",
-      "detail": "LinearSVC, n_features_in_=47718"
+      "detail": "LinearSVC, n_features_in_=47717"
     },
     {
       "check": "Model loads & compatible: Models/Model_Three/models/best_queue_multinomial_nb.joblib",
       "status": "PASS",
-      "detail": "MultinomialNB, n_features_in_=47713"
+      "detail": "MultinomialNB, n_features_in_=47712"
     },
     {
       "check": "Model loads & compatible: Models/Model_Three/models/best_priority_multinomial_nb.joblib",
       "status": "PASS",
-      "detail": "MultinomialNB, n_features_in_=47718"
+      "detail": "MultinomialNB, n_features_in_=47717"
     },
     {
       "check": "Model loads & compatible: Models/Random_Forest/best_queue_model.joblib",
       "status": "PASS",
-      "detail": "RandomForestClassifier, n_features_in_=47713"
+      "detail": "RandomForestClassifier, n_features_in_=47712"
     },
     {
       "check": "Model loads & compatible: Models/Random_Forest/best_priority_model.joblib",
       "status": "PASS",
-      "detail": "RandomForestClassifier, n_features_in_=47718"
+      "detail": "RandomForestClassifier, n_features_in_=47717"
     },
     {
       "check": "Evaluation: all 8 models MATCHED_VERSION",
