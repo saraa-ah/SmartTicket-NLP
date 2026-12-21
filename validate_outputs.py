@@ -79,7 +79,7 @@ def main() -> int:
             obj = joblib.load(ROOT / path)
             model = obj["model"] if isinstance(obj, dict) else obj.named_steps["classifier"]
             valid = QUEUES if tgt == "queue" else PRIORITIES
-            exp = 47713 if tgt == "queue" else 47718
+            exp = 47712 if tgt == "queue" else 47717
             check(f"Model loads & compatible: {path}", set(map(str, model.classes_)) == valid and model.n_features_in_ == exp,
                   f"{type(model).__name__}, n_features_in_={model.n_features_in_}")
 
