@@ -1,0 +1,52 @@
+{
+  "project": "SmartTicket-NLP",
+  "run_id": "20261221_211210",
+  "finished": "2026-12-21T21:28:35.803618+03:00",
+  "python": "3.13.15",
+  "executable": "C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "final_status": "FAIL",
+  "stages": [
+    {
+      "stage": "0/7 - Environment validation",
+      "script": "validate_environment.py",
+      "command": "C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\.venv\\Scripts\\python.exe -u C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\validate_environment.py",
+      "started": "2026-12-21T21:12:10.645003+03:00",
+      "elapsed_seconds": 4.0,
+      "exit_code": 0,
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "stage": "1/7 - Preprocessing (7 team stages)",
+      "script": "run_preprocessing_pipeline.py",
+      "command": "C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\.venv\\Scripts\\python.exe -u C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\run_preprocessing_pipeline.py",
+      "started": "2026-12-21T21:12:14.688631+03:00",
+      "elapsed_seconds": 871.4,
+      "exit_code": 0,
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "stage": "2/7 - Exploratory Data Analysis",
+      "script": "EDA\\EDA_Raneem.py",
+      "command": "C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\.venv\\Scripts\\python.exe -u C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\EDA\\EDA_Raneem.py",
+      "started": "2026-12-21T21:26:46.224535+03:00",
+      "elapsed_seconds": 11.5,
+      "exit_code": 0,
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "stage": "3/7 - Feature Engineering (6 team stages)",
+      "script": "run_feature_engineering_pipeline.py",
+      "command": "C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\.venv\\Scripts\\python.exe -u C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\run_feature_engineering_pipeline.py",
+      "started": "2026-12-21T21:26:57.868730+03:00",
+      "elapsed_seconds": 97.9,
+      "exit_code": 1,
+      "status": "FAIL",
+      "required": true
+    }
+  ],
+  "log": "Reports/Execution_Logs/unified_pipeline_20261221_211210.log"
+}

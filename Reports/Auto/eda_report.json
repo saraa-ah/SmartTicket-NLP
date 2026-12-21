@@ -1,0 +1,28 @@
+{
+  "rows_total": 19370,
+  "rows_train": 15497,
+  "rows_test": 3873,
+  "queue_classes": 10,
+  "priority_classes": 3,
+  "queue_imbalance_ratio": 21.27,
+  "priority_imbalance_ratio": 1.96,
+  "majority_queue": {
+    "queue": "Technical Support",
+    "count": 5701,
+    "percent": 29.43
+  },
+  "minority_queue": {
+    "queue": "General Inquiry",
+    "count": 268,
+    "percent": 1.38
+  },
+  "median_tokens_train": {
+    "raw_cleaned_tokens": 59.0,
+    "processed_tokens": 40.0
+  },
+  "vocabulary_train": {
+    "cleaned_vocabulary_types": 9971,
+    "processed_vocabulary_types": 3691
+  },
+  "train_missing_subject": 2114
+}

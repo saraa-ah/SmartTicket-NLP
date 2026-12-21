@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SmartTicket-NLP: safe final model-training, CV comparison, and test evaluation.
 
-Run from the project root in the activated Linux venv:
+Run from the project root in the activated root .venv:
     python run_models_pipeline.py
 
 Uses the already-approved Rerun_Results data/features. Does NOT rerun preprocessing
@@ -42,7 +42,7 @@ def run(label, script):
     if not script.is_file(): raise FileNotFoundError(f'Missing script: {script}')
     log('\n'+'='*76+'\n'+label+'\n'+'='*76)
     t=time.perf_counter()
-    p=subprocess.run([sys.executable,str(script)],cwd=ROOT,text=True,stdout=subprocess.PIPE,
+    p=subprocess.run([sys.executable,'-u',str(script)],cwd=ROOT,env={**os.environ,'PYTHONUTF8':'1','PYTHONIOENCODING':'utf-8','PYTHONUNBUFFERED':'1'},text=True,stdout=subprocess.PIPE,
                      stderr=subprocess.STDOUT,encoding='utf-8',errors='replace')
     out=p.stdout or ''
     if out:
@@ -64,11 +64,13 @@ def promote_file(src: Path,dst: Path):
     dst.parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(src,dst)
 
-def promote_dir(src: Path,dst: Path):
-    if not src.is_dir(): raise FileNotFoundError(f'Missing Rerun feature folder: {src}')
+def promote_dir(src: Path, dst: Path):
+    if not src.is_dir():
+        raise FileNotFoundError(f'Missing Rerun feature folder: {src}')
+
     backup_path(dst)
-    if dst.exists(): shutil.rmtree(dst)
-    shutil.copytree(src,dst)
+    dst.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(src, dst, dirs_exist_ok=True)
 
 def validate_promoted_inputs():
     train_path=ROOT/'Data/Processed/train_Hadeel_english_corrected.csv.gz'
@@ -105,8 +107,7 @@ def main():
     LOG.write_text(f'SmartTicket-NLP model pipeline started: {datetime.now().astimezone().isoformat()}\n',encoding='utf-8')
     log(f'Project root: {ROOT}')
     log(f'Python: {sys.executable} ({sys.version.split()[0]})')
-    if os.name!='posix': raise RuntimeError('Run this pipeline in WSL/Linux, not PowerShell.')
-    if sys.prefix==sys.base_prefix: raise RuntimeError('Activate your Linux virtual environment first.')
+    if sys.prefix==sys.base_prefix: raise RuntimeError('Activate the root .venv first (see WINDOWS_SETUP.md).')
     # Required scripts and rerun artifacts are checked before any mutation.
     for _,p in STEPS:
         if not p.is_file(): raise FileNotFoundError(f'Missing required script: {p}')

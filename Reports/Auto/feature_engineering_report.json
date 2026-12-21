@@ -1,0 +1,93 @@
+{
+  "tfidf_bigram": {
+    "ngram_range": "(1, 2)",
+    "lowercase": "False",
+    "token_pattern": "\\S+",
+    "min_df": "2",
+    "max_df": "0.95",
+    "sublinear_tf": "True",
+    "norm": "l2"
+  },
+  "tfidf_bigram_vocabulary": 47712,
+  "tfidf_unigram_vocabulary": 3059,
+  "numeric_features": [
+    "word_count",
+    "char_count",
+    "subject_length",
+    "body_length",
+    "has_subject"
+  ],
+  "selected_configuration": {
+    "queue": {
+      "experiment": "C",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "chi2_k": null,
+      "use_numeric": false,
+      "mean_macro_f1": 0.3206795860795267,
+      "final_train_shape": [
+        15497,
+        47712
+      ],
+      "final_test_shape": [
+        3873,
+        47712
+      ]
+    },
+    "priority": {
+      "experiment": "D",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "chi2_k": null,
+      "use_numeric": true,
+      "mean_macro_f1": 0.40568082510040177,
+      "final_train_shape": [
+        15497,
+        47717
+      ],
+      "final_test_shape": [
+        3873,
+        47717
+      ]
+    }
+  },
+  "dimensions": [
+    {
+      "target": "queue",
+      "split": "train",
+      "rows": 15497,
+      "columns": 47712,
+      "nonzeros": 1047307,
+      "sparsity": 0.998584
+    },
+    {
+      "target": "queue",
+      "split": "test",
+      "rows": 3873,
+      "columns": 47712,
+      "nonzeros": 250579,
+      "sparsity": 0.998644
+    },
+    {
+      "target": "priority",
+      "split": "train",
+      "rows": 15497,
+      "columns": 47717,
+      "nonzeros": 1124792,
+      "sparsity": 0.998479
+    },
+    {
+      "target": "priority",
+      "split": "test",
+      "rows": 3873,
+      "columns": 47717,
+      "nonzeros": 269944,
+      "sparsity": 0.998539
+    }
+  ],
+  "status": "PASS"
+}

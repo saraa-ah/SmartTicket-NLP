@@ -7,7 +7,7 @@ Compare Unigrams vs. Unigrams + Bigrams and supervised Chi-square feature select
 ## 2. Dataset Description
 
 - **Training Input:** `Rerun_Results/Data/Processed/train_Hadeel_english_corrected.csv.gz` (held-out test set not accessed)
-- **Generated:** 2026-12-20 13:09:38 | **Environment:** Python 3.13.18, scikit-learn 1.9.1, scipy 1.18.1, numpy 2.5.3, pandas 3.0.5
+- **Generated:** 2026-12-21 18:03:00 | **Environment:** Python 3.13.18, scikit-learn 1.9.1, scipy 1.18.1, numpy 2.5.3, pandas 3.0.5
 
 | Metric | Value |
 |---|---:|
@@ -31,7 +31,7 @@ Experimental baseline classifier (feature comparison only, not final modeling): 
 
 ## 4. TF-IDF Settings
 
-Reused verbatim from Hadeel's Task 1 implementation (`Feature Engineering/01_TFIDF_Vectorization_Hadeel.py`):
+Reused verbatim from Hadeel's Task 1 implementation (`Feature Engineering/TFIDF_Vectorization_Hadeel.py`):
 
 | Parameter | Value |
 |---|---|
@@ -53,7 +53,7 @@ Reused verbatim from Hadeel's Task 1 implementation (`Feature Engineering/01_TFI
 
 ## 6. Cross-Validation Methodology
 
-- `StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=42)` grouped by `group_id`, generating separate target-specific three-fold splits for `queue` and `priority` (reused across all 4 configurations within each target; Queue and Priority do not share identical fold indices). Pre-fitted matrices in `Features/Hadeel/` are never used in CV. Evaluated via Macro F1 (per fold, mean, `ddof=0` std, feature count).
+- `StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=42)` grouped by `group_id`, run separately for `queue` and `priority` with identical folds across all 4 configurations. Pre-fitted matrices in `Features/Hadeel/` are never used in CV. Evaluated via Macro F1 (per fold, mean, `ddof=0` std, feature count).
 
 ## 7. Results Tables
 

@@ -3,8 +3,8 @@
 ## Project information
 
 - Task owner: Hadeel
-- Generated: 2026-12-20 13:09:24
-- Python: 3.13.18; scikit-learn: 1.9.1; scipy: 1.18.1; numpy: 2.5.3; pandas: 3.0.5
+- Generated: 2026-12-21 21:27:07
+- Python: 3.13.15; scikit-learn: 1.9.1; scipy: 1.18.1; numpy: 2.5.3; pandas: 3.0.5
 - Train input: `Rerun_Results/Data/Processed/train_Hadeel_english_corrected.csv.gz`
 - Test input: `Rerun_Results/Data/Processed/test_Hadeel_model_ready.csv`
 
@@ -46,17 +46,17 @@ No target labels, answer text, or metadata are used as TF-IDF features. No featu
 
 | Metric | Unigrams | Unigrams + Bigrams |
 |---|---:|---:|
-| Train matrix shape | (15497, 3059) | (15497, 47713) |
-| Test matrix shape | (3873, 3059) | (3873, 47713) |
-| Total features | 3059 | 47713 |
+| Train matrix shape | (15497, 3059) | (15497, 47712) |
+| Test matrix shape | (3873, 3059) | (3873, 47712) |
+| Total features | 3059 | 47712 |
 | Unigrams | 3059 | 3059 |
-| Bigrams | 0 | 44654 |
-| Train nonzero elements | 518518 | 1047308 |
+| Bigrams | 0 | 44653 |
+| Train nonzero elements | 518518 | 1047307 |
 | Test nonzero elements | 130650 | 250579 |
-| Train sparsity (%) | 98.90620300171776 | 99.85835864790823 |
-| Test sparsity (%) | 98.89723635529398 | 99.86439976235177 |
-| Time (seconds) | 0.2162536319992796 | 0.5373440429993934 |
-| Train sparse memory (MB) | 4.015098571777344 | 8.049446105957031 |
+| Train sparsity (%) | 98.90620300171776 | 99.85835581448079 |
+| Test sparsity (%) | 98.89723635529398 | 99.86439692029447 |
+| Time (seconds) | 0.7718167999992147 | 1.6907199999986915 |
+| Train sparse memory (MB) | 4.015098571777344 | 8.0494384765625 |
 | Test sparse memory (MB) | 1.0115585327148438 | 1.926544189453125 |
 
 ## Validation

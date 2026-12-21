@@ -1,18 +1,16 @@
 """
 SmartTicket-NLP | Feature Engineering Pipeline Runner
 
-Run this file from the project root with the project's Linux virtual environment:
+Run this file from the project root with the root .venv (Windows, Linux or macOS):
     python run_feature_engineering_pipeline.py
 
 The runner executes the existing Feature Engineering scripts sequentially.
 It does not delete Rerun_Results or modify the original Data/Features/Reports folders.
 It stops immediately if a stage fails.
 
-Compatibility note:
-Task 5 imports a module named "04_Feature_Integration", while the current
-project file is named "04_Feature_Integration_Raneem.py". Immediately before
-Task 5, this runner creates a temporary compatibility copy with the expected
-module name and removes it after Task 5 finishes.
+Compatibility note (repaired):
+Task 5 now loads "04_Feature_Integration_Raneem.py" directly by file path, so
+the former temporary "04_Feature_Integration.py" alias copy is no longer needed.
 """
 
 from __future__ import annotations
@@ -64,12 +62,6 @@ def write_log(message: str) -> None:
 
 
 def validate_environment() -> None:
-    if os.name != "posix":
-        raise RuntimeError(
-            "This pipeline must be run from the WSL/Linux terminal, "
-            "not Windows PowerShell."
-        )
-
     if sys.prefix == sys.base_prefix:
         raise RuntimeError(
             "No active virtual environment detected. Activate your Linux virtual environment first."
@@ -97,8 +89,9 @@ def run_step(name: str, script: Path) -> None:
 
     started = time.perf_counter()
     result = subprocess.run(
-        [sys.executable, str(script)],
+        [sys.executable, "-u", str(script)],
         cwd=ROOT,
+        env={**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -145,27 +138,8 @@ def main() -> int:
         validate_environment()
         validate_files()
 
-        # Do not overwrite an existing compatibility file that may belong to
-        # the user's project. The runner only creates/removes its own alias.
-        if ALIAS_PATH.exists():
-            raise FileExistsError(
-                f"Compatibility file already exists: {ALIAS_PATH}\n"
-                "Inspect it before running; the runner will not overwrite it."
-            )
-
-        for name, script in STEPS[:-1]:
+        for name, script in STEPS:
             run_step(name, script)
-
-        # Task 5 imports "04_Feature_Integration", but the actual source file
-        # in this project is named "04_Feature_Integration_Raneem.py".
-        shutil.copy2(SOURCE_INTEGRATION, ALIAS_PATH)
-        alias_created = True
-        write_log(
-            "\nCreated temporary compatibility module: "
-            f"{ALIAS_PATH.relative_to(ROOT)}"
-        )
-
-        run_step(*STEPS[-1])
 
         write_log("\n" + "=" * 78)
         write_log("FEATURE ENGINEERING PIPELINE COMPLETED SUCCESSFULLY.")

@@ -128,7 +128,7 @@ print("Scaled numerical values: PASS")
 # Validate integrated matrices
 for name, features in [
     ("unigram", 3064),
-    ("bigram", 47718)
+    ("bigram", 47717)
 ]:
     for split, rows, scaled in [
         ("train", len(train), scaled_train),
@@ -244,14 +244,18 @@ for target in TARGETS:
 
 print("\nCross-Validation integrity: PASS")
 # Reuse Task 4 feature pipeline
-import importlib
+import importlib.util
 import sys
 
 sys.path.insert(0, str(ROOT / "Feature Engineering"))
 
-task4 = importlib.import_module(
-    "04_Feature_Integration"
-)
+# Load Task 4 directly from its real file name (04_Feature_Integration_Raneem.py).
+# This replaces the previous temporary "04_Feature_Integration.py" alias copy.
+_task4_path = ROOT / "Feature Engineering" / "04_Feature_Integration_Raneem.py"
+_task4_spec = importlib.util.spec_from_file_location("task4_feature_integration", _task4_path)
+task4 = importlib.util.module_from_spec(_task4_spec)
+sys.modules["task4_feature_integration"] = task4
+_task4_spec.loader.exec_module(task4)
 
 build_reusable_feature_pipeline = (
     task4.build_reusable_feature_pipeline

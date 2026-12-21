@@ -70,7 +70,13 @@ def require(ok, msg):
 
 
 def sha(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    """SHA-256 of a file. Text artifacts (csv/json/md/py) are hashed after CRLF->LF
+    normalisation so a Windows checkout with CRLF endings still matches manifests
+    that were generated on LF systems. Binary artifacts are hashed byte-for-byte."""
+    data = p.read_bytes()
+    if p.suffix.lower() in {".csv", ".json", ".md", ".py", ".txt"}:
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def md_table(df, cols):
@@ -470,7 +476,7 @@ def worker(target):
         "labels":[str(x) for x in labels],
         "audit":audit,
         "input_hashes":input_hashes,
-        "test_id_order_sha256":hashlib.sha256(test[IDS].to_csv(index=False).encode()).hexdigest()
+        "test_id_order_sha256":hashlib.sha256(test[IDS].to_csv(index=False, lineterminator="\n").encode()).hexdigest()
     }
 
     print(json.dumps(payload),flush=True)
@@ -522,7 +528,7 @@ def main():
 
                     require(
                         payload["test_id_order_sha256"]==
-                        hashlib.sha256(test[IDS].to_csv(index=False).encode()).hexdigest(),
+                        hashlib.sha256(test[IDS].to_csv(index=False, lineterminator="\n").encode()).hexdigest(),
                         "LR worker record order differs"
                     )
 
@@ -607,7 +613,7 @@ def main():
         "n_training":len(train),
         "n_test":len(test),
         "train_test_overlap":overlap,
-        "test_id_order_sha256":hashlib.sha256(test[IDS].to_csv(index=False).encode()).hexdigest(),
+        "test_id_order_sha256":hashlib.sha256(test[IDS].to_csv(index=False, lineterminator="\n").encode()).hexdigest(),
         "input_sha256":input_hashes,
         "artifacts":audits,
         "failures":failures

@@ -1,0 +1,9 @@
+stage,script,elapsed_seconds,exit_code,status
+0/7 - Environment validation,validate_environment.py,2.0,0,PASS
+1/7 - Preprocessing (7 team stages),run_preprocessing_pipeline.py,443.2,0,PASS
+2/7 - Exploratory Data Analysis,EDA/EDA_Raneem.py,3.8,0,PASS
+3/7 - Feature Engineering (6 team stages),run_feature_engineering_pipeline.py,79.6,0,PASS
+"4/7 - CV splits, model training, CV comparison, final evaluation",run_models_pipeline.py,279.7,0,PASS
+5/7 - Inference artifact export,Application/export_inference_bundle.py,4.7,0,PASS
+6/7 - Automatic report generation,generate_reports.py,4.9,0,PASS
+7/7 - Output validation,validate_outputs.py,2.5,0,PASS
