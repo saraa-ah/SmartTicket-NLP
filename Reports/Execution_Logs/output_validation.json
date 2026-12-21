@@ -1,0 +1,172 @@
+{
+  "generated": "2026-12-21T18:08:52.811698+03:00",
+  "pass": 33,
+  "fail": 0,
+  "checks": [
+    {
+      "check": "Required output files exist",
+      "status": "PASS",
+      "detail": "17 files"
+    },
+    {
+      "check": "Dataset dimensions",
+      "status": "PASS",
+      "detail": "train (15497, 31), test (3873, 31)"
+    },
+    {
+      "check": "Required columns present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "No missing values in key columns",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "source_row_id unique",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Train/test source_row_id overlap = 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Train/test group_id overlap = 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Train/test processed_text overlap = 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Manually excluded ticket 9697 absent from test",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Queue labels valid",
+      "status": "PASS",
+      "detail": "10 queues"
+    },
+    {
+      "check": "Priority labels valid",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "processed_text non-empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Feature matrix queue/train rows = dataset rows",
+      "status": "PASS",
+      "detail": "shape (15497, 47713)"
+    },
+    {
+      "check": "Feature matrix queue/test rows = dataset rows",
+      "status": "PASS",
+      "detail": "shape (3873, 47713)"
+    },
+    {
+      "check": "Feature matrix priority/train rows = dataset rows",
+      "status": "PASS",
+      "detail": "shape (15497, 47718)"
+    },
+    {
+      "check": "Feature matrix priority/test rows = dataset rows",
+      "status": "PASS",
+      "detail": "shape (3873, 47718)"
+    },
+    {
+      "check": "Model loads & compatible: Models/Model_One/artifacts/best_queue_logistic_regression.joblib",
+      "status": "PASS",
+      "detail": "LogisticRegression, n_features_in_=47713"
+    },
+    {
+      "check": "Model loads & compatible: Models/Model_One/artifacts/best_priority_logistic_regression.joblib",
+      "status": "PASS",
+      "detail": "LogisticRegression, n_features_in_=47718"
+    },
+    {
+      "check": "Model loads & compatible: Models/Model_Two/best_queue_linear_svc.joblib",
+      "status": "PASS",
+      "detail": "LinearSVC, n_features_in_=47713"
+    },
+    {
+      "check": "Model loads & compatible: Models/Model_Two/best_priority_linear_svc.joblib",
+      "status": "PASS",
+      "detail": "LinearSVC, n_features_in_=47718"
+    },
+    {
+      "check": "Model loads & compatible: Models/Model_Three/models/best_queue_multinomial_nb.joblib",
+      "status": "PASS",
+      "detail": "MultinomialNB, n_features_in_=47713"
+    },
+    {
+      "check": "Model loads & compatible: Models/Model_Three/models/best_priority_multinomial_nb.joblib",
+      "status": "PASS",
+      "detail": "MultinomialNB, n_features_in_=47718"
+    },
+    {
+      "check": "Model loads & compatible: Models/Random_Forest/best_queue_model.joblib",
+      "status": "PASS",
+      "detail": "RandomForestClassifier, n_features_in_=47713"
+    },
+    {
+      "check": "Model loads & compatible: Models/Random_Forest/best_priority_model.joblib",
+      "status": "PASS",
+      "detail": "RandomForestClassifier, n_features_in_=47718"
+    },
+    {
+      "check": "Evaluation: all 8 models MATCHED_VERSION",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Evaluation test size = 3873",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "CV-selected models match cv_selection.json",
+      "status": "PASS",
+      "detail": "{'queue': ['Linear SVM'], 'priority': ['Logistic Regression']}"
+    },
+    {
+      "check": "Auto evaluation JSON == Evaluation/test_comparison.csv",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Auto evaluation Markdown contains every test macro-F1 (4 dp)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Auto training Markdown contains every CV macro-F1 (4 dp)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Auto preprocessing report status PASS",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Auto feature report status PASS",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Application parity self-test PASS",
+      "status": "PASS",
+      "detail": "{'rows_checked': 300, 'processed_text_mismatches': 0, 'numeric_feature_mismatches': 0, 'prediction_mismatches': 0, 'status': 'PASS'}"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+model,module,target,artifact,exists,size_mb,sha256_16
+Logistic Regression,Model_One (Sara),queue,Models/Model_One/artifacts/best_queue_logistic_regression.joblib,True,2.24,a8d9679f0a0330c9
+Logistic Regression,Model_One (Sara),priority,Models/Model_One/artifacts/best_priority_logistic_regression.joblib,True,1.57,ca025f8678029de6
+Linear SVM,Model_Two (Hadeel),queue,Models/Model_Two/best_queue_linear_svc.joblib,True,4.99,64290084969b777f
+Linear SVM,Model_Two (Hadeel),priority,Models/Model_Two/best_priority_linear_svc.joblib,True,2.32,5bf7aee47ffd0c42
+Multinomial Naive Bayes,Model_Three (Remas),queue,Models/Model_Three/models/best_queue_multinomial_nb.joblib,True,8.81,9622481ff6dfdcc7
+Multinomial Naive Bayes,Model_Three (Remas),priority,Models/Model_Three/models/best_priority_multinomial_nb.joblib,True,3.47,461e21086233a518
+Random Forest,Random_Forest (Safa),queue,Models/Random_Forest/best_queue_model.joblib,True,27.84,851b958b6399d87a
+Random Forest,Random_Forest (Safa),priority,Models/Random_Forest/best_priority_model.joblib,True,12.37,ad8988bc0de3553e

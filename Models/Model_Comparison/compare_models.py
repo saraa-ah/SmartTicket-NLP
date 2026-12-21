@@ -55,7 +55,10 @@ def require(ok, message):
 
 
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    data = path.read_bytes()
+    if path.suffix.lower() in {".csv", ".json", ".md", ".py", ".txt"}:
+        data = data.replace(b"\r\n", b"\n")  # CRLF-tolerant for text artifacts
+    return hashlib.sha256(data).hexdigest()
 
 
 def table(frame, columns):

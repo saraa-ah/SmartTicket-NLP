@@ -15,13 +15,13 @@
   "best_by_target": {
     "queue": {
       "C": 10.0,
-      "mean_macro_f1": 0.3337960582405255,
-      "std_macro_f1": 0.008935973694973636
+      "mean_macro_f1": 0.33407043774846606,
+      "std_macro_f1": 0.009509131182822761
     },
     "priority": {
       "C": 1.0,
-      "mean_macro_f1": 0.42420163712299375,
-      "std_macro_f1": 0.002203188563362596
+      "mean_macro_f1": 0.4247144138815307,
+      "std_macro_f1": 0.0021648876961551477
     }
   },
   "tfidf_parameters": {

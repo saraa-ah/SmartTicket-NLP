@@ -1,0 +1,23 @@
+{
+  "n_test": 3873,
+  "compatibility": [
+    "MATCHED_VERSION"
+  ],
+  "per_target": {
+    "queue": {
+      "selected": "Linear SVM",
+      "selected_test_macro_f1": 0.3538536426559903,
+      "selected_test_accuracy": 0.394009811515621,
+      "best_observed_test_model": "Linear SVM",
+      "best_observed_test_macro_f1": 0.3538536426559903
+    },
+    "priority": {
+      "selected": "Logistic Regression",
+      "selected_test_macro_f1": 0.4324384861091355,
+      "selected_test_accuracy": 0.450555125225923,
+      "best_observed_test_model": "Logistic Regression",
+      "best_observed_test_macro_f1": 0.4324384861091355
+    }
+  },
+  "status": "PASS"
+}

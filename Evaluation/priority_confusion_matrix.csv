@@ -1,13 +1,13 @@
 model,actual,predicted,count
-Logistic Regression,high,high,761
-Logistic Regression,high,low,273
-Logistic Regression,high,medium,470
-Logistic Regression,low,high,187
-Logistic Regression,low,low,277
-Logistic Regression,low,medium,333
-Logistic Regression,medium,high,477
-Logistic Regression,medium,low,383
-Logistic Regression,medium,medium,712
+Logistic Regression,high,high,758
+Logistic Regression,high,low,274
+Logistic Regression,high,medium,472
+Logistic Regression,low,high,189
+Logistic Regression,low,low,276
+Logistic Regression,low,medium,332
+Logistic Regression,medium,high,480
+Logistic Regression,medium,low,381
+Logistic Regression,medium,medium,711
 Linear SVM,high,high,797
 Linear SVM,high,low,210
 Linear SVM,high,medium,497
@@ -17,21 +17,21 @@ Linear SVM,low,medium,350
 Linear SVM,medium,high,532
 Linear SVM,medium,low,286
 Linear SVM,medium,medium,754
-Multinomial Naive Bayes,high,high,799
+Multinomial Naive Bayes,high,high,800
 Multinomial Naive Bayes,high,low,213
-Multinomial Naive Bayes,high,medium,492
+Multinomial Naive Bayes,high,medium,491
 Multinomial Naive Bayes,low,high,243
 Multinomial Naive Bayes,low,low,233
 Multinomial Naive Bayes,low,medium,321
 Multinomial Naive Bayes,medium,high,560
 Multinomial Naive Bayes,medium,low,321
 Multinomial Naive Bayes,medium,medium,691
-Random Forest,high,high,819
-Random Forest,high,low,105
-Random Forest,high,medium,580
-Random Forest,low,high,229
-Random Forest,low,low,162
-Random Forest,low,medium,406
-Random Forest,medium,high,541
-Random Forest,medium,low,172
-Random Forest,medium,medium,859
+Random Forest,high,high,796
+Random Forest,high,low,111
+Random Forest,high,medium,597
+Random Forest,low,high,246
+Random Forest,low,low,164
+Random Forest,low,medium,387
+Random Forest,medium,high,549
+Random Forest,medium,low,153
+Random Forest,medium,medium,870

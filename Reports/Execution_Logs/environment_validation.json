@@ -1,0 +1,164 @@
+{
+  "generated": "2026-12-21T21:12:14.184467+03:00",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "overall": "PASS",
+  "counts": {
+    "PASS": 30,
+    "WARN": 0,
+    "FAIL": 0
+  },
+  "checks": [
+    {
+      "check": "Python version",
+      "status": "PASS",
+      "detail": "3.13.15 (tested family 3.13)"
+    },
+    {
+      "check": "Platform",
+      "status": "PASS",
+      "detail": "Windows-11-10.0.26300-SP0"
+    },
+    {
+      "check": "Virtual environment",
+      "status": "PASS",
+      "detail": "root .venv active (C:\\Users\\hadee\\OneDrive\\Desktop\\nlp-project-all-fixed\\SmartTicket-NLP-Final\\SmartTicket-NLP-Fixed\\.venv)"
+    },
+    {
+      "check": "Package numpy",
+      "status": "PASS",
+      "detail": "2.5.3"
+    },
+    {
+      "check": "Package pandas",
+      "status": "PASS",
+      "detail": "3.0.5"
+    },
+    {
+      "check": "Package scipy",
+      "status": "PASS",
+      "detail": "1.18.1"
+    },
+    {
+      "check": "Package scikit-learn",
+      "status": "PASS",
+      "detail": "1.9.1"
+    },
+    {
+      "check": "Package joblib",
+      "status": "PASS",
+      "detail": "1.6.0"
+    },
+    {
+      "check": "Package threadpoolctl",
+      "status": "PASS",
+      "detail": "3.7.0"
+    },
+    {
+      "check": "Package matplotlib",
+      "status": "PASS",
+      "detail": "3.11.2"
+    },
+    {
+      "check": "Package spacy",
+      "status": "PASS",
+      "detail": "3.8.18"
+    },
+    {
+      "check": "Package lingua-language-detector",
+      "status": "PASS",
+      "detail": "2.2.0"
+    },
+    {
+      "check": "Package tabulate",
+      "status": "PASS",
+      "detail": "0.10.0"
+    },
+    {
+      "check": "Package streamlit",
+      "status": "PASS",
+      "detail": "1.68.0"
+    },
+    {
+      "check": "Package pytest",
+      "status": "PASS",
+      "detail": "9.2.0"
+    },
+    {
+      "check": "Package en-core-web-sm",
+      "status": "PASS",
+      "detail": "3.8.0"
+    },
+    {
+      "check": "Import numpy",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Import pandas",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Import scipy.sparse",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Import sklearn",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Import joblib",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Import matplotlib",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Import lingua",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Import tabulate",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Import spacy",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Import spacy.pipeline._parser_internals.arc_eager",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Import streamlit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "spaCy model en_core_web_sm",
+      "status": "PASS",
+      "detail": "version 3.8.0; sample lemmas=['the', 'customer', 'can', 'not', 'log', 'in', 'to', 'the', 'billing', 'portal', '.']"
+    },
+    {
+      "check": "Project artifacts present",
+      "status": "PASS",
+      "detail": "14 required files found"
+    },
+    {
+      "check": "scikit-learn artifact compatibility",
+      "status": "PASS",
+      "detail": "scikit-learn 1.9.1; no version warnings"
+    }
+  ]
+}

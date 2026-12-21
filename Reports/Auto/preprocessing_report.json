@@ -1,0 +1,150 @@
+{
+  "stages": [
+    {
+      "stage": "Stage 0 - raw dataset (Hadeel, acquisition)",
+      "file": "Data/rowdata.csv",
+      "rows": 28587,
+      "columns": 16,
+      "missing_cells": 98376,
+      "duplicate_source_row_id": null,
+      "status": "OK"
+    },
+    {
+      "stage": "Stage 1 - language filtering (Sara)",
+      "file": "Rerun_Results/Data/Processed/english_candidates_Sara.csv",
+      "rows": 19371,
+      "columns": 23,
+      "missing_cells": 66481,
+      "duplicate_source_row_id": 0,
+      "status": "OK"
+    },
+    {
+      "stage": "Stage 2 - duplicates & missing values (Remas)",
+      "file": "Rerun_Results/Data/Processed/duplicates_missing_processed_Remas.csv",
+      "rows": 19371,
+      "columns": 23,
+      "missing_cells": 66481,
+      "duplicate_source_row_id": 0,
+      "status": "OK"
+    },
+    {
+      "stage": "Stage 3 - text cleaning (Safa)",
+      "file": "Rerun_Results/Data/Processed/text_cleaning_processed_Safa.csv.gz",
+      "rows": 19371,
+      "columns": 26,
+      "missing_cells": 69115,
+      "duplicate_source_row_id": 0,
+      "status": "OK"
+    },
+    {
+      "stage": "Stage 4 - dataset preparation: train split (Hadeel)",
+      "file": "Rerun_Results/Data/Processed/train_Hadeel.csv.gz",
+      "rows": 15497,
+      "columns": 31,
+      "missing_cells": 55199,
+      "duplicate_source_row_id": 0,
+      "status": "OK"
+    },
+    {
+      "stage": "Stage 4 - dataset preparation: test split (Hadeel)",
+      "file": "Rerun_Results/Data/Processed/test_Hadeel.csv",
+      "rows": 3874,
+      "columns": 31,
+      "missing_cells": 13916,
+      "duplicate_source_row_id": 0,
+      "status": "OK"
+    },
+    {
+      "stage": "Stage 5 - German correction: train (Hadeel)",
+      "file": "Rerun_Results/Data/Processed/train_Hadeel_english_corrected.csv.gz",
+      "rows": 15497,
+      "columns": 31,
+      "missing_cells": 55199,
+      "duplicate_source_row_id": 0,
+      "status": "OK"
+    },
+    {
+      "stage": "Stage 5 - German correction: test (Hadeel)",
+      "file": "Rerun_Results/Data/Processed/test_Hadeel_english_corrected.csv",
+      "rows": 3874,
+      "columns": 31,
+      "missing_cells": 13916,
+      "duplicate_source_row_id": 0,
+      "status": "OK"
+    },
+    {
+      "stage": "Stage 6 - manual exclusion: final test (Hadeel)",
+      "file": "Rerun_Results/Data/Processed/test_Hadeel_model_ready.csv",
+      "rows": 3873,
+      "columns": 31,
+      "missing_cells": 13912,
+      "duplicate_source_row_id": 0,
+      "status": "OK"
+    }
+  ],
+  "raw_exact_duplicate_rows": 0,
+  "raw_missing_by_column": {
+    "subject": 3838,
+    "answer": 7,
+    "tag_2": 13,
+    "tag_3": 136,
+    "tag_4": 3058,
+    "tag_5": 14042,
+    "tag_6": 22713,
+    "tag_7": 26547,
+    "tag_8": 28022
+  },
+  "raw_language_column_counts": {
+    "en": 16338,
+    "de": 12249
+  },
+  "language_filter": {
+    "raw_records": 28587,
+    "english_candidates": 19371,
+    "excluded_non_english_or_uncertain": 9216,
+    "english_candidate_percent": 67.76,
+    "categories_in_output": {
+      "ENGLISH_CANDIDATE": 19371
+    }
+  },
+  "german_correction": {
+    "train_tickets_changed": 240,
+    "test_tickets_changed": 60,
+    "total_tickets_changed": 300,
+    "labels_unchanged": true
+  },
+  "manual_exclusion": {
+    "removed_source_row_ids": [
+      9697
+    ],
+    "rows_before": 3874,
+    "rows_after": 3873
+  },
+  "train_test_separation": {
+    "source_row_id_overlap": 0,
+    "group_id_overlap": 0,
+    "processed_text_overlap": 0,
+    "empty_processed_text_train": 0,
+    "empty_processed_text_test": 0,
+    "label_conflict_groups_train": 120
+  },
+  "modeling_dataset_rows": 19370,
+  "cleaning_columns_added": [
+    "cleaned_subject",
+    "cleaned_body",
+    "cleaned_text"
+  ],
+  "cleaned_text_empty_rows": 0,
+  "nlp_columns_in_final_train": [
+    "tokens",
+    "lemmatized_text",
+    "processed_text",
+    "group_id",
+    "label_conflict_group"
+  ],
+  "median_tokens_raw_vs_processed_train": {
+    "cleaned_text_whitespace_tokens": 59.0,
+    "processed_text_whitespace_tokens": 40.0
+  },
+  "status": "PASS"
+}

@@ -23,7 +23,7 @@
     "file_found": true,
     "shape": [
       15497,
-      47718
+      47717
     ],
     "minimum_stored_value": -2.5160788522853754,
     "negative_stored_entries": 32130,
@@ -31,12 +31,12 @@
     "note": "Read-only audit only. Cross-validation features are rebuilt inside each training fold."
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.15",
     "numpy": "2.5.3",
     "pandas": "3.0.5",
     "scipy": "1.18.1",
     "scikit_learn": "1.9.1",
     "joblib": "1.6.0"
   },
-  "runtime_seconds": 12.16
+  "runtime_seconds": 34.42
 }

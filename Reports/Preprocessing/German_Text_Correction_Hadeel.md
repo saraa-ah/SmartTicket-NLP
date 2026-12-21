@@ -1,6 +1,6 @@
 # German-to-English Text Correction Report
 
-**Project:** SmartTicket-NLP | **Task owner:** Hadeel | **Generated:** 2026-12-20 13:08:23
+**Project:** SmartTicket-NLP | **Task owner:** Hadeel | **Generated:** 2026-12-21 21:24:46
 **Script:** `Preprocessing/German_Text_Correction_Hadeel.py`
 
 ## 1. Objective
@@ -21,8 +21,8 @@ membership and row order are not touched.
 
 Important columns: `source_row_id`, `queue`, `priority` (targets), `group_id`, `label_conflict_group` (grouping),
 `language` (original metadata), `subject`, `body`, `cleaned_subject`, `cleaned_body`, `cleaned_text`, `tokens`,
-`lemmatized_text`, `processed_text` (text and derived text). Input SHA-256: train `dc9829efa9523e2b1cb93a0d7fd1bfa52c78eeb75402277bb9915666befa37ec`,
-test `1abd372b9c9dcb14e9d47659b9ecea2d7147854b82bc52f733169565a7894740`.
+`lemmatized_text`, `processed_text` (text and derived text). Input SHA-256: train `19afd687438250d193ab705184ca8326e2ff3794835faeeba50e2e1cd48df236`,
+test `2cc65dfe9a733b9041e82a4ad8a232907446d754de3206f0203278cb1b6dade3`.
 
 ## 3. Language Inspection Findings
 
@@ -840,7 +840,7 @@ on purpose.
 | `German_Text_Correction_Hadeel.py` | this script | `Preprocessing/` |
 | `German_Text_Correction_Hadeel.md` | this report | `Reports/` |
 
-Output SHA-256: train `971d7cf9cc05ea49598312dafe2e544bd987229890f01e1dbe7bd7bd6b66380a`, test `f3de95f0fa0ea5c6022cbc5ad5b3e43cf1c60b0eb755f2e21bc1b2735b9a7c76`.
+Output SHA-256: train `7b8283df0a72bf5fd89cadf1bb81e85bdc5ad4aaedcda235eaca9463e57be188`, test `de1cee83c52726814cc77cb83f04a61859f0121dca6e582f33b3e91f552784ba`.
 
 ## 10. Limitations
 
@@ -862,7 +862,7 @@ The corrected datasets are intended for a separate TF-IDF vectorization stage. T
 
 ## Environment
 
-* Python 3.13.18 on Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+* Python 3.13.15 on Windows-11-10.0.26300-SP0
 * Packages: {"numpy": "2.5.3", "scipy": "1.18.1", "pandas": "3.0.5", "scikit-learn": "1.9.1", "spacy": "3.8.18", "en_core_web_sm": "3.8.0"}
 * spaCy setup used for the derived columns:
   * spacy: 3.8.18

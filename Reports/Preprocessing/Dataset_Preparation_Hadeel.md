@@ -1,6 +1,6 @@
 # NLP Processing & Dataset Preparation Report (Stage 4)
 
-*Generated automatically by `Preprocessing/Dataset_Preparation_Hadeel.py` on 2026-12-20 13:04:56. Every number below was computed by that execution.*
+*Generated automatically by `Preprocessing/Dataset_Preparation_Hadeel.py` on 2026-12-21 21:17:17. Every number below was computed by that execution.*
 
 ## 1. Project and Stage Information
 
@@ -18,7 +18,7 @@
 | Empty `cleaned_text` rows | 0 |
 | Unique `source_row_id` | 19,371 |
 | Loading | `pd.read_csv(path, encoding="utf-8-sig", keep_default_na=False)` |
-| Input SHA-256 | `48f0e271e295701d0bdb369e60c93fe264eeee16de7e3dde54940bbe62c4402b` |
+| Input SHA-256 | `641aebad66de191c28aacdf0bafeccf2b530f5846d9f62321e399efc9d45ca18` |
 
 ## 3. Operations Performed (in order)
 
@@ -186,7 +186,7 @@ Automated protected-word check on every row: expected and found counts of all pr
 
 Labels are never changed, never majority-voted, and conflicting groups are never deleted. A label would be treated as objectively wrong only if it is not one of the 10 known queues or 3 known priorities; invalid label rows found: 0.
 
-**Final grouping** (selected strategy): 143 groups (1,188 rows) contain different labels: queue only 30, priority only 18, both 95. Groups containing exactly identical text with different labels: 0. All conflicting groups are kept inside one split (checked). Current preprocessing and EDA reports (`Reports/EDA/Final_EDA_Report_Hadeel.md`) agree on these counts, whereas an archived historical Stage 4 reference (`Archive/Dataset_Preparation_Hadeel.md`) reported 145 groups and 1,170 rows; that historical discrepancy remains unresolved.
+**Final grouping** (selected strategy): 143 groups (1,188 rows) contain different labels: queue only 30, priority only 18, both 95. Groups containing exactly identical text with different labels: 0. All conflicting groups are kept inside one split (checked).
 
 **Re-derivation of the earlier 19 groups** (binary hashed word 1-2-grams, cosine >= 0.70): 19 groups, 90 rows (queue only 3, priority only 3, both 13; identical text with different labels: 0).
 
@@ -212,7 +212,7 @@ Labels are never changed, never majority-voted, and conflicting groups are never
 | G9418 | 4 | True | False | False | 17201,17732,23384,23691 |
 | G10270 | 2 | True | False | False | 18797,27763 |
 
-**Reason for preserving the original queue and priority labels:** This dataset was obtained from an external source (original dataset title, source URL, and license are not recorded in the repository and remain unverified), and the team does not have the original annotation guidelines, decision rules, or independently verified ground-truth labels used by its creators. Therefore, the available ticket text and similarity scores are insufficient evidence to determine which queue or priority label is correct when similar tickets have different labels. A disagreement within a similarity group is a signal for documentation, not proof that any individual label is wrong. To avoid introducing unsupported corrections or selection bias, no conflicting labels were changed by manual judgement, majority voting, or automated reassignment; no records were removed solely because of label disagreement. These unresolved inconsistencies are documented as a dataset limitation and may affect model performance and interpretation.
+**Reason for preserving the original queue and priority labels:** This dataset was obtained from an external source, and the team does not have the original annotation guidelines, decision rules, or independently verified ground-truth labels used by its creators. Therefore, the available ticket text and similarity scores are insufficient evidence to determine which queue or priority label is correct when similar tickets have different labels. A disagreement within a similarity group is a signal for documentation, not proof that any individual label is wrong. To avoid introducing unsupported corrections or selection bias, no conflicting labels were changed by manual judgement, majority voting, or automated reassignment; no records were removed solely because of label disagreement. These unresolved inconsistencies are documented as a dataset limitation and may affect model performance and interpretation.
 
 ## 10. Near-Duplicate Grouping Methodology
 
@@ -352,7 +352,7 @@ Rare-class limitation: the smallest test cell has 8 rows, so per-cell and per-cl
 | W12_clean | 1 (0.03%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | C35_clean | 817 (21.09%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 
-- The independent similarity measures (not used for grouping) are evaluated by `Preprocessing/Validate_Preprocessing_Hadeel.py`; see `Reports/Preprocessing/Validate_Preprocessing_Hadeel.md`.
+- The independent similarity measures (not used for grouping) are evaluated by `Preprocessing/Validate_Preprocessing_Hadeel.py`; see `Reports/Validate_Preprocessing_Hadeel.md`.
 - **Residual train/test similarity and label disagreements:** High similarity between a training ticket and a testing ticket does not, by itself, establish that either ticket has an incorrect queue or priority label. Because the original dataset annotation criteria and verified ground truth are unavailable, the team did not relabel or delete these tickets based only on similarity. The group-aware split prevents overlap under the selected grouping rules, but independent similarity checks may still flag related tickets. Such cases are reported as a limitation and a potential residual leakage risk, not as confirmed label errors or a guarantee of leakage-free evaluation. The held-out test set is preserved for final evaluation rather than adjusted in response to individual test examples.
 - No semantic-similarity guarantee is claimed: paraphrases that share few words, and tickets generated from the same template, can still resemble each other.
 - Columns excluded from model inputs (kept only for audit/traceability):
@@ -511,14 +511,14 @@ Totals: 113 PASS, 1 WARNING, 0 FAIL.
 
 | File | Format | Rows | Columns | UTF-8 size (MiB) | File size (MiB) | SHA-256 |
 |---|---|---|---|---|---|---|
-| `Rerun_Results/Data/Processed/train_Hadeel.csv.gz` | .csv.gz | 15,497 | 31 | 47.14 | 7.84 | `dc9829efa9523e2b1cb93a0d7fd1bfa52c78eeb75402277bb9915666befa37ec` |
-| `Rerun_Results/Data/Processed/test_Hadeel.csv` | .csv | 3,874 | 31 | 11.83 | 11.83 | `1abd372b9c9dcb14e9d47659b9ecea2d7147854b82bc52f733169565a7894740` |
+| `Rerun_Results/Data/Processed/train_Hadeel.csv.gz` | .csv.gz | 15,497 | 31 | 47.14 | 7.84 | `19afd687438250d193ab705184ca8326e2ff3794835faeeba50e2e1cd48df236` |
+| `Rerun_Results/Data/Processed/test_Hadeel.csv` | .csv | 3,874 | 31 | 11.83 | 11.83 | `2cc65dfe9a733b9041e82a4ad8a232907446d754de3206f0203278cb1b6dade3` |
 
 Format rule: each dataset is saved as `.csv` when its UTF-8 size is <= 25 MiB and as `.csv.gz` otherwise; the rule is applied independently, and only one copy of each dataset exists. Read with `pd.read_csv(path, encoding="utf-8-sig", keep_default_na=False)`. Both files have the same 31 columns: the 26 Stage 3 columns, `tokens`, `lemmatized_text`, `processed_text`, `group_id`, `label_conflict_group`.
 
 ## 17. Execution Environment and Reproducibility Manifest
 
-- Python 3.13.18 on Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+- Python 3.13.15 on Windows-11-10.0.26300-SP0
 - Random seed: 42; folds: 5; test fold: 0
 
 ```json
@@ -540,7 +540,7 @@ Format rule: each dataset is saved as `.csv` when its UTF-8 size is <= 25 MiB an
   "input": {
     "file": "Rerun_Results/Data/Processed/text_cleaning_processed_Safa.csv.gz",
     "rows": 19371,
-    "sha256": "48f0e271e295701d0bdb369e60c93fe264eeee16de7e3dde54940bbe62c4402b"
+    "sha256": "641aebad66de191c28aacdf0bafeccf2b530f5846d9f62321e399efc9d45ca18"
   },
   "min_edge_similarity": 0.6,
   "n_folds": 5,
@@ -548,16 +548,16 @@ Format rule: each dataset is saved as `.csv` when its UTF-8 size is <= 25 MiB an
     "test": {
       "columns": 31,
       "file": "Rerun_Results/Data/Processed/test_Hadeel.csv",
-      "file_bytes": 12399500,
+      "file_bytes": 12399502,
       "rows": 3874,
-      "sha256": "1abd372b9c9dcb14e9d47659b9ecea2d7147854b82bc52f733169565a7894740"
+      "sha256": "2cc65dfe9a733b9041e82a4ad8a232907446d754de3206f0203278cb1b6dade3"
     },
     "train": {
       "columns": 31,
       "file": "Rerun_Results/Data/Processed/train_Hadeel.csv.gz",
-      "file_bytes": 8221628,
+      "file_bytes": 8221716,
       "rows": 15497,
-      "sha256": "dc9829efa9523e2b1cb93a0d7fd1bfa52c78eeb75402277bb9915666befa37ec"
+      "sha256": "19afd687438250d193ab705184ca8326e2ff3794835faeeba50e2e1cd48df236"
     }
   },
   "packages": {
@@ -568,7 +568,7 @@ Format rule: each dataset is saved as `.csv` when its UTF-8 size is <= 25 MiB an
     "scipy": "1.18.1",
     "spacy": "3.8.18"
   },
-  "python": "3.13.18",
+  "python": "3.13.15",
   "random_state": 42,
   "script": "Preprocessing/Dataset_Preparation_Hadeel.py",
   "size_limit_bytes": 26214400,
@@ -591,6 +591,6 @@ Limitations:
 - Protected-term lists are a judgement and can be edited at the top of the script.
 - Label noise in near-duplicate groups is documented, not corrected.
 - Results depend on the installed package versions listed above.
-- The held-out test set is excluded from classifier training, transformation fitting, hyperparameter tuning, and model selection, while participating in documented downstream preprocessing/validation steps (German text correction, approved manual exclusion of `source_row_id = 9697`, descriptive validation, and final held-out scoring; final modeling dataset: 19,370 rows = 15,497 train + 3,873 test).
+- The test file must be used once, for the final evaluation.
 
 Final status: **PASSED WITH WARNINGS**

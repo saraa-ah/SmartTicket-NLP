@@ -1,0 +1,10 @@
+stage,file,rows,columns,missing_cells,duplicate_source_row_id,status
+"Stage 0 - raw dataset (Hadeel, acquisition)",Data/rowdata.csv,28587,16,98376,,OK
+Stage 1 - language filtering (Sara),Rerun_Results/Data/Processed/english_candidates_Sara.csv,19371,23,66481,0.0,OK
+Stage 2 - duplicates & missing values (Remas),Rerun_Results/Data/Processed/duplicates_missing_processed_Remas.csv,19371,23,66481,0.0,OK
+Stage 3 - text cleaning (Safa),Rerun_Results/Data/Processed/text_cleaning_processed_Safa.csv.gz,19371,26,69115,0.0,OK
+Stage 4 - dataset preparation: train split (Hadeel),Rerun_Results/Data/Processed/train_Hadeel.csv.gz,15497,31,55199,0.0,OK
+Stage 4 - dataset preparation: test split (Hadeel),Rerun_Results/Data/Processed/test_Hadeel.csv,3874,31,13916,0.0,OK
+Stage 5 - German correction: train (Hadeel),Rerun_Results/Data/Processed/train_Hadeel_english_corrected.csv.gz,15497,31,55199,0.0,OK
+Stage 5 - German correction: test (Hadeel),Rerun_Results/Data/Processed/test_Hadeel_english_corrected.csv,3874,31,13916,0.0,OK
+Stage 6 - manual exclusion: final test (Hadeel),Rerun_Results/Data/Processed/test_Hadeel_model_ready.csv,3873,31,13912,0.0,OK
