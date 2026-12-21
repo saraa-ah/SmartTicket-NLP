@@ -29,9 +29,8 @@ Objectives: (1) build a reproducible text pipeline from raw data to saved models
 ## 2. Dataset
 The team searched for and selected an existing Kaggle dataset, **Customer IT Support - Ticket Dataset** by Tobias Bueck (original file `aa_dataset-tickets-multi-lang-5-2-50-version.csv`; 28,587 rows, 16 columns), stored unchanged as [`Data/rowdata.csv`](Data/rowdata.csv). The data was not collected by the team.
 
-- URL recorded in the repository: https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets
-- **Dataset source:** the team-provided Kaggle link is: https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets. The dataset was selected from Kaggle and is credited to its publisher.
-- The original annotation guidelines are unavailable, so `queue` and `priority` labels are used as supplied.
+- **Kaggle source:** [Customer IT Support - Ticket Dataset](https://www.kaggle.com/datasets/tobiasbueck/multilingual-customer-support-tickets), published by Tobias Bueck. The team selected this existing dataset; it was not collected by the team.
+- The supplied `queue` and `priority` labels are used as the classification targets.
 
 | Stage | Records | Columns |
 |---|---:|---:|
@@ -42,10 +41,10 @@ The team searched for and selected an existing Kaggle dataset, **Customer IT Sup
 | Final test set (`Data/Processed/test_Hadeel_model_ready.csv`) | 3,873 | 31 |
 | Modelling data (train + final test) | 19,370 | 31 |
 
-Queue distribution is skewed (imbalance 21.27:1; priority 1.96:1). 143 groups of near-identical tickets (1,188 tickets) carry differing labels; labels were not altered.
+The dataset has different class frequencies across both targets (queue imbalance ratio 21.27:1; priority 1.96:1). Near-duplicate analysis identified 143 groups containing 1,188 tickets. These groups were kept intact during splitting to support leakage-aware evaluation, and the supplied labels were preserved.
 
 ## 3. Technologies
-Python 3.13, pandas 3.0.5, NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1, spaCy 3.8.18 (`en_core_web_sm` 3.8.0), Lingua 2.2.0, matplotlib 3.11.2, Streamlit 1.68.0, pytest 9.2.0 (exact pins in [`requirements.txt`](requirements.txt)). One virtual environment (`.venv`) and one requirements file serve the whole repository.
+Python 3.13, pandas 3.0.5, NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1, spaCy 3.8.18 (`en_core_web_sm` 3.8.0), Lingua 2.2.0, matplotlib 3.11.2, Streamlit 1.68.0, pytest 9.2.0 (exact pins in [`requirements.txt`](requirements.txt)). The root `requirements.txt` is the canonical dependency file for the project environment. Use the single project-level `.venv` for the documented workflows.
 
 ## 4. Architecture and folder structure
 ```text
@@ -112,7 +111,7 @@ Run order in the code (`run_preprocessing_pipeline.py`):
 Selected: queue = TF-IDF 1-2 grams (47,712 features); priority = same plus the five numeric features (47,717 features).
 
 ## 9. Models
-All four use the same features, shared saved 3-fold `StratifiedGroupKFold` splits (`Models/Shared/`), class-balanced weights where supported, and cross-validated hyperparameters.
+For each target, all four model families are compared using the same target-specific feature matrix and the same saved 3-fold `StratifiedGroupKFold` splits (`Models/Shared/`). Class-balanced weighting is applied where supported, and model selection uses cross-validation on the training data.
 
 | Model | Owner | Folder |
 |---|---|---|
@@ -149,7 +148,7 @@ Selected models on the held-out test set: queue **0.3539** macro-F1 (accuracy 0.
 `Application/app.py` takes a **Ticket Subject** and **Ticket Description** and shows the **Predicted Queue** and **Predicted Priority** with the model name and top score, expandable ranked scores and the preprocessing applied, a button that loads a random real test ticket, and a sidebar with model information. It uses the real saved models frozen by cross-validation, the team's own cleaning and spaCy code, and the saved TF-IDF vectoriser and scaler. Nothing is fitted at prediction time. Linear SVM has no probabilities, so its numbers are relative scores. It is intended for English tickets.
 
 ## 12. Installation
-Requires Python 3.13 (64-bit).
+Requires Python 3.13 (64-bit). The repository provides setup and execution instructions for Windows and Linux. macOS compatibility has not been independently confirmed in the project documentation.
 
 **Windows 10/11 (PowerShell, no WSL or Docker):**
 ```powershell
@@ -165,7 +164,7 @@ python3.13 -m venv .venv
 ```
 
 ## 13. Running the project
-Required order for a first run: setup, environment validation, pipeline (or the stages), output validation, tests, application. Individual stages are optional.
+For a first run, prepare the environment and then choose **one** execution path: run the full unified pipeline, or run the individual stages in order. Do not run the full pipeline and then repeat its component stages unless you intentionally want to rerun them. After execution, use the validation and testing commands as described below, then launch the application.
 
 | Step | Windows (PowerShell, from the project root) | Linux / macOS |
 |---|---|---|
@@ -180,7 +179,7 @@ Required order for a first run: setup, environment validation, pipeline (or the 
 | Validate outputs | `.\.venv\Scripts\python.exe validate_outputs.py` | `.venv/bin/python validate_outputs.py` |
 | **Application** | `powershell -NoProfile -ExecutionPolicy Bypass -File .\run_app_windows.ps1` (`-Port`, `-NoBrowser`) | `.venv/bin/python -m streamlit run Application/app.py` |
 
-The application opens at http://localhost:8501. The full pipeline took about 15 minutes on a 2-CPU Linux machine; on the team's Windows 11 machine the preprocessing stage alone took about 14.5 minutes.
+The application opens locally at http://localhost:8501. Startup time and full-pipeline duration depend on the machine, installed dependencies, and whether intermediate artifacts already exist.
 
 ## 14. Testing and validation
 ```bash
